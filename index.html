@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Savinoclout Academy</title>
-<meta name="claude:search" content="A black and red sales page for Savinoclout Academy, a course on reading rooms and reading the algorithm. It has a cinematic hero with a cut-out portrait, a scroll-lit manifesto, moving reel walls, a parallax concert banner, the course breakdown, a free excerpt page, merch, pricing with Whop checkout and an FAQ, all with smooth scroll-driven motion.">
-<meta name="description" content="Read the room. Read the algorithm. Same skill. The Savinoclout system, in two halves.">
+<title>Savi Yeshua</title>
+<meta name="claude:search" content="A black and red sales page for Savi Yeshua's course on reading rooms and reading the algorithm. It has a cinematic hero with his cut-out portrait under a glowing red halo and rotating name ring, his photo animated through the page, a scroll-lit manifesto, moving reel walls, a parallax concert banner, the course breakdown, a free excerpt page, pricing and an FAQ.">
+<meta name="description" content="Read the room. Read the algorithm. Same skill. The Savi Yeshua system, in two halves.">
 <meta name="theme-color" content="#050505">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Shantell+Sans:wght@600&display=swap" rel="stylesheet">
@@ -45,6 +45,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 #ld .ct{position:relative;z-index:2;display:flex;align-items:baseline;gap:14px;font:700 clamp(28px,4vw,48px)/1 var(--d);letter-spacing:-.03em;transition:opacity .4s}
 #ld.out .ct{opacity:0}
 #ld .ct i{font:italic 400 1.1em var(--sf);color:var(--r)}
+#ld .lav{width:54px;height:54px;border-radius:50%;object-fit:cover;align-self:center;box-shadow:0 0 0 2px var(--r);animation:lv 1.1s var(--e) both}
+@keyframes lv{from{transform:scale(0) rotate(-90deg)}}
 #ld .nm{font:500 14px var(--s);color:var(--g);letter-spacing:0;min-width:3ch}
 #pb{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--r);transform-origin:0;transform:scaleX(0);z-index:250}
 .gr{position:fixed;inset:-50%;z-index:240;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(4) infinite}
@@ -58,7 +60,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 #cr.hv{width:64px;height:64px;margin:-32px 0 0 -32px;border-color:var(--r)}
 @media (pointer:fine){#cu{display:block}#cr{display:grid}}
 </style>
-<div id="ld" aria-hidden="true"><div class="pn r"></div><div class="pn"></div><div class="ct"><span>savino<i>clout</i></span><span class="nm" id="ldn">0</span></div></div>
+<div id="ld" aria-hidden="true"><div class="pn r"></div><div class="pn"></div><div class="ct"><img class="lav" src="assets/savi-sm.jpg" alt=""><span>savi <i>yeshua</i></span><span class="nm" id="ldn">0</span></div></div>
+<style>
+#bub{position:fixed;right:22px;bottom:22px;z-index:190;display:flex;align-items:center;gap:0;padding:6px;border-radius:99px;background:rgba(14,14,14,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--ln),0 20px 50px -10px rgba(0,0,0,.7);transform:translateY(140%) scale(.8);opacity:0;transition:transform .8s var(--e),opacity .5s,gap .6s var(--e)}
+#bub.on{transform:none;opacity:1}
+#bub .av{position:relative;width:52px;height:52px;flex:none}
+#bub .av img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+#bub .av::before{content:'';position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(var(--r),transparent 40%,var(--r) 70%,transparent);animation:spin 3s linear infinite;z-index:-1;-webkit-mask:radial-gradient(circle,transparent 57%,#000 59%);mask:radial-gradient(circle,transparent 57%,#000 59%)}
+#bub .tx{max-width:0;overflow:hidden;white-space:nowrap;font:600 14.5px var(--s);transition:max-width .7s var(--e),padding .7s var(--e)}
+#bub:hover .tx,#bub.peek .tx{max-width:220px;padding:0 16px 0 12px}
+#bub .tx small{display:block;font:400 12px var(--s);color:var(--g)}
+</style>
+<a id="bub" href="#access" aria-label="Get access, taught by Savi Yeshua"><span class="av"><img src="assets/savi-sm.jpg" alt=""></span><span class="tx">Get access<small>with Savi Yeshua</small></span></a>
 <div id="pb"></div><div class="gr" aria-hidden="true"></div><div id="cu"></div><div id="cr"><span id="crl"></span></div>
 
 <style>
@@ -67,7 +80,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .nav .w{display:flex;align-items:center;justify-content:space-between;height:84px}
 .nav .in2{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 10px 0 22px;height:60px;border-radius:99px;transition:background .5s,box-shadow .5s,backdrop-filter .5s}
 .nav.s .in2{background:rgba(12,12,12,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px var(--ln)}
-.wm{font:700 21px/1 var(--d);letter-spacing:-.03em;display:flex;align-items:baseline}
+.wm{font:700 21px/1 var(--d);letter-spacing:-.03em;display:flex;align-items:baseline;white-space:pre}
+.nav-av{width:34px;height:34px;border-radius:50%;object-fit:cover;margin-right:10px;align-self:center;box-shadow:0 0 0 1.5px var(--r);transition:transform .8s var(--e)}
+.wm:hover .nav-av{transform:rotate(360deg) scale(1.1)}
 .wm i{font:italic 400 1.12em var(--sf);color:var(--r);letter-spacing:-.02em}
 .nav .lk{display:flex;gap:4px}
 .nav .lk a{position:relative;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;font-weight:500;font-size:14.5px;color:var(--g2);overflow:hidden}
@@ -76,47 +91,64 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .nav .r{display:flex;align-items:center;gap:6px}
 .nav .btn{min-height:44px;padding:0 20px;font-size:14px}
 @media(max-width:860px){.nav .lk{display:none}}
+@media(max-width:560px){.nav .r .btn.o{display:none}}
 </style>
 <header class="nav" id="nav"><div class="w"><div class="in2">
-<a class="wm" href="#top">savino<i>clout</i></a>
-<nav class="lk" aria-label="Main"><a href="#system"><span><b>The system</b><b>The system</b></span></a><a href="#course"><span><b>The course</b><b>The course</b></span></a><a href="#merch"><span><b>nocloutwear</b><b>nocloutwear</b></span></a><a href="#faq"><span><b>FAQ</b><b>FAQ</b></span></a></nav>
+<a class="wm" href="#top"><img class="nav-av" src="assets/savi-sm.jpg" alt="">savi <i>yeshua</i></a>
+<nav class="lk" aria-label="Main"><a href="#system"><span><b>The system</b><b>The system</b></span></a><a href="#course"><span><b>The course</b><b>The course</b></span></a><a href="#access"><span><b>Pricing</b><b>Pricing</b></span></a><a href="#faq"><span><b>FAQ</b><b>FAQ</b></span></a></nav>
 <div class="r"><a class="btn o" data-wh="login" href="#" style="min-height:44px;padding:0 18px;font-size:14px">Log in</a><a class="btn mag" href="#access">Get access</a></div>
 </div></div></header>
 
 <main id="top">
 <style>
-.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);overflow:hidden}
-.hl{display:flex;flex-direction:column;justify-content:flex-end;padding:150px clamp(20px,4vw,56px) 64px max(clamp(20px,4vw,56px),calc((100vw - 1320px)/2 + 56px));position:relative;z-index:2}
-.h1{font:700 clamp(48px,6.4vw,104px)/1.02 var(--d);letter-spacing:-.03em;margin-bottom:36px}
-.hero .sub{font-size:clamp(17px,1.45vw,20px);color:var(--g2);max-width:430px;margin-bottom:38px}
+.hero{position:relative;min-height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:end;isolation:isolate}
+.hbg{position:absolute;inset:0;z-index:-2;display:flex;flex-direction:column;justify-content:center;gap:2vh;pointer-events:none;opacity:0;transition:opacity 2s .4s}
+.go .hbg{opacity:1}
+.hbg div{display:flex;width:max-content;font:700 clamp(120px,17vw,300px)/.85 var(--d);letter-spacing:-.05em;white-space:nowrap;will-change:transform;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.07)}
+.hbg div:nth-child(2){font:italic 400 clamp(130px,18vw,320px)/.85 var(--sf);-webkit-text-stroke:1px rgba(227,6,30,.22)}
+.hbg span{padding-right:.3em}
+.hl{padding:150px clamp(20px,4vw,56px) 72px max(clamp(20px,4vw,56px),calc((100vw - 1320px)/2 + 56px));position:relative;z-index:3}
+.h1{font:700 clamp(46px,6vw,98px)/1.02 var(--d);letter-spacing:-.035em;margin-bottom:34px}
+.hero .sub{font-size:clamp(17px,1.4vw,19px);color:var(--g2);max-width:430px;margin-bottom:38px}
 .ctas{display:flex;flex-wrap:wrap;gap:10px}
-.st{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;margin-top:64px;padding-top:26px;border-top:1px solid var(--ln)}
+.st{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;margin-top:60px;padding-top:26px;border-top:1px solid var(--ln)}
 .st div{padding-right:clamp(22px,3vw,44px);margin-right:clamp(22px,3vw,44px);border-right:1px solid var(--ln)}
 .st div:last-child{border:0;margin:0}
-.st b{display:block;font:700 clamp(36px,3.4vw,50px)/1 var(--d);letter-spacing:-.03em}
+.st b{display:block;font:700 clamp(34px,3.2vw,46px)/1 var(--d);letter-spacing:-.03em}
 .st span{font-size:13.5px;color:var(--g)}
 .hx{opacity:0;transform:translateY(24px);transition:opacity 1.1s var(--e),transform 1.1s var(--e)}
 .go .hx{opacity:1;transform:none}
-.hr{position:relative;background:var(--r);clip-path:inset(100% 0 0 0);transition:clip-path 1.5s var(--e2) .2s;overflow:hidden}
-.go .hr{clip-path:inset(0)}
-.hr .bg{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:0;opacity:.18}
-.hr .bg div{display:flex;width:max-content;font:700 clamp(90px,11vw,180px)/.9 var(--d);letter-spacing:-.03em;color:#000;white-space:nowrap;will-change:transform}
-.hr .bg div span{padding-right:.35em}
-.hr .bg div:nth-child(2){font-family:var(--sf);font-style:italic;font-weight:400;letter-spacing:-.03em}
-.hr .fig{position:absolute;left:50%;bottom:0;width:min(88%,560px);transform:translateX(-50%)}
-.hr img{display:block;width:100%;height:auto;transform:translate3d(var(--mx,0),calc(18% + var(--py,0px)),0) scale(1.02);opacity:0;transition:transform 1.8s var(--e) .55s,opacity 1.2s .55s;will-change:transform}
-.go .hr img{transform:translate3d(var(--mx,0px),var(--py,0px),0);opacity:1}
-.hr::after{content:'';position:absolute;inset:auto 0 0;height:26%;background:linear-gradient(transparent,rgba(5,5,5,.9));pointer-events:none}
-.hr .tg{position:absolute;z-index:2;left:24px;right:24px;bottom:24px;display:flex;justify-content:space-between;font:500 13px var(--s);color:#fff}
-.hr .tg span:first-child{display:flex;align-items:center;gap:8px}
-.hr .tg span:first-child::before{content:'';width:7px;height:7px;border-radius:50%;background:#fff;animation:pl 1.6s infinite}
-@keyframes pl{50%{opacity:.2}}
-.scl{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:1px;height:46px;background:var(--ln);overflow:hidden;z-index:3}
+.stage{position:relative;height:100svh;min-height:620px;z-index:1}
+.glow{position:absolute;left:50%;top:52%;width:min(40vw,600px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.4);opacity:0;background:radial-gradient(circle,var(--r) 0%,rgba(227,6,30,.55) 35%,rgba(227,6,30,0) 70%);filter:blur(10px);transition:transform 2s var(--e) .3s,opacity 1.6s .3s}
+.go .glow{opacity:.9;transform:translate(-50%,-50%) scale(1);animation:br 6s ease-in-out 2.4s infinite}
+@keyframes br{50%{transform:translate(-50%,-50%) scale(1.08)}}
+.ringt{position:absolute;left:50%;top:52%;width:min(44vw,660px);aspect-ratio:1;transform:translate(-50%,-50%);opacity:0;transition:opacity 1.6s .9s}
+.go .ringt{opacity:1}
+.ringt svg{width:100%;height:100%;animation:spin 40s linear infinite;overflow:visible}
+.ringt text{font:600 13px var(--s);letter-spacing:.42em;fill:rgba(255,255,255,.55);text-transform:uppercase}
+.ringt circle{fill:none;stroke:rgba(255,255,255,.08)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ringt .dot{position:absolute;inset:0;animation:spin 9s linear infinite reverse}
+.ringt .dot::after{content:'';position:absolute;left:50%;top:-6px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--r);box-shadow:0 0 24px 4px var(--r)}
+.cutw{position:absolute;left:50%;bottom:0;width:min(38vw,580px);transform:translateX(-50%)}
+.cutw img{display:block;width:100%;height:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 13%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 13%,#000 90%,transparent);opacity:0;transform:translate3d(var(--mx,0px),calc(14% + var(--py,0px)),0) scale(1.06);filter:drop-shadow(0 30px 60px rgba(0,0,0,.6)) brightness(.6);transition:transform 2s var(--e) .5s,opacity 1.4s .5s,filter 2s .5s;will-change:transform}
+.go .cutw img{opacity:1;transform:translate3d(var(--mx,0px),var(--py,0px),0) scale(1);filter:drop-shadow(0 30px 60px rgba(0,0,0,.6)) brightness(1)}
+.cutw::after{content:'';position:absolute;inset:auto -20% -2px;height:18%;background:linear-gradient(transparent,var(--bk))}
+.tagf{position:absolute;z-index:4;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:99px;background:rgba(14,14,14,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px var(--ln);font:500 13px var(--s);opacity:0;transform:translateY(16px);transition:opacity 1s var(--e),transform 1s var(--e)}
+.go .tagf{opacity:1;transform:none;animation:fl 6s ease-in-out infinite}
+.tagf img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.tagf b{font-weight:600}
+.tagf.a{left:6%;top:30%;transition-delay:1.5s}.tagf.b{right:4%;top:58%;transition-delay:1.7s;animation-delay:-3s}
+.tagf i{width:8px;height:8px;border-radius:50%;background:#2bd46b;box-shadow:0 0 0 0 rgba(43,212,107,.6);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(43,212,107,0)}}
+@keyframes fl{50%{transform:translateY(-12px)}}
+.scl{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:1px;height:46px;background:var(--ln);overflow:hidden;z-index:4}
 .scl::after{content:'';position:absolute;inset:0;background:var(--w);animation:sc 2s var(--e) infinite}
 @keyframes sc{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
-@media(max-width:900px){.hero{grid-template-columns:1fr}.hr{order:-1;height:64svh;min-height:440px}.hl{padding:44px 20px 64px}.hr .fig{width:min(78%,420px)}.scl{display:none}.st{grid-template-columns:repeat(3,minmax(0,1fr))}.st div{padding-right:12px;margin-right:12px}}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.stage{order:-1;height:66svh;min-height:440px}.glow,.cutw{width:min(92vw,520px)}.ringt{width:min(100vw,600px)}.hl{padding:24px 20px 64px}.scl{display:none}.st{grid-template-columns:repeat(3,minmax(0,1fr))}.st div{padding-right:12px;margin-right:12px}.tagf.a{left:4%;top:22%}.tagf.b{right:3%;top:auto;bottom:16%}}
 </style>
 <section class="hero">
+<div class="hbg" aria-hidden="true"><div data-mq="-.5"><span>savi yeshua</span><span>savi yeshua</span><span>savi yeshua</span><span>savi yeshua</span></div><div data-mq=".4"><span>read the room</span><span>read the algorithm</span><span>read the room</span><span>read the algorithm</span></div></div>
 <div class="hl">
 <span class="lb hx">three years of figuring it out</span>
 <h1 class="h1 sp" id="h1" data-split>Most people think going viral is luck. <em>It isn't.</em></h1>
@@ -128,10 +160,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <div><b data-n="19">0</b><span>worksheets</span></div>
 </div>
 </div>
-<div class="hr" id="hr">
-<div class="bg" aria-hidden="true"><div data-mq="-.6"><span>read the room</span><span>read the room</span><span>read the room</span><span>read the room</span></div><div data-mq=".5"><span>read the algorithm</span><span>read the algorithm</span><span>read the algorithm</span></div><div data-mq="-.4"><span>same skill</span><span>same skill</span><span>same skill</span><span>same skill</span></div></div>
-<div class="fig"><img id="cut" src="assets/savi.webp" alt="Savinoclout" width="668" height="888" fetchpriority="high"></div>
-<div class="tg"><span>savinoclout</span><span>est. three years in</span></div>
+<div class="stage" id="stage">
+<div class="glow"></div>
+<div class="ringt" aria-hidden="true"><svg viewBox="0 0 400 400"><defs><path id="rp" d="M200,200 m-180,0 a180,180 0 1,1 360,0 a180,180 0 1,1 -360,0"/></defs><circle cx="200" cy="200" r="196"/><text><textPath href="#rp">savi yeshua · read the room · read the algorithm · same skill · </textPath></text></svg><div class="dot"></div></div>
+<div class="cutw"><img id="cut" src="assets/savi-cut.webp" alt="Savi Yeshua" width="770" height="891" fetchpriority="high"></div>
+<div class="tagf a"><img src="assets/savi-sm.jpg" alt=""><span><b>Savi Yeshua</b></span></div>
+<div class="tagf b"><i></i><span>27.8M views on one reel</span></div>
 </div>
 <div class="scl" aria-hidden="true"></div>
 </section>
@@ -144,17 +178,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .mf p span.on{color:var(--w)}
 .mf p span.rd{font:italic 400 1.06em var(--sf);letter-spacing:-.02em}
 .mf p span.rd.on{color:var(--r)}
+.mf .w{position:relative;z-index:2}
+.mav{position:absolute;right:calc(-12vw + 30vw);top:50%;width:min(26vw,360px);aspect-ratio:1;border-radius:50%;overflow:hidden;transform:translate(50%,-50%) scale(var(--ms,.8));opacity:.5;box-shadow:0 0 0 1px var(--ln),0 0 120px -20px rgba(227,6,30,.6);z-index:1}
+.mav img{width:100%;height:100%;object-fit:cover;filter:grayscale(var(--mg,1)) brightness(.55);transform:scale(1.15) rotate(var(--mr,0deg))}
+@media(max-width:900px){.mav{right:50%;top:18%;width:42vw;opacity:.35}}
 .mf .ring{position:absolute;right:-12vw;top:50%;width:60vw;aspect-ratio:1;border-radius:50%;border:1px solid var(--ln);transform:translateY(-50%) rotate(var(--rt,0deg))}
 .mf .ring::after{content:'';position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--r);box-shadow:0 0 30px var(--r)}
 </style>
-<section class="mf" id="mf"><div class="sk"><div class="ring" id="ring" aria-hidden="true"></div><div class="w" style="width:100%">
+<section class="mf" id="mf"><div class="sk"><div class="ring" id="ring" aria-hidden="true"></div><div class="mav" id="mav" aria-hidden="true"><img src="assets/savi.jpg" alt=""></div><div class="w" style="width:100%">
 <p id="mft">People think the game is already free online. |It is not.| What is missing is the logic underneath it. The why. The read. The sequence. The people who can do it mostly cannot explain it. The people who explain it mostly cannot do it. |This is the version that lives here.|</p>
 </div></div></section>
 
 <style>
 .rl{padding:clamp(80px,9vw,130px) 0;border-top:1px solid var(--ln);overflow:hidden}
 .rl .top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
-.rl .top p{color:var(--g);font-size:14.5px}
+.rl .top p{color:var(--g);font-size:14.5px;display:flex;align-items:center;gap:10px}
+.rlb img{width:28px;height:28px;border-radius:50%;object-fit:cover;animation:spin 8s linear infinite}
 .row{display:flex;gap:14px;width:max-content;will-change:transform;margin-bottom:14px}
 .row figure{margin:0;width:clamp(190px,19vw,270px);aspect-ratio:280/436;overflow:hidden;position:relative;border-radius:14px;background:var(--p2)}
 .row figure:nth-child(odd){transform:translateY(10px)}
@@ -164,7 +203,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .row figure::after{content:'';position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
 .rl .ftr{display:flex;justify-content:center;margin-top:44px}
 </style>
-<section class="rl" id="system"><div class="w top"><h2 class="h2 sp" data-split>this is what the system <em>produces.</em></h2><p class="rv">@savirebirth · Funniest Walmart Pranks</p></div>
+<section class="rl" id="system"><div class="w top"><h2 class="h2 sp" data-split>this is what the system <em>produces.</em></h2><p class="rv rlb"><img src="assets/savi-sm.jpg" alt="">@savirebirth · Funniest Walmart Pranks</p></div>
 <div class="row" id="r1" data-cur="Watch"></div><div class="row" id="r2" data-cur="Watch"></div>
 </section>
 
@@ -205,8 +244,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .bn .tx p:last-child{color:var(--w);font-weight:500}
 @media(max-width:700px){.bn .tx{grid-template-columns:1fr;gap:6px}.bn .im{aspect-ratio:auto;height:280px}}
 </style>
-<section class="bn" id="bn"><div class="im"><img src="assets/banner.jpg" alt="Savinoclout performing to a packed crowd" loading="lazy"></div>
-<div class="w"><span class="lb rv">SAVINOCLOUT</span>
+<section class="bn" id="bn"><div class="im"><img src="assets/banner.jpg" alt="Savi Yeshua performing to a packed crowd" loading="lazy"></div>
+<div class="w"><span class="lb rv">savi yeshua</span>
 <h2 class="h2 sp" data-split>You have already seen him work. <em>That is enough.</em></h2>
 <div class="tx rv"><p>The system is what remains.</p><p>You already have the part that matters.</p></div>
 </div></section>
@@ -285,7 +324,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .pg .hd{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dadad6;padding-bottom:16px;margin-bottom:38px;font-size:13.5px;color:#666}
 .pg .hd b{color:var(--r);font-weight:600}
 .pg h3{font:700 clamp(40px,4.8vw,70px)/.95 var(--d);letter-spacing:-.03em;margin-bottom:14px}
-.pg .by{font:italic 400 26px var(--sf);color:var(--r);margin-bottom:36px}
+.pg .by{font:italic 400 26px var(--sf);color:var(--r);margin-bottom:36px;display:flex;align-items:center;gap:12px}
+.pg .by img{width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--r)}
 .pg p{font-size:18px;line-height:1.65;margin-bottom:18px}
 .pg .lead{font-size:20.5px;font-weight:500;letter-spacing:-.015em}
 .pg ul{list-style:none;padding:0;margin:8px 0 28px;display:flex;flex-wrap:wrap;gap:8px}
@@ -300,7 +340,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <div class="pgw"><article class="pg" id="pg">
 <div class="hd"><span>in his words</span><b>STEP TWO</b></div>
 <h3>Never abandon what works</h3>
-<p class="by">in his words</p>
+<p class="by"><img src="assets/savi-sm.jpg" alt="">in his words</p>
 <p class="lead">One of the biggest mistakes creators make is finally getting a viral video and immediately changing their entire content style.</p>
 <p>Do the opposite.</p>
 <p>When something works, study it.</p>
@@ -313,23 +353,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 </article></div>
 </div></section>
 
-<style>
-.nc{position:relative;overflow:hidden;background:var(--r);padding:clamp(80px,9vw,130px) 0}
-.nc .big{display:flex;width:max-content;font:700 clamp(110px,16vw,250px)/.85 var(--d);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.2px rgba(0,0,0,.4);margin-bottom:70px;white-space:nowrap;will-change:transform}
-.nc .big span{padding-right:.25em}
-.nc .big span:nth-child(even){font:italic 400 1.05em var(--sf);letter-spacing:-.03em}
-.ncg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
-.nc .lb{color:var(--bk)}
-.nc .h2 em{color:var(--bk)}
-.nc p{font-size:clamp(17px,1.5vw,20px);max-width:460px;margin-bottom:32px;color:#fff}
-.nc .btn{background:var(--bk)}
-@media(max-width:760px){.ncg{grid-template-columns:1fr}}
-</style>
-<section class="nc" id="merch"><div class="big" id="ncb" aria-hidden="true"><span>nocloutwear</span><span>nocloutwear</span><span>nocloutwear</span><span>nocloutwear</span><span>nocloutwear</span><span>nocloutwear</span></div>
-<div class="w ncg">
-<div><span class="lb rv">nocloutwear</span><h2 class="h2 sp" data-split>The brand named <em>after not needing it.</em></h2></div>
-<div class="rv"><p>Same person. Different surface. The merch brand is what happens when you stop needing the performance and still keep the standard.</p><a class="btn mag" href="https://nocloutwear.com/" target="_blank" rel="noopener" data-cur="Shop">Shop nocloutwear.com <span class="ar"><b>↗</b><b>↗</b></span></a></div>
-</div></section>
+
 
 <style>
 .ac{padding:clamp(90px,10vw,150px) 0}
@@ -354,7 +378,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .cd .btn{width:100%}
 .cd.hot .btn{background:var(--bk)}
 .sc{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center;margin-top:30px;color:var(--g);font-size:14px}
-.sc span{display:inline-flex;align-items:center;gap:8px}.sc span::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--r)}
+.sc span{display:inline-flex;align-items:center;gap:8px}.sc span::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--r)}.sc .sav::before{display:none}.sc .sav{color:var(--w)}.sc .sav img{width:26px;height:26px;border-radius:50%;object-fit:cover}
 @media(max-width:760px){.pc{grid-template-columns:1fr}}
 </style>
 <section class="ac" id="access"><div class="w">
@@ -364,7 +388,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <article class="sl cd tl rv"><div class="tg2"><span>The Read</span><span>One-time</span></div><h3>Social Confidence</h3><div class="pr"><sup>$</sup>250</div><p class="ds">Read the room. Calibrate. Move with intention.</p><ul class="fl" data-f="Clip breakdowns of real approaches|Presence, reading a room, the approach|Progress tracking and a training log|Downloadable worksheets and field cards"></ul><a class="btn mag" data-wh="social" href="#" data-cur="Buy">Get access <span class="ar"><b>→</b><b>→</b></span></a></article>
 <article class="sl cd hot tl rv"><div class="tg2"><span>The Read + The Viral Code</span><span>One-time</span></div><h3>Personal Growth</h3><div class="pr"><sup>$</sup>450</div><p class="ds">Discord, one on one mentorship, and personalised videos. The Viral Code is included.</p><ul class="fl" data-f="Discord community|One on one mentorship|Personalised videos sent in Discord"></ul><a class="btn mag" data-wh="growth" href="#" data-cur="Buy">Get access <span class="ar"><b>→</b><b>→</b></span></a></article>
 </div>
-<p class="sc"><span>Checkout on Whop</span><span>Ten day refund window</span><span>Lifetime access</span></p>
+<p class="sc"><span class="sav"><img src="assets/savi-sm.jpg" alt="">Taught by Savi Yeshua</span><span>Checkout on Whop</span><span>Ten day refund window</span><span>Lifetime access</span></p>
 </div></section>
 
 <style>
@@ -395,6 +419,14 @@ details p{padding:0 60px 30px 0;color:var(--g2);font-size:17px}
 <style>
 footer{position:relative;border-top:1px solid var(--ln);padding:clamp(80px,9vw,130px) 0 36px;overflow:hidden}
 .fbig{font:700 clamp(52px,9.6vw,170px)/.95 var(--d);letter-spacing:-.03em;margin-bottom:80px}
+.ftop{display:flex;align-items:center;justify-content:space-between;gap:30px;margin-bottom:80px}
+.ftop .fbig{margin:0}
+.fav{position:relative;flex:none;width:clamp(150px,20vw,280px);aspect-ratio:1}
+.fav svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite;overflow:visible}
+.fav text{font:600 22px var(--s);letter-spacing:.3em;fill:var(--r);text-transform:uppercase}
+.fav img{position:absolute;inset:16%;width:68%;height:68%;border-radius:50%;object-fit:cover;transition:transform 1s var(--e)}
+.fav:hover img{transform:scale(1.08) rotate(-6deg)}
+@media(max-width:700px){.ftop{flex-direction:column;align-items:flex-start}}
 .fbig em{font:italic 400 1.04em var(--sf);letter-spacing:-.03em;color:var(--r)}
 .fr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;align-items:center;padding-top:30px;border-top:1px solid var(--ln)}
 .fr nav{display:flex;flex-wrap:wrap;gap:4px 24px}
@@ -409,13 +441,13 @@ footer{position:relative;border-top:1px solid var(--ln);padding:clamp(80px,9vw,1
 .cp button:hover{color:var(--r)}
 </style>
 <footer><div class="w">
-<h2 class="fbig sp" data-split>this is only the <em>beginning.</em></h2>
+<div class="ftop"><h2 class="fbig sp" data-split>this is only the <em>beginning.</em></h2><div class="fav" id="fav" aria-hidden="true"><svg viewBox="0 0 400 400"><defs><path id="fp" d="M200,200 m-178,0 a178,178 0 1,1 356,0 a178,178 0 1,1 -356,0"/></defs><text><textPath href="#fp">savi yeshua · savi yeshua · savi yeshua · savi yeshua · </textPath></text></svg><img src="assets/savi.jpg" alt=""></div></div>
 <div class="fr">
-<a class="wm" href="#top">savino<i>clout</i></a>
-<nav aria-label="Footer"><a href="https://nocloutwear.com/" target="_blank" rel="noopener">nocloutwear</a><a href="https://savinoclout-rizz-blueprint.vercel.app/terms" target="_blank" rel="noopener">Terms</a><a href="https://savinoclout-rizz-blueprint.vercel.app/privacy" target="_blank" rel="noopener">Privacy</a><a href="https://savinoclout-rizz-blueprint.vercel.app/refunds" target="_blank" rel="noopener">Refunds</a><a data-wh="login" href="#">Log in</a></nav>
+<a class="wm" href="#top"><img class="nav-av" src="assets/savi-sm.jpg" alt="">savi <i>yeshua</i></a>
+<nav aria-label="Footer"><a href="https://savinoclout-rizz-blueprint.vercel.app/terms" target="_blank" rel="noopener">Terms</a><a href="https://savinoclout-rizz-blueprint.vercel.app/privacy" target="_blank" rel="noopener">Privacy</a><a href="https://savinoclout-rizz-blueprint.vercel.app/refunds" target="_blank" rel="noopener">Refunds</a><a data-wh="login" href="#">Log in</a></nav>
 <div class="so" id="so"></div>
 </div>
-<div class="cp"><span>© 2026 Savinoclout. savinoclout.com</span><button id="tt" type="button">Back to top ↑</button></div>
+<div class="cp"><span>© 2026 Savi Yeshua</span><button id="tt" type="button">Back to top ↑</button></div>
 </div></footer>
 
 <script src="assets/lenis.min.js"></script>
@@ -485,12 +517,13 @@ const ic={ig:'<path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 
 x:'<path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.5l11.2 14.5z"/>',
 yt:'<path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-4.8.5-4.8s0-3.2-.5-4.8zM9.7 15.1V8.9l5.8 3.1-5.8 3.1z"/>',
 tt:'<path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .8.1V9.1a6.3 6.3 0 1 0 5.5 6.3V8.6a7.9 7.9 0 0 0 4.6 1.5V6.7a4.6 4.6 0 0 1-4.6-4.7z"/>'};
-$('#so').innerHTML=[['ig','https://www.instagram.com/savinoclout','Instagram'],['x','https://x.com/savinoclout','X'],['yt','https://www.youtube.com/@savii4x','YouTube'],['tt','https://www.tiktok.com/@savinoclout','TikTok @savinoclout'],['tt','https://www.tiktok.com/@savirebirth','TikTok @savirebirth']].map(([k,u,l])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${l}"><svg viewBox="0 0 24 24">${ic[k]}</svg></a>`).join('');
+$('#so').innerHTML=[['ig','https://www.instagram.com/saviyeshua','Instagram'],['x','https://x.com/savinoclout','X'],['yt','https://www.youtube.com/@saviyeshua','YouTube'],['tt','https://www.tiktok.com/@savinoclout','TikTok @savinoclout'],['tt','https://www.tiktok.com/@savirebirth','TikTok @savirebirth']].map(([k,u,l])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${l}"><svg viewBox="0 0 24 24">${ic[k]}</svg></a>`).join('');
 
 /* ---- smooth scroll ---- */
 let lenis=null;
 if(!RM&&window.Lenis){try{lenis=new Lenis({duration:1.15,easing:t=>1-Math.pow(1-t,4),smoothWheel:true})}catch(e){lenis=null}}
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length<2)return;const t=$(id);if(!t)return;e.preventDefault();lenis?lenis.scrollTo(t,{offset:-20}):t.scrollIntoView({behavior:RM?'auto':'smooth'})}));
+setTimeout(()=>{bub.classList.add('peek');setTimeout(()=>bub.classList.remove('peek'),2600)},6000);
 $('#tt').addEventListener('click',()=>lenis?lenis.scrollTo(0):scrollTo({top:0,behavior:'smooth'}));
 
 /* ---- loader ---- */
@@ -522,7 +555,7 @@ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;hmx=mx/innerWidth-.
   else if(t){cr.classList.add('hv');cr.classList.remove('lg')}else{cr.classList.remove('lg','hv')}},{passive:true});
 
 /* ---- scroll-driven loop ---- */
-const nav=$('#nav'),pb=$('#pb'),mf=$('#mf'),ring=$('#ring'),bn=$('#bn'),bim=bn.querySelector('.im'),bimg=bim.querySelector('img'),cut=$('#cut'),pg=$('#pg'),ncb=$('#ncb'),r1=$('#r1'),r2=$('#r2'),rl=$('#system');
+const bub=$('#bub'),acc=$('#access'),mav=$('#mav'),stage=$('#stage'),glow=$('.glow'),nav=$('#nav'),pb=$('#pb'),mf=$('#mf'),ring=$('#ring'),bn=$('#bn'),bim=bn.querySelector('.im'),bimg=bim.querySelector('img'),cut=$('#cut'),pg=$('#pg'),r1=$('#r1'),r2=$('#r2'),rl=$('#system');
 const hmq=$$('[data-mq]').map(el=>({el,s:+el.dataset.mq,x:0}));
 let ly=scrollY,vel=0,o1=0,o2=0,on=0,last=performance.now();
 const clamp=(v,a,b)=>Math.min(Math.max(v,a),b);
@@ -531,14 +564,16 @@ const frame=now=>{
   if(lenis)lenis.raf(now);
   const y=scrollY,H=innerHeight,dy=y-ly;vel+=(dy-vel)*.12;ly=y;
   nav.classList.toggle('s',y>40);if(Math.abs(dy)>2)nav.classList.toggle('h',dy>0&&y>600);
+  {const ar=acc.getBoundingClientRect();const show=y>H*.9&&!(ar.top<H&&ar.bottom>0)&&(document.documentElement.scrollHeight-y-H>300);bub.classList.toggle('on',show)}
   pb.style.transform=`scaleX(${y/(document.documentElement.scrollHeight-H)||0})`;
   /* manifesto */
   const r=mf.getBoundingClientRect(),p=clamp((-r.top+H*.3)/(r.height-H*.7),0,1),n=Math.round(p*mw.length);
   mw.forEach((w,i)=>w.classList.toggle('on',RM||i<n));
   if(!RM){
     ring.style.setProperty('--rt',p*220+'deg');
+    mav.style.setProperty('--mg',1-p);mav.style.setProperty('--ms',.8+p*.3);mav.style.setProperty('--mr',p*-12+'deg');mav.style.opacity=.35+p*.65;
     /* hero */
-    if(y<H*1.2){cut.style.setProperty('--py',y*.14+'px');cut.style.setProperty('--mx',hmx*-22+'px')}
+    if(y<H*1.2){cut.style.setProperty('--py',y*.18+'px');cut.style.setProperty('--mx',hmx*-26+'px');glow.style.marginLeft=hmx*40+'px';glow.style.marginTop=hmy*30+'px'}
     hmq.forEach(m=>{m.x-= (m.s*1.2+m.s*Math.abs(vel)*.4)*dt;const w=m.el.scrollWidth/2;if(m.x<-w)m.x+=w;if(m.x>0)m.x-=w;m.el.style.transform=`translate3d(${m.x}px,0,0)`});
     /* reels */
     const rr=rl.getBoundingClientRect();if(rr.bottom>0&&rr.top<H){const sp=(.6+Math.abs(vel)*.35)*dt;o1-=sp;o2+=sp;const w1=r1.scrollWidth/2,w2=r2.scrollWidth/2;if(o1<-w1)o1+=w1;if(o2>0)o2-=w2;r1.style.transform=`translate3d(${o1}px,0,0) skewX(${clamp(-vel*.25,-6,6)}deg)`;r2.style.transform=`translate3d(${o2}px,0,0) skewX(${clamp(-vel*.25,-6,6)}deg)`}
@@ -546,8 +581,6 @@ const frame=now=>{
     const b=bim.getBoundingClientRect();if(b.bottom>0&&b.top<H){const q=clamp(1-(b.top+b.height)/(H+b.height),0,1);bimg.style.setProperty('--by',(q-.5)*-18+'%');bim.style.setProperty('--cl',clamp(12-(1-b.top/H)*24,0,12)+'%')}
     /* excerpt page */
     const g=pg.getBoundingClientRect();if(g.top<H*1.2&&g.bottom>0){const q=clamp((H-g.top)/(H*.8),0,1),e=1-(1-q)**3;pg.style.setProperty('--rx',(1-e)*14+'deg');pg.style.setProperty('--rz',(1-e)*-3+'deg');pg.style.setProperty('--ty',(1-e)*80+'px')}
-    /* merch marquee */
-    const nr=ncb.getBoundingClientRect();if(nr.bottom>0&&nr.top<H){on-=(.8+Math.abs(vel)*.5)*dt;const w=ncb.scrollWidth/2;if(on<-w)on+=w;ncb.style.transform=`translate3d(${on}px,0,0)`}
     /* cursor */
     rx+=(mx-rx)*.16;ry+=(my-ry)*.16;cu.style.transform=`translate3d(${mx}px,${my}px,0)`;cr.style.transform=`translate3d(${rx}px,${ry}px,0)`;
   }
