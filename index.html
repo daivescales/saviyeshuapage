@@ -8,19 +8,18 @@
 <meta name="description" content="Read the room. Read the algorithm. Same skill. The Savinoclout system, in two halves.">
 <meta name="theme-color" content="#050505">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Shantell+Sans:wght@600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bk:#050505;--p1:#0c0c0c;--p2:#141414;--w:#f3f2ef;--g:#8a8a88;--g2:#b9b9b6;--r:#e3061e;--ln:rgba(255,255,255,.09);--s:'Inter Tight',system-ui,sans-serif;--sf:'Instrument Serif',Georgia,serif;--e:cubic-bezier(.16,1,.3,1);--e2:cubic-bezier(.76,0,.24,1)}
+:root{color-scheme:dark;--bk:#050505;--p1:#0c0c0c;--p2:#141414;--w:#f3f2ef;--g:#8a8a88;--g2:#b9b9b6;--r:#e3061e;--ln:rgba(255,255,255,.09);--s:'Instrument Sans',system-ui,sans-serif;--d:'Outfit',system-ui,sans-serif;--hw:'Shantell Sans',cursive;--sf:'Instrument Serif',Georgia,serif;--e:cubic-bezier(.16,1,.3,1);--e2:cubic-bezier(.76,0,.24,1)}
 *{box-sizing:border-box;min-width:0}
 html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto}
-body{margin:0;background:var(--bk);color:var(--w);font:400 17px/1.6 var(--s);overflow-x:clip;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+body{margin:0;background:var(--bk);color:var(--w);font:400 16.5px/1.8 var(--s);overflow-x:clip;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--r);color:#fff}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,p{margin:0}
 .w{max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
-.lb{display:inline-flex;align-items:center;gap:10px;font:500 13.5px var(--s);color:var(--g2);margin-bottom:26px}
-.lb::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--r)}
-.h2{font:600 clamp(42px,6.6vw,104px)/.94 var(--s);letter-spacing:-.055em}
+.lb{display:inline-block;font:600 clamp(17px,1.5vw,20px)/1.3 var(--hw);text-transform:lowercase;color:var(--r);margin-bottom:22px;transform:rotate(-1.5deg)}
+.h2{font:700 clamp(38px,5.4vw,80px)/1.04 var(--d);letter-spacing:-.03em}
 .h2 em,.h1 em{font:italic 400 1.04em/.9 var(--sf);letter-spacing:-.02em;color:var(--r)}
 .ch{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
 .ch>span{display:inline-block;transform:translateY(108%) rotate(6deg);transform-origin:0 100%;transition:transform 1.1s var(--e)}
@@ -43,7 +42,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 #ld .pn{position:absolute;inset:0;background:var(--bk);transition:transform 1.1s var(--e2)}
 #ld .pn.r{background:var(--r);transition-delay:.08s}
 #ld.out .pn{transform:translateY(-100%)}
-#ld .ct{position:relative;z-index:2;display:flex;align-items:baseline;gap:14px;font:600 clamp(28px,4vw,48px)/1 var(--s);letter-spacing:-.05em;transition:opacity .4s}
+#ld .ct{position:relative;z-index:2;display:flex;align-items:baseline;gap:14px;font:700 clamp(28px,4vw,48px)/1 var(--d);letter-spacing:-.03em;transition:opacity .4s}
 #ld.out .ct{opacity:0}
 #ld .ct i{font:italic 400 1.1em var(--sf);color:var(--r)}
 #ld .nm{font:500 14px var(--s);color:var(--g);letter-spacing:0;min-width:3ch}
@@ -68,7 +67,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .nav .w{display:flex;align-items:center;justify-content:space-between;height:84px}
 .nav .in2{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 10px 0 22px;height:60px;border-radius:99px;transition:background .5s,box-shadow .5s,backdrop-filter .5s}
 .nav.s .in2{background:rgba(12,12,12,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px var(--ln)}
-.wm{font:600 21px/1 var(--s);letter-spacing:-.05em;display:flex;align-items:baseline}
+.wm{font:700 21px/1 var(--d);letter-spacing:-.03em;display:flex;align-items:baseline}
 .wm i{font:italic 400 1.12em var(--sf);color:var(--r);letter-spacing:-.02em}
 .nav .lk{display:flex;gap:4px}
 .nav .lk a{position:relative;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;font-weight:500;font-size:14.5px;color:var(--g2);overflow:hidden}
@@ -81,27 +80,27 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <header class="nav" id="nav"><div class="w"><div class="in2">
 <a class="wm" href="#top">savino<i>clout</i></a>
 <nav class="lk" aria-label="Main"><a href="#system"><span><b>The system</b><b>The system</b></span></a><a href="#course"><span><b>The course</b><b>The course</b></span></a><a href="#merch"><span><b>nocloutwear</b><b>nocloutwear</b></span></a><a href="#faq"><span><b>FAQ</b><b>FAQ</b></span></a></nav>
-<div class="r"><a class="btn o" data-wh="login" href="#" target="_blank" rel="noopener" style="min-height:44px;padding:0 18px;font-size:14px">Log in</a><a class="btn mag" href="#access">Get access</a></div>
+<div class="r"><a class="btn o" data-wh="login" href="#" style="min-height:44px;padding:0 18px;font-size:14px">Log in</a><a class="btn mag" href="#access">Get access</a></div>
 </div></div></header>
 
 <main id="top">
 <style>
 .hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);overflow:hidden}
 .hl{display:flex;flex-direction:column;justify-content:flex-end;padding:150px clamp(20px,4vw,56px) 64px max(clamp(20px,4vw,56px),calc((100vw - 1320px)/2 + 56px));position:relative;z-index:2}
-.h1{font:600 clamp(54px,7.6vw,126px)/.92 var(--s);letter-spacing:-.06em;margin-bottom:36px}
+.h1{font:700 clamp(48px,6.4vw,104px)/1.02 var(--d);letter-spacing:-.03em;margin-bottom:36px}
 .hero .sub{font-size:clamp(17px,1.45vw,20px);color:var(--g2);max-width:430px;margin-bottom:38px}
 .ctas{display:flex;flex-wrap:wrap;gap:10px}
 .st{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;margin-top:64px;padding-top:26px;border-top:1px solid var(--ln)}
 .st div{padding-right:clamp(22px,3vw,44px);margin-right:clamp(22px,3vw,44px);border-right:1px solid var(--ln)}
 .st div:last-child{border:0;margin:0}
-.st b{display:block;font:600 clamp(36px,3.4vw,50px)/1 var(--s);letter-spacing:-.05em}
+.st b{display:block;font:700 clamp(36px,3.4vw,50px)/1 var(--d);letter-spacing:-.03em}
 .st span{font-size:13.5px;color:var(--g)}
 .hx{opacity:0;transform:translateY(24px);transition:opacity 1.1s var(--e),transform 1.1s var(--e)}
 .go .hx{opacity:1;transform:none}
 .hr{position:relative;background:var(--r);clip-path:inset(100% 0 0 0);transition:clip-path 1.5s var(--e2) .2s;overflow:hidden}
 .go .hr{clip-path:inset(0)}
 .hr .bg{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:0;opacity:.18}
-.hr .bg div{display:flex;width:max-content;font:600 clamp(90px,11vw,180px)/.9 var(--s);letter-spacing:-.06em;color:#000;white-space:nowrap;will-change:transform}
+.hr .bg div{display:flex;width:max-content;font:700 clamp(90px,11vw,180px)/.9 var(--d);letter-spacing:-.03em;color:#000;white-space:nowrap;will-change:transform}
 .hr .bg div span{padding-right:.35em}
 .hr .bg div:nth-child(2){font-family:var(--sf);font-style:italic;font-weight:400;letter-spacing:-.03em}
 .hr .fig{position:absolute;left:50%;bottom:0;width:min(88%,560px);transform:translateX(-50%)}
@@ -122,7 +121,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <span class="lb hx">three years of figuring it out</span>
 <h1 class="h1 sp" id="h1" data-split>Most people think going viral is luck. <em>It isn't.</em></h1>
 <p class="sub hx" style="transition-delay:.55s">Read the room. Read the algorithm. Same skill. I'll show you both.</p>
-<div class="ctas hx" style="transition-delay:.65s"><a class="btn mag" href="#access" data-cur="Join">Get access <span class="ar"><b>→</b><b>→</b></span></a><a class="btn o mag" data-wh="login" href="#" target="_blank" rel="noopener">Log in</a></div>
+<div class="ctas hx" style="transition-delay:.65s"><a class="btn mag" href="#access" data-cur="Join">Get access <span class="ar"><b>→</b><b>→</b></span></a><a class="btn o mag" data-wh="login" href="#">Log in</a></div>
 <div class="st hx" style="transition-delay:.75s">
 <div><b data-n="10">0</b><span>lessons</span></div>
 <div><b data-n="2">0</b><span>halves, one system</span></div>
@@ -140,7 +139,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <style>
 .mf{height:280vh;position:relative}
 .mf .sk{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden}
-.mf p{font:600 clamp(32px,4.7vw,72px)/1.04 var(--s);letter-spacing:-.05em;max-width:1200px}
+.mf p{font:700 clamp(30px,4.2vw,64px)/1.12 var(--d);letter-spacing:-.03em;max-width:1200px}
 .mf p span{color:rgba(255,255,255,.1);transition:color .25s}
 .mf p span.on{color:var(--w)}
 .mf p span.rd{font:italic 400 1.06em var(--sf);letter-spacing:-.02em}
@@ -159,8 +158,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .row{display:flex;gap:14px;width:max-content;will-change:transform;margin-bottom:14px}
 .row figure{margin:0;width:clamp(190px,19vw,270px);aspect-ratio:280/436;overflow:hidden;position:relative;border-radius:14px;background:var(--p2)}
 .row figure:nth-child(odd){transform:translateY(10px)}
-.row img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(.9);transform:scale(1.04);transition:filter .8s var(--e),transform 1s var(--e)}
-.row figure:hover img{filter:none;transform:scale(1.1)}
+.row img,.row video{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05) brightness(.9);transform:scale(1.04);transition:filter .8s var(--e),transform 1s var(--e)}
+.row video{filter:none}
+.row figure:hover img,.row figure:hover video{filter:none;transform:scale(1.1)}
 .row figure::after{content:'';position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
 .rl .ftr{display:flex;justify-content:center;margin-top:44px}
 </style>
@@ -175,11 +175,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .cr:last-of-type{border-bottom:1px solid var(--ln)}
 .cr::before{content:'';position:absolute;inset:0 calc(-1 * clamp(20px,4vw,56px));background:var(--r);clip-path:inset(50% 0 50% 0);transition:clip-path .7s var(--e);z-index:-1}
 .cr:hover::before{clip-path:inset(0)}
-.cr h3{font:600 clamp(30px,3.4vw,50px)/1 var(--s);letter-spacing:-.05em;transition:transform .7s var(--e)}
+.cr h3{font:700 clamp(30px,3.4vw,50px)/1 var(--d);letter-spacing:-.03em;transition:transform .7s var(--e)}
 .cr:hover h3{transform:translateX(14px)}
 .cr p{color:var(--g);transition:color .4s;max-width:440px}
 .cr:hover p{color:#fff}
-.cr b{font:600 clamp(34px,3.4vw,50px)/1 var(--s);letter-spacing:-.05em;display:flex;align-items:center;gap:22px}
+.cr b{font:700 clamp(34px,3.4vw,50px)/1 var(--d);letter-spacing:-.03em;display:flex;align-items:center;gap:22px}
 .cr b i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);font:400 20px var(--s);font-style:normal;transition:transform .7s var(--e),background .4s}
 .cr:hover b i{transform:rotate(-45deg);background:#fff;color:var(--bk)}
 .co .all{display:inline-flex;margin-top:30px;color:var(--g2);font-weight:500;min-height:44px;align-items:center;gap:8px;transition:color .3s,gap .4s var(--e)}
@@ -240,11 +240,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .cs .h2{margin-bottom:64px}
 .hv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:90px}
 .hv .sl{padding:clamp(30px,3.6vw,48px)}
-.hv h3{font:600 clamp(34px,3.4vw,50px)/1 var(--s);letter-spacing:-.05em;margin-bottom:6px}
+.hv h3{font:700 clamp(34px,3.4vw,50px)/1 var(--d);letter-spacing:-.03em;margin-bottom:6px}
 .hv small{display:block;font:italic 400 24px var(--sf);color:var(--r);margin-bottom:22px}
 .hv p{color:var(--g2);font-size:17.5px}
 .oc{list-style:none;margin:0 0 90px;padding:0;counter-reset:o}
-.oc li{counter-increment:o;display:grid;grid-template-columns:80px minmax(0,1fr) auto;align-items:center;gap:20px;padding:30px 0;border-top:1px solid var(--ln);font:500 clamp(22px,2.6vw,38px)/1.15 var(--s);letter-spacing:-.04em;position:relative;transition:color .4s}
+.oc li{counter-increment:o;display:grid;grid-template-columns:80px minmax(0,1fr) auto;align-items:center;gap:20px;padding:30px 0;border-top:1px solid var(--ln);font:700 clamp(22px,2.6vw,38px)/1.15 var(--d);letter-spacing:-.03em;position:relative;transition:color .4s}
 .oc li:last-child{border-bottom:1px solid var(--ln)}
 .oc li::before{content:counter(o,decimal-leading-zero);font:500 14px var(--s);letter-spacing:0;color:var(--r)}
 .oc li::after{content:'';position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--r);transform:scaleX(0);transform-origin:right;transition:transform .8s var(--e)}
@@ -253,7 +253,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .oc li:hover i{opacity:1;transform:none}
 .nm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .nm div{padding:clamp(24px,3vw,38px);border-radius:22px;background:var(--bk);border:1px solid var(--ln)}
-.nm b{display:block;font:600 clamp(52px,6vw,96px)/1 var(--s);letter-spacing:-.06em;margin-bottom:8px}
+.nm b{display:block;font:700 clamp(52px,6vw,96px)/1 var(--d);letter-spacing:-.03em;margin-bottom:8px}
 .nm div>span{color:var(--g);font-size:14.5px}
 .cs .fb{margin-top:56px;font:italic 400 clamp(28px,3.2vw,44px)/1.15 var(--sf);text-align:center}
 @media(max-width:760px){.hv{grid-template-columns:1fr}.nm{grid-template-columns:repeat(2,minmax(0,1fr))}.oc li{grid-template-columns:44px minmax(0,1fr)}.oc li i{display:none}}
@@ -284,7 +284,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .pg{background:var(--w);color:#111;padding:clamp(32px,5vw,72px);border-radius:6px;transform:rotateX(var(--rx,8deg)) rotateZ(var(--rz,-2deg)) translateY(var(--ty,40px));transform-origin:50% 0;box-shadow:0 60px 140px -50px rgba(227,6,30,.5);will-change:transform}
 .pg .hd{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dadad6;padding-bottom:16px;margin-bottom:38px;font-size:13.5px;color:#666}
 .pg .hd b{color:var(--r);font-weight:600}
-.pg h3{font:600 clamp(40px,4.8vw,70px)/.95 var(--s);letter-spacing:-.055em;margin-bottom:14px}
+.pg h3{font:700 clamp(40px,4.8vw,70px)/.95 var(--d);letter-spacing:-.03em;margin-bottom:14px}
 .pg .by{font:italic 400 26px var(--sf);color:var(--r);margin-bottom:36px}
 .pg p{font-size:18px;line-height:1.65;margin-bottom:18px}
 .pg .lead{font-size:20.5px;font-weight:500;letter-spacing:-.015em}
@@ -315,11 +315,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 
 <style>
 .nc{position:relative;overflow:hidden;background:var(--r);padding:clamp(80px,9vw,130px) 0}
-.nc .big{display:flex;width:max-content;font:600 clamp(110px,16vw,250px)/.85 var(--s);letter-spacing:-.065em;color:transparent;-webkit-text-stroke:1.2px rgba(0,0,0,.4);margin-bottom:70px;white-space:nowrap;will-change:transform}
+.nc .big{display:flex;width:max-content;font:700 clamp(110px,16vw,250px)/.85 var(--d);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.2px rgba(0,0,0,.4);margin-bottom:70px;white-space:nowrap;will-change:transform}
 .nc .big span{padding-right:.25em}
 .nc .big span:nth-child(even){font:italic 400 1.05em var(--sf);letter-spacing:-.03em}
 .ncg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
-.nc .lb{color:#fff}.nc .lb::before{background:#fff}
+.nc .lb{color:var(--bk)}
 .nc .h2 em{color:var(--bk)}
 .nc p{font-size:clamp(17px,1.5vw,20px);max-width:460px;margin-bottom:32px;color:#fff}
 .nc .btn{background:var(--bk)}
@@ -341,8 +341,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .cd.hot::after{background:radial-gradient(520px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.14),transparent 50%)}
 .cd .tg2{font:500 13px var(--s);color:var(--g2);margin-bottom:28px;display:flex;justify-content:space-between}
 .cd.hot .tg2{color:#fff}
-.cd h3{font:600 clamp(32px,3.2vw,46px)/1 var(--s);letter-spacing:-.05em;margin-bottom:14px}
-.cd .pr{font:600 clamp(64px,6.4vw,100px)/.9 var(--s);letter-spacing:-.065em;margin-bottom:18px}
+.cd h3{font:700 clamp(32px,3.2vw,46px)/1 var(--d);letter-spacing:-.03em;margin-bottom:14px}
+.cd .pr{font:700 clamp(64px,6.4vw,100px)/.9 var(--d);letter-spacing:-.03em;margin-bottom:18px}
 .cd .pr sup{font-size:.36em;vertical-align:top;position:relative;top:.25em;margin-right:4px;font-weight:500}
 .cd .ds{font-size:17px;color:var(--g2);margin-bottom:30px;max-width:420px}
 .cd.hot .ds{color:#fff}
@@ -361,8 +361,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <span class="lb rv">access</span>
 <h2 class="h2 sp" data-split>Start with <em>attention</em></h2>
 <div class="pc">
-<article class="sl cd tl rv"><div class="tg2"><span>The Read</span><span>One-time</span></div><h3>Social Confidence</h3><div class="pr"><sup>$</sup>250</div><p class="ds">Read the room. Calibrate. Move with intention.</p><ul class="fl" data-f="Clip breakdowns of real approaches|Presence, reading a room, the approach|Progress tracking and a training log|Downloadable worksheets and field cards"></ul><a class="btn mag" data-wh="social" href="#" target="_blank" rel="noopener" data-cur="Buy">Get access <span class="ar"><b>→</b><b>→</b></span></a></article>
-<article class="sl cd hot tl rv"><div class="tg2"><span>The Read + The Viral Code</span><span>One-time</span></div><h3>Personal Growth</h3><div class="pr"><sup>$</sup>450</div><p class="ds">Discord, one on one mentorship, and personalised videos. The Viral Code is included.</p><ul class="fl" data-f="Discord community|One on one mentorship|Personalised videos sent in Discord"></ul><a class="btn mag" data-wh="growth" href="#" target="_blank" rel="noopener" data-cur="Buy">Get access <span class="ar"><b>→</b><b>→</b></span></a></article>
+<article class="sl cd tl rv"><div class="tg2"><span>The Read</span><span>One-time</span></div><h3>Social Confidence</h3><div class="pr"><sup>$</sup>250</div><p class="ds">Read the room. Calibrate. Move with intention.</p><ul class="fl" data-f="Clip breakdowns of real approaches|Presence, reading a room, the approach|Progress tracking and a training log|Downloadable worksheets and field cards"></ul><a class="btn mag" data-wh="social" href="#" data-cur="Buy">Get access <span class="ar"><b>→</b><b>→</b></span></a></article>
+<article class="sl cd hot tl rv"><div class="tg2"><span>The Read + The Viral Code</span><span>One-time</span></div><h3>Personal Growth</h3><div class="pr"><sup>$</sup>450</div><p class="ds">Discord, one on one mentorship, and personalised videos. The Viral Code is included.</p><ul class="fl" data-f="Discord community|One on one mentorship|Personalised videos sent in Discord"></ul><a class="btn mag" data-wh="growth" href="#" data-cur="Buy">Get access <span class="ar"><b>→</b><b>→</b></span></a></article>
 </div>
 <p class="sc"><span>Checkout on Whop</span><span>Ten day refund window</span><span>Lifetime access</span></p>
 </div></section>
@@ -372,7 +372,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fqg{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(30px,6vw,96px)}
 details{border-top:1px solid var(--ln)}
 details:last-child{border-bottom:1px solid var(--ln)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 0;font:500 clamp(18px,1.6vw,21px) var(--s);letter-spacing:-.02em;min-height:44px;transition:color .3s,padding .5s var(--e)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 0;font:700 clamp(18px,1.6vw,21px) var(--d);letter-spacing:-.03em;min-height:44px;transition:color .3s,padding .5s var(--e)}
 summary:hover{color:var(--r);padding-left:10px}
 summary::-webkit-details-marker{display:none}
 summary i{flex:none;position:relative;width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--ln);transition:background .4s,box-shadow .4s}
@@ -394,7 +394,7 @@ details p{padding:0 60px 30px 0;color:var(--g2);font-size:17px}
 
 <style>
 footer{position:relative;border-top:1px solid var(--ln);padding:clamp(80px,9vw,130px) 0 36px;overflow:hidden}
-.fbig{font:600 clamp(56px,11vw,196px)/.88 var(--s);letter-spacing:-.07em;margin-bottom:80px}
+.fbig{font:700 clamp(52px,9.6vw,170px)/.95 var(--d);letter-spacing:-.03em;margin-bottom:80px}
 .fbig em{font:italic 400 1.04em var(--sf);letter-spacing:-.03em;color:var(--r)}
 .fr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;align-items:center;padding-top:30px;border-top:1px solid var(--ln)}
 .fr nav{display:flex;flex-wrap:wrap;gap:4px 24px}
@@ -412,7 +412,7 @@ footer{position:relative;border-top:1px solid var(--ln);padding:clamp(80px,9vw,1
 <h2 class="fbig sp" data-split>this is only the <em>beginning.</em></h2>
 <div class="fr">
 <a class="wm" href="#top">savino<i>clout</i></a>
-<nav aria-label="Footer"><a href="https://nocloutwear.com/" target="_blank" rel="noopener">nocloutwear</a><a href="https://savinoclout-rizz-blueprint.vercel.app/terms" target="_blank" rel="noopener">Terms</a><a href="https://savinoclout-rizz-blueprint.vercel.app/privacy" target="_blank" rel="noopener">Privacy</a><a href="https://savinoclout-rizz-blueprint.vercel.app/refunds" target="_blank" rel="noopener">Refunds</a><a data-wh="login" href="#" target="_blank" rel="noopener">Log in</a></nav>
+<nav aria-label="Footer"><a href="https://nocloutwear.com/" target="_blank" rel="noopener">nocloutwear</a><a href="https://savinoclout-rizz-blueprint.vercel.app/terms" target="_blank" rel="noopener">Terms</a><a href="https://savinoclout-rizz-blueprint.vercel.app/privacy" target="_blank" rel="noopener">Privacy</a><a href="https://savinoclout-rizz-blueprint.vercel.app/refunds" target="_blank" rel="noopener">Refunds</a><a data-wh="login" href="#">Log in</a></nav>
 <div class="so" id="so"></div>
 </div>
 <div class="cp"><span>© 2026 Savinoclout. savinoclout.com</span><button id="tt" type="button">Back to top ↑</button></div>
@@ -422,10 +422,12 @@ footer{position:relative;border-top:1px solid var(--ln);padding:clamp(80px,9vw,1
 <script>
 {
 /* ===== WHOP LINKS — paste your real links here ===== */
+/* Buttons go to the existing Savinoclout app (Whop checkout + course login live there) */
+const APP='https://savinoclout-rizz-blueprint.vercel.app';
 const WHOP={
-  social:'https://whop.com/checkout/YOUR_SOCIAL_CONFIDENCE_PLAN_ID',
-  growth:'https://whop.com/checkout/YOUR_PERSONAL_GROWTH_PLAN_ID',
-  login:'https://whop.com/login'
+  social:APP+'/checkout/social-confidence',
+  growth:APP+'/checkout/personal-growth',
+  login:APP+'/login?next=/learn'
 };
 document.querySelectorAll('[data-wh]').forEach(a=>a.href=WHOP[a.dataset.wh]);
 
@@ -453,7 +455,9 @@ const mft=$('#mft');
 mft.innerHTML=mft.textContent.split('|').map((seg,i)=>seg.trim().split(/\s+/).filter(Boolean).map(w=>`<span class="${i%2?'rd':''}">${w}</span>`).join(' ')).join(' ');
 const mw=[...mft.querySelectorAll('span')];
 
-const reel=n=>`<figure><img src="assets/reel-${n}.jpg" alt="Reel thumbnail" loading="lazy"></figure>`;
+/* ===== VIDEOS: drop mp4s in assets/videos and list them here ===== */
+const VIDEOS=[];
+const reel=n=>VIDEOS.length?`<figure><video src="assets/videos/${VIDEOS[(n-1)%VIDEOS.length]}" muted loop playsinline autoplay preload="auto" disablepictureinpicture></video></figure>`:`<figure><img src="assets/reel-${n}.jpg" alt="Reel thumbnail" loading="lazy"></figure>`;
 const a1=[1,2,3,4,5],a2=[4,5,1,2,3];
 $('#r1').innerHTML=[...a1,...a1,...a1,...a1].map(reel).join('');
 $('#r2').innerHTML=[...a2,...a2,...a2,...a2].map(reel).join('');
