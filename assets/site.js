@@ -26,6 +26,12 @@ window.SAVI = {
       stats: [['9', 'lessons'], ['1:1', 'mentorship'], ['∞', 'access']]
     }
   },
+  // true  = Whop's checkout form embedded right on the page.
+  // false = button that opens Whop's hosted checkout page.
+  // Whop currently answers "This checkout is no longer available" to the embedded form for both plans
+  // (the hosted page works), so this stays false until embedded checkout is enabled on Whop.
+  EMBED: false,
+  hostedUrl(plan) { return `https://whop.com/checkout/${plan}/`; },
   // Must match the course app's REFUND_CONSENT_TEXT / VERSION exactly (lib/legal.ts).
   CONSENT: 'I have read the terms and understand there is a ten day refund window from the date of purchase.',
   CONSENT_V: 'v2-2026-08-13',
