@@ -1,21 +1,23 @@
 /* Savi Yeshua — ankh brand layer.
-   Adds the <symbol id="ankh"> sprite and a field of low-opacity ankhs that drift
-   behind/over the page. Include on every page: <script src="/assets/ankh.js" defer></script>
-   Opt out of the floating field on a page with <body data-ankh="off">. */
+   Adds the <symbol id="ankh"> sprite and a few very faint ankhs that drift in the page margins.
+   The ankh is one connected monoline mark: loop, crossbar and stem share one stroke.
+   Callers set the colour (stroke) and weight (stroke-width) on the <svg>.
+   Include on every page: <script src="/assets/ankh.js" defer></script>
+   Opt out of the floating ankhs on a page with <body data-ankh="off">. */
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
   const PATHS =
-    '<path d="M50 84C33 66 23 50 25 33 26 17 37 6 50 6s24 11 25 27c2 17-8 33-25 51z"/>' +
-    '<path d="M50 73C38 59 31 47 32.5 34 33.6 21 41 13 50 13s16.4 8 17.5 21c1.5 13-5.5 25-17.5 39z"/>' +
-    '<path d="M47 85.5 11 80.5 9.5 99.5 46.5 94 42 173H58L53.5 94 90.5 99.5 89 80.5 53 85.5Q50 87.5 47 85.5Z"/>';
+    '<path d="M50 80C33 64 26 48 26 34 26 18 37 8 50 8s24 10 24 26c0 14-7 30-24 46Z"/>' +
+    '<path d="M14 84H86M50 80V174"/>';
   window.SAVI_ANKH = PATHS;
 
-  // sprite
+  // sprite (ankh + Discord mark)
   if (!document.getElementById('ankh')) {
     const sp = document.createElementNS(NS, 'svg');
     sp.setAttribute('aria-hidden', 'true');
     sp.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
-    sp.innerHTML = `<symbol id="ankh" viewBox="0 0 100 180">${PATHS}</symbol>`;
+    sp.innerHTML = `<symbol id="ankh" viewBox="0 0 100 180">${PATHS}</symbol>` +
+      `<symbol id="dsc" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></symbol>`;
     document.body.prepend(sp);
   }
 
@@ -25,55 +27,23 @@
 
   const css = document.createElement('style');
   css.textContent = `
-.ankf{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden;contain:strict}
-.ankf svg{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:calc(var(--s)*1.8);fill:none;stroke:var(--c);stroke-width:var(--sw);stroke-linejoin:round;opacity:0;
-  transform:translate3d(0,0,0) rotate(var(--r));animation:ankIn 2.4s cubic-bezier(.16,1,.3,1) var(--d) forwards,ankDrift var(--t) ease-in-out var(--d) infinite alternate;will-change:transform}
+.ankf{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict}
+.ankf svg{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:calc(var(--s)*1.8);fill:none;stroke:var(--c);stroke-width:7;stroke-linejoin:round;opacity:0;
+  transform:rotate(var(--r));animation:ankIn 2s cubic-bezier(.16,1,.3,1) var(--d) forwards,ankDrift var(--t) ease-in-out var(--d) infinite alternate}
 @keyframes ankIn{to{opacity:var(--o)}}
-@keyframes ankDrift{
-  0%{transform:translate3d(0,0,0) rotate(var(--r))}
-  50%{transform:translate3d(var(--dx),calc(var(--dy)*-1),0) rotate(calc(var(--r) + var(--rr)))}
-  100%{transform:translate3d(calc(var(--dx)*-.6),var(--dy),0) rotate(calc(var(--r) - var(--rr)))}}
+@keyframes ankDrift{to{transform:translate3d(0,-18px,0) rotate(calc(var(--r) + 5deg))}}
 @media (prefers-reduced-motion:reduce){.ankf svg{animation:ankIn .01s forwards}}
 @media print{.ankf{display:none}}`;
   document.head.appendChild(css);
 
+  // A handful, kept to the outer edges so they never sit behind text.
+  const SPOTS = small
+    ? [[86, 18, 26, 1, 10], [5, 78, 28, 0, -8]]
+    : [[3, 16, 44, 0, -12], [92, 30, 38, 1, 10], [5, 76, 40, 1, 8]];
   const layer = document.createElement('div');
   layer.className = 'ankf';
   layer.setAttribute('aria-hidden', 'true');
-
-  // Spread them across a loose grid so they never clump.
-  const cols = small ? 3 : 5, rows = small ? 4 : 3;
-  let seed = 7;
-  const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
-  let html = '';
-  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-    const red = rnd() < .42;
-    const s = (small ? 22 : 26) + rnd() * (small ? 26 : 46);
-    const x = ((c + .15 + rnd() * .7) / cols) * 100;
-    const y = ((r + .1 + rnd() * .7) / rows) * 100;
-    const o = red ? .09 + rnd() * .06 : .06 + rnd() * .05;
-    html += `<svg viewBox="0 0 100 180" style="--x:${x.toFixed(1)}%;--y:${y.toFixed(1)}%;--s:${s.toFixed(0)}px;--c:${red ? '#d9101c' : '#0b0b0b'};--o:${o.toFixed(3)};--sw:${(3.2 + rnd() * 1.6).toFixed(1)};--r:${(-24 + rnd() * 48).toFixed(0)}deg;--rr:${(4 + rnd() * 9).toFixed(0)}deg;--dx:${(-30 + rnd() * 60).toFixed(0)}px;--dy:${(16 + rnd() * 34).toFixed(0)}px;--t:${(14 + rnd() * 14).toFixed(1)}s;--d:${(RM ? 0 : .4 + rnd() * 1.8).toFixed(2)}s"><use href="#ankh"/></svg>`;
-  }
-  layer.innerHTML = html;
+  layer.innerHTML = SPOTS.map(([x, y, s, red, r], i) =>
+    `<svg viewBox="0 0 100 180" style="--x:${x}%;--y:${y}%;--s:${s}px;--c:${red ? '#d9101c' : '#0b0b0b'};--o:${red ? .09 : .06};--r:${r}deg;--t:${16 + i * 3}s;--d:${RM ? 0 : .3 + i * .25}s"><use href="#ankh"/></svg>`).join('');
   document.body.appendChild(layer);
-
-  // Gentle scroll parallax so the field feels alive while reading.
-  if (RM) return;
-  // Each one travels at its own speed and wraps around off-screen, so the field never empties.
-  const items = [...layer.children].map((el, i) => ({ el, k: ((i * 37) % 9 + 3) / 100, p: parseFloat(el.style.getPropertyValue('--y')) / 100 }));
-  let raf = 0;
-  const onScroll = () => {
-    if (raf) return;
-    raf = requestAnimationFrame(() => {
-      raf = 0;
-      const y = scrollY, H = innerHeight, pad = 160, span = H + pad * 2;
-      items.forEach(({ el, k, p }) => {
-        const base = p * H;
-        const top = ((((base + pad - y * k) % span) + span) % span) - pad;
-        el.style.translate = `0 ${(top - base).toFixed(1)}px`;
-      });
-    });
-  };
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll, { passive: true });
 })();

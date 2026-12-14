@@ -11,4 +11,4 @@ Savi Yeshua's site. Static pages on Vercel, no build step.
 | `/signout`, `/signout?done=1` | `signout.html` | Signs out of the course app (its GET `/api/auth/logout?return=`), then shows the goodbye screen |
 
 Whop plan ids, the course app URL and the refund consent text live in `assets/site.js` (`window.SAVI`).
-The floating ankh brand layer is `assets/ankh.js` (add `data-ankh="off"` on `<body>` to turn it off for a page).
+The ankh mark and the Discord mark live in the sprite in `assets/ankh.js`, which also draws a few faint ankhs in the page margins (add `data-ankh="off"` on `<body>` to turn those off for a page). The free Discord link is `SAVI.DISCORD` in `assets/site.js`; any link with `data-discord` picks it up.
