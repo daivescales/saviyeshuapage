@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Same fonts as the landing page */
+body {
+  margin: 0;
+  font-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+}
+h1, h2 {
+  font-family: "Bricolage Grotesque", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+}

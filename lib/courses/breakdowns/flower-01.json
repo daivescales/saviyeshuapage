@@ -1,0 +1,104 @@
+{
+  "id": "flower-01",
+  "title": "Breakdown 01 — The Flower Approach",
+  "src": "",
+  "poster": "",
+  "duration": 46,
+  "cues": [
+    {
+      "id": "c1",
+      "start": 0.5,
+      "end": 4.5,
+      "type": "body",
+      "phase": "approach",
+      "title": "He walks in already comfortable",
+      "text": "No rushing, no hesitating at the edge. Shoulders down, normal pace. She sees someone calm before she hears a word."
+    },
+    {
+      "id": "c2",
+      "start": 4.5,
+      "end": 8.5,
+      "type": "line",
+      "phase": "open",
+      "title": "A polite open",
+      "quote": "Excuse me —",
+      "text": "He gets her attention without startling her. He comes in from the front, not from behind, and leaves her plenty of space."
+    },
+    {
+      "id": "c3",
+      "start": 8.5,
+      "end": 14,
+      "type": "line",
+      "phase": "compliment",
+      "key": true,
+      "title": "The truth, said plainly",
+      "quote": "I thought you looked beautiful, and I wanted to come tell you.",
+      "text": "No line, no setup, no question. He says exactly why he walked over. Honest is hard to argue with."
+    },
+    {
+      "id": "c4",
+      "start": 11,
+      "end": 15.5,
+      "type": "move",
+      "phase": "compliment",
+      "title": "The flower is a gift, not a trade",
+      "text": "He hands it over with nothing attached to it. He isn't using it to buy her attention, and that's why it lands."
+    },
+    {
+      "id": "c5",
+      "start": 15.5,
+      "end": 19.5,
+      "type": "read",
+      "phase": "read",
+      "key": true,
+      "title": "He stops talking",
+      "text": "This is the part most guys skip. He gives her room to answer and lets the silence do the work instead of filling it."
+    },
+    {
+      "id": "c6",
+      "start": 19.5,
+      "end": 24,
+      "type": "read",
+      "phase": "read",
+      "title": "Polite, or actually interested?",
+      "text": "She smiles AND asks something back. A smile alone isn't a green light. Asking him a question is."
+    },
+    {
+      "id": "c7",
+      "start": 24,
+      "end": 29,
+      "type": "move",
+      "phase": "connect",
+      "title": "He builds off what she gave him",
+      "text": "He doesn't jump to the next thing he planned to say. He picks up on her answer, so the conversation is about her."
+    },
+    {
+      "id": "c8",
+      "start": 29,
+      "end": 33,
+      "type": "principle",
+      "phase": "connect",
+      "title": "Playful, then sincere again",
+      "text": "A little humor drops the tension, and then he comes straight back to being real. He's playful without turning it into a performance."
+    },
+    {
+      "id": "c9",
+      "start": 33,
+      "end": 38.5,
+      "type": "move",
+      "phase": "close",
+      "key": true,
+      "title": "The ask comes after the connection",
+      "text": "He only asks once she's invested in the conversation, not in the first ten seconds. It's casual and easy for her to say no to."
+    },
+    {
+      "id": "c10",
+      "start": 38.5,
+      "end": 43,
+      "type": "principle",
+      "phase": "close",
+      "title": "He leaves while it's good",
+      "text": "He gets the number and doesn't hang around. Ending the moment on a high is part of the impression he leaves."
+    }
+  ]
+}

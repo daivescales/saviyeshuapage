@@ -1,0 +1,61 @@
+/* Savi course portal: theme + animations. Scoped to .savi-courses. */
+
+.savi-courses {
+  --savi-bg: #1f1f23;      /* lightish dark grey page */
+  --savi-panel: #28282d;   /* cards */
+  --savi-black: #0e0e10;   /* black accent */
+  --savi-red: #e0263a;
+  --savi-mute: #b4b4bb;
+  background: var(--savi-bg);
+  color: #f4f4f5;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.savi-courses ::selection {
+  background: rgba(224, 38, 58, 0.45);
+}
+
+/* pop-up entrance */
+@keyframes savi-cue-in {
+  0% { opacity: 0; transform: translateY(14px) scale(0.97); filter: blur(4px); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+.savi-cue-in { animation: savi-cue-in 0.42s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+
+/* key-moment banner */
+@keyframes savi-key-flash {
+  0% { opacity: 0; transform: translateY(-50%) scale(0.94); }
+  100% { opacity: 1; transform: translateY(-50%) scale(1); }
+}
+.savi-key-flash { animation: savi-key-flash 0.3s ease-out both; }
+
+/* demo-mode rose drift */
+@keyframes savi-drift {
+  0%, 100% { transform: translateY(-50%) rotate(-4deg); }
+  50% { transform: translateY(-52%) rotate(3deg); }
+}
+.savi-drift { animation: savi-drift 9s ease-in-out infinite; }
+
+/* page entrance */
+@keyframes savi-rise {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: none; }
+}
+.savi-rise { animation: savi-rise 0.5s ease-out both; }
+
+/* fullscreen player fills the screen */
+.savi-player:fullscreen {
+  aspect-ratio: auto;
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .savi-cue-in, .savi-key-flash, .savi-drift, .savi-rise { animation: none; }
+}
+
+/* in fullscreen on phones, bring the pop-ups back onto the video */
+.savi-player:fullscreen .savi-overlay { display: flex; }
