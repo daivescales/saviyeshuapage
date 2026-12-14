@@ -118,7 +118,7 @@
 .sk div:nth-child(3){height:110px}.sk div:last-child{height:56px;border-radius:99px;margin-top:8px}
 @keyframes sh{to{background-position:-200% 0}}
 .sk.off{opacity:0;transition:opacity .5s;pointer-events:none}
-#wco{position:relative;z-index:1;min-height:430px}
+#whopbox{position:relative;z-index:1;min-height:430px}
 .trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:18px;color:var(--mut);font-size:13px}
 .trust span{display:inline-flex;align-items:center;gap:7px}
 .trust span::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--red)}
@@ -265,7 +265,7 @@ app.innerHTML = `
         <small>Card, Apple Pay and more through Whop</small>
       </div>
       <div class="sk" id="sk"><div></div><div></div><div></div><div></div><div></div></div>
-      <div id="wco"></div>
+      <div id="whopbox"></div>
     </div>
     <p class="err" id="err" role="alert"></p>
     <div class="trust"><span>Instant access</span><span>Secure through Whop</span><span>Ten day refunds</span></div>
@@ -302,7 +302,7 @@ const agree = document.getElementById('agree'), cs = document.getElementById('cs
 let mounted = false;
 const mount = () => {
   if (mounted) return; mounted = true;
-  const el = document.getElementById('wco');
+  const el = document.getElementById('whopbox');
   const d = el.dataset;
   d.whopCheckoutPlanId = C.plan;
   d.whopCheckoutTheme = 'light';
