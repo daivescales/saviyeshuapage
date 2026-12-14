@@ -106,18 +106,27 @@ section{position:relative}
 .mf p span.rd{font:700 1.2em/1 var(--hw);letter-spacing:0}
 .mf p span.rd.on{color:var(--red)}
 
-/* courses quick list */
+/* course cards */
 .co .h2{margin-bottom:44px}
-.cr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:28px;align-items:center;padding:30px 26px;margin:0 -26px;border-radius:22px;transition:background .3s}
-.cr+.cr{border-top:1px solid var(--ln)}
-.cr:hover{background:var(--yel)}
-.cr h3{font:700 clamp(26px,2.8vw,38px)/1 var(--d);letter-spacing:-.03em}
-.cr p{color:var(--mut)}
-.cr:hover p{color:var(--ink)}
-.cr b{display:flex;align-items:center;gap:16px;font:700 clamp(28px,2.8vw,38px)/1 var(--d);letter-spacing:-.03em}
-.cr b i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--bg);font-style:normal;font-size:18px;transition:transform .4s var(--e)}
-.cr:hover b i{transform:rotate(-45deg)}
-@media(max-width:760px){.cr{grid-template-columns:1fr;gap:8px}}
+.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+.cc{position:relative;display:flex;flex-direction:column;padding:10px;border-radius:30px;background:var(--card);box-shadow:0 0 0 1px var(--ln),0 30px 60px -44px rgba(22,19,15,.5);transition:transform .5s var(--e),box-shadow .5s var(--e)}
+.cc:hover{transform:translateY(-6px);box-shadow:0 0 0 1.5px var(--ink),0 44px 80px -40px rgba(22,19,15,.55)}
+.cc .th{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#0d0b0b}
+.cc .th img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--e)}
+.cc:hover .th img{transform:scale(1.035)}
+.cc .bo{display:flex;flex-direction:column;flex:1;padding:24px 18px 14px}
+.cc .tg{font:600 12.5px var(--s);text-transform:uppercase;letter-spacing:.12em;color:var(--mut);margin-bottom:10px}
+.cc h3{font:700 clamp(26px,2.6vw,36px)/1 var(--d);letter-spacing:-.03em;margin-bottom:10px}
+.cc p{color:var(--mut)}
+.cc .ft{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:auto;padding-top:22px}
+.cc .pr{font:800 clamp(38px,3.6vw,50px)/1 var(--d);letter-spacing:-.045em}
+.cc .pr sup{font-size:.45em;vertical-align:top;position:relative;top:.15em;margin-right:2px}
+.cc .pr small{display:block;white-space:nowrap;margin-top:6px;font:500 13px var(--s);letter-spacing:0;color:var(--mut)}
+.cc .btn{pointer-events:none;white-space:nowrap;flex:none}
+.cc:hover .btn{background:#ff2a1d;box-shadow:0 16px 30px -12px rgba(255,59,47,.8)}
+.cc:hover .btn span{transform:translateX(4px)}
+.cc .bd{position:absolute;z-index:2;top:-14px;right:24px;padding:7px 14px;border-radius:99px;background:var(--yel);color:var(--ink);font:700 19px/1 var(--hw);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transform:rotate(4deg)}
+@media(max-width:760px){.cg{grid-template-columns:1fr;gap:28px}.cc .bo{padding:20px 12px 10px}.cc .btn{min-height:48px;padding:0 18px;font-size:14.5px}.cc .pr small{font-size:12px}}
 
 /* banner */
 .bn .im{border-radius:28px;overflow:hidden;aspect-ratio:1153/282;min-height:240px}
@@ -183,6 +192,10 @@ section{position:relative}
 .pc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .cd{position:relative;padding:clamp(30px,3.8vw,48px);border-radius:28px;background:var(--card);box-shadow:0 0 0 1px var(--ln);display:flex;flex-direction:column}
 .cd.hot{background:var(--red);color:#fff;box-shadow:none}
+.cd .ci{position:relative;aspect-ratio:16/9;margin:calc(clamp(30px,3.8vw,48px)*-1 + 10px) calc(clamp(30px,3.8vw,48px)*-1 + 10px) 28px;border-radius:20px;overflow:hidden;background:#0d0b0b}
+.cd .ci img{width:100%;height:100%;object-fit:cover}
+.cd.hot .ci{box-shadow:0 0 0 1px rgba(255,255,255,.3)}
+.cd .bd{z-index:2}
 .cd .tg{font:600 13px var(--s);text-transform:uppercase;letter-spacing:.1em;color:var(--mut);margin-bottom:20px}
 .cd.hot .tg{color:rgba(255,255,255,.8)}
 .cd .bd{position:absolute;top:-14px;right:28px;padding:7px 14px;border-radius:99px;background:var(--yel);color:var(--ink);font:700 19px/1 var(--hw);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transform:rotate(4deg)}
@@ -265,8 +278,10 @@ footer .btn{box-shadow:none}
 <section class="co pad" style="padding-top:0"><div class="w">
 <span class="lb rv">courses</span>
 <h2 class="h2 rv">Two courses. <span class="mk">Two prices.</span></h2>
-<a class="cr rv" data-wh="social" href="#" target="_blank" rel="noopener"><h3>Social Confidence</h3><p>Read the room. Calibrate. Move with intention.</p><b>$250<i>→</i></b></a>
-<a class="cr rv" data-wh="growth" href="#" target="_blank" rel="noopener"><h3>Personal Growth</h3><p>Discord, one on one mentorship, and personalised videos. The Viral Code is included.</p><b>$450<i>→</i></b></a>
+<div class="cg">
+<a class="cc rv" data-wh="social" href="#"><div class="th"><picture><source type="image/webp" srcset="assets/course-social-800.webp 800w, assets/course-social-1600.webp 1600w" sizes="(min-width:1180px) 560px, (min-width:760px) 46vw, 100vw"><img src="assets/course-social-800.jpg" srcset="assets/course-social-800.jpg 800w, assets/course-social-1600.jpg 1600w" sizes="(min-width:1180px) 560px, (min-width:760px) 46vw, 100vw" alt="Social Confidence Masterclass: Talk, Connect, Dominate" width="1600" height="900" loading="lazy" decoding="async"></picture></div><div class="bo"><div class="tg">The Read · video breakdowns</div><h3>Social Confidence</h3><p>Real approaches, broken down move by move. Read the room. Calibrate. Move with intention.</p><div class="ft"><div class="pr"><sup>$</sup>250<small>one-time · lifetime access</small></div><span class="btn">Get access <span>→</span></span></div></div></a>
+<a class="cc rv" data-wh="growth" href="#"><span class="bd">Viral Code included</span><div class="th"><picture><source type="image/webp" srcset="assets/course-brand-800.webp 800w, assets/course-brand-1600.webp 1600w" sizes="(min-width:1180px) 560px, (min-width:760px) 46vw, 100vw"><img src="assets/course-brand-800.jpg" srcset="assets/course-brand-800.jpg 800w, assets/course-brand-1600.jpg 1600w" sizes="(min-width:1180px) 560px, (min-width:760px) 46vw, 100vw" alt="Personal Brand Blueprint: Build, Grow, Monetize" width="1600" height="900" loading="lazy" decoding="async"></picture></div><div class="bo"><div class="tg">The Read + The Viral Code</div><h3>Personal Growth</h3><p>Discord, one on one mentorship, and personalised videos. The Viral Code is included.</p><div class="ft"><div class="pr"><sup>$</sup>450<small>one-time · lifetime access</small></div><span class="btn">Get access <span>→</span></span></div></div></a>
+</div>
 </div></section>
 
 <section class="bn" style="padding-bottom:clamp(88px,10vw,140px)"><div class="w">
@@ -323,8 +338,8 @@ footer .btn{box-shadow:none}
 <span class="lb rv">access</span>
 <h2 class="h2 rv">Start with <span class="mk">attention.</span></h2>
 <div class="pc">
-<article class="cd rv"><div class="tg">The Read · one-time</div><h3>Social Confidence</h3><div class="pr"><sup>$</sup>250</div><p class="ds">Read the room. Calibrate. Move with intention.</p><ul class="fl" data-f="Clip breakdowns of real approaches|Presence, reading a room, the approach|Progress tracking and a training log|Downloadable worksheets and field cards"></ul><a class="btn dk" data-wh="social" href="#">Get access <span>→</span></a></article>
-<article class="cd hot rv"><span class="bd">Viral Code included</span><div class="tg">The Read + The Viral Code · one-time</div><h3>Personal Growth</h3><div class="pr"><sup>$</sup>450</div><p class="ds">Discord, one on one mentorship, and personalised videos. The Viral Code is included.</p><ul class="fl" data-f="Discord community|One on one mentorship|Personalised videos sent in Discord"></ul><a class="btn" data-wh="growth" href="#">Get access <span>→</span></a></article>
+<article class="cd rv"><div class="ci"><picture><source type="image/webp" srcset="assets/course-social-800.webp 800w, assets/course-social-1600.webp 1600w" sizes="(min-width:1180px) 560px, (min-width:760px) 46vw, 100vw"><img src="assets/course-social-800.jpg" srcset="assets/course-social-800.jpg 800w, assets/course-social-1600.jpg 1600w" sizes="(min-width:1180px) 560px, (min-width:760px) 46vw, 100vw" alt="Social Confidence Masterclass: Talk, Connect, Dominate" width="1600" height="900" loading="lazy" decoding="async"></picture></div><div class="tg">The Read · one-time</div><h3>Social Confidence</h3><div class="pr"><sup>$</sup>250</div><p class="ds">Read the room. Calibrate. Move with intention.</p><ul class="fl" data-f="Clip breakdowns of real approaches|Presence, reading a room, the approach|Progress tracking and a training log|Downloadable worksheets and field cards"></ul><a class="btn dk" data-wh="social" href="#">Get access <span>→</span></a></article>
+<article class="cd hot rv"><span class="bd">Viral Code included</span><div class="ci"><picture><source type="image/webp" srcset="assets/course-brand-800.webp 800w, assets/course-brand-1600.webp 1600w" sizes="(min-width:1180px) 560px, (min-width:760px) 46vw, 100vw"><img src="assets/course-brand-800.jpg" srcset="assets/course-brand-800.jpg 800w, assets/course-brand-1600.jpg 1600w" sizes="(min-width:1180px) 560px, (min-width:760px) 46vw, 100vw" alt="Personal Brand Blueprint: Build, Grow, Monetize" width="1600" height="900" loading="lazy" decoding="async"></picture></div><div class="tg">The Read + The Viral Code · one-time</div><h3>Personal Growth</h3><div class="pr"><sup>$</sup>450</div><p class="ds">Discord, one on one mentorship, and personalised videos. The Viral Code is included.</p><ul class="fl" data-f="Discord community|One on one mentorship|Personalised videos sent in Discord"></ul><a class="btn" data-wh="growth" href="#">Get access <span>→</span></a></article>
 </div>
 <p class="sc"><span>Taught by Savi Yeshua</span><span>Checkout on Whop</span><span>Ten day refund window</span><span>Lifetime access</span></p>
 </div></section>
