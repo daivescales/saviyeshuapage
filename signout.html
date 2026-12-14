@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign out · Savi Yeshua</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0b0a">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.so{position:relative;z-index:4;min-height:100svh;display:grid;place-items:center;padding:110px 20px 40px;text-align:center}
+.st{display:none;flex-direction:column;align-items:center;max-width:620px}
+.st.on{display:flex}
+.an{position:relative;width:96px;height:173px;margin-bottom:34px}
+.an svg{position:relative;z-index:1;width:100%;height:100%;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round;overflow:visible}
+.an svg path{stroke-dasharray:420;stroke-dashoffset:420}
+.go .on .an svg path{animation:draw 1.8s var(--e) .3s forwards}
+.go .on .an svg path:nth-child(2){animation-delay:.5s}.go .on .an svg path:nth-child(3){animation-delay:.7s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.an::before{content:'';position:absolute;left:50%;top:28%;width:260px;height:260px;margin:-130px;border-radius:50%;background:radial-gradient(circle,rgba(217,16,28,.28),transparent 62%);animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.2);opacity:.55}}
+.an .sw{position:absolute;inset:-30px -60px;animation:swing 4s ease-in-out infinite alternate;transform-origin:50% 10%}
+@keyframes swing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.lb{display:inline-block;font:700 clamp(24px,2.2vw,30px)/1 var(--hw);color:var(--red);transform:rotate(-2deg);margin-bottom:10px}
+.h1{font:800 clamp(44px,6.6vw,92px)/.92 var(--d);letter-spacing:-.05em;margin-bottom:18px}
+.h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.h1 .ln span{display:block;transform:translateY(105%);transition:transform 1.1s var(--e) .2s}
+.h1 .ln+.ln span{transition-delay:.32s}
+.go .on .h1 .ln span{transform:none}
+.h1 em{font:700 1.12em/.9 var(--hw);font-style:normal;color:var(--red)}
+.p{color:var(--mut);font-size:clamp(16px,1.4vw,18px);max-width:440px;margin-bottom:30px}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.btn .sp{display:none;width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;animation:spn .8s linear infinite}
+.btn.ld{pointer-events:none}.btn.ld .sp{display:block}.btn.ld .ar{display:none}
+@keyframes spn{to{transform:rotate(360deg)}}
+/* goodbye: ankh splits into particles */
+.dots{position:absolute;inset:0;pointer-events:none;z-index:2}
+.dots i{position:absolute;left:50%;top:40%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--red);opacity:0}
+.go .on .dots i{animation:burst 1.6s var(--e) var(--dl) forwards}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.2)}}
+.q{margin-top:40px;font:600 clamp(22px,2vw,27px)/1.15 var(--hw);color:var(--ink);opacity:.8}
+.q small{display:block;font-size:.85em;color:var(--red)}
+</style>
+</head>
+<body>
+<div class="cur" aria-hidden="true"><svg viewBox="0 0 100 180"><path d="M50 84C33 66 23 50 25 33 26 17 37 6 50 6s24 11 25 27c2 17-8 33-25 51z"/><path d="M50 73C38 59 31 47 32.5 34 33.6 21 41 13 50 13s16.4 8 17.5 21c1.5 13-5.5 25-17.5 39z"/><path d="M47 85.5 11 80.5 9.5 99.5 46.5 94 42 173H58L53.5 94 90.5 99.5 89 80.5 53 85.5Q50 87.5 47 85.5Z"/></svg></div>
+
+<header class="nav">
+<a class="wm" href="/"><img src="/assets/savi-sm.jpg" alt=""><span>Savi Yeshua</span></a>
+<div class="r"><a class="lk hide" href="/">Home</a><a class="btn mag" href="/signin">Sign in</a></div>
+</header>
+
+<main class="so">
+  <!-- step 1: confirm -->
+  <section class="st" id="ask">
+    <div class="an"><div class="sw"></div><svg viewBox="0 0 100 180" aria-hidden="true"><path d="M50 84C33 66 23 50 25 33 26 17 37 6 50 6s24 11 25 27c2 17-8 33-25 51z"/><path d="M50 73C38 59 31 47 32.5 34 33.6 21 41 13 50 13s16.4 8 17.5 21c1.5 13-5.5 25-17.5 39z"/><path d="M47 85.5 11 80.5 9.5 99.5 46.5 94 42 173H58L53.5 94 90.5 99.5 89 80.5 53 85.5Q50 87.5 47 85.5Z"/></svg></div>
+    <span class="lb rv">leaving the room?</span>
+    <h1 class="h1"><span class="ln"><span>Sign out</span></span><span class="ln"><span><em>for now.</em></span></span></h1>
+    <p class="p rv">You’ll be signed out of the members site on this device. Your courses and progress stay saved to your Whop account.</p>
+    <div class="row rv"><a class="btn dk mag" id="out" href="#">Sign me out <span class="ar"><b>→</b><b>→</b></span><span class="sp" aria-hidden="true"></span></a><a class="btn o mag" id="stay" href="#">Take me back</a></div>
+  </section>
+
+  <!-- step 2: done -->
+  <section class="st" id="done">
+    <div class="an"><div class="dots" id="dots"></div><svg viewBox="0 0 100 180" aria-hidden="true"><path d="M50 84C33 66 23 50 25 33 26 17 37 6 50 6s24 11 25 27c2 17-8 33-25 51z"/><path d="M50 73C38 59 31 47 32.5 34 33.6 21 41 13 50 13s16.4 8 17.5 21c1.5 13-5.5 25-17.5 39z"/><path d="M47 85.5 11 80.5 9.5 99.5 46.5 94 42 173H58L53.5 94 90.5 99.5 89 80.5 53 85.5Q50 87.5 47 85.5Z"/></svg></div>
+    <span class="lb rv">see you in the next room</span>
+    <h1 class="h1"><span class="ln"><span>You’re</span></span><span class="ln"><span><em>signed out.</em></span></span></h1>
+    <p class="p rv">Everything you’ve unlocked is still yours. Sign back in with Whop whenever you’re ready.</p>
+    <div class="row rv"><a class="btn mag" href="/signin">Sign back in <span class="ar"><b>→</b><b>→</b></span></a><a class="btn o mag" href="/">Back to home</a></div>
+    <p class="q rv">walking away weighs the same as the approach.</p>
+  </section>
+</main>
+
+<script src="/assets/site.js"></script>
+<script src="/assets/ankh.js" defer></script>
+<script>
+(() => {
+  const done = new URLSearchParams(location.search).get('done') === '1';
+  document.getElementById(done ? 'done' : 'ask').classList.add('on');
+  window.SAVI_TITLES = done
+    ? { on: ['Signed out · Savi Yeshua', 'See you in the next room.'], off: ['👋 see you soon', 'the room’s still here'] }
+    : { on: ['Sign out · Savi Yeshua', 'Leaving the room?'], off: ['👀 still deciding?', 'you can stay…'] };
+  const out = document.getElementById('out');
+  out.href = SAVI.signOutUrl();
+  out.addEventListener('click', () => { out.classList.add('ld'); out.childNodes[0].textContent = 'Signing out… '; });
+  addEventListener('pageshow', e => { if (e.persisted) { out.classList.remove('ld'); out.childNodes[0].textContent = 'Sign me out '; } });
+  document.getElementById('stay').href = SAVI.APP + '/learn';
+  if (done) {
+    history.replaceState(null, '', '/signout?done=1');
+    const d = document.getElementById('dots');
+    d.innerHTML = Array.from({ length: 22 }, (_, i) => {
+      const a = (i / 22) * Math.PI * 2, r = 90 + (i % 4) * 28;
+      return `<i style="--tx:${(Math.cos(a) * r).toFixed(0)}px;--ty:${(Math.sin(a) * r).toFixed(0)}px;--dl:${(1.9 + (i % 5) * .05).toFixed(2)}s"></i>`;
+    }).join('');
+  }
+})();
+</script>
+</body>
+</html>

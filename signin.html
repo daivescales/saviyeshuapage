@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · Savi Yeshua</title>
+<meta name="description" content="Sign in with Whop to open your Savi Yeshua courses.">
+<meta name="theme-color" content="#0c0b0a">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.au{position:relative;z-index:4;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+@media(max-width:900px){.au{grid-template-columns:1fr}}
+
+/* left: black stage with the big ankh */
+.stage{position:relative;overflow:hidden;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(100px,14vh,140px) clamp(24px,5vw,64px) clamp(36px,6vh,56px);isolation:isolate}
+@media(max-width:900px){.stage{min-height:62svh}.big{left:78%;top:30%;width:120px;opacity:.85}}
+.stage::before{content:'';position:absolute;inset:0;z-index:-2;background:radial-gradient(55% 50% at 62% 36%,rgba(217,16,28,.42),transparent 70%)}
+.big{position:absolute;z-index:-1;left:66%;top:40%;width:clamp(170px,19vw,270px);aspect-ratio:100/180;transform:translate(-50%,-50%)}
+.big svg{width:100%;height:100%;fill:none;stroke:#fff;stroke-width:1.7;stroke-linejoin:round;overflow:visible;filter:drop-shadow(0 0 22px rgba(217,16,28,.55))}
+.big svg path{stroke-dasharray:420;stroke-dashoffset:420}
+.go .big svg path{animation:draw 2.2s var(--e) .5s forwards}
+.go .big svg path:nth-child(2){animation-delay:.75s}.go .big svg path:nth-child(3){animation-delay:1s}
+.big .fl{position:absolute;inset:0;animation:float 7s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-18px) rotate(2deg)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.orb{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid rgba(255,255,255,.12);transform:translate(-50%,-50%)}
+.orb.a{width:170%;aspect-ratio:1;border-style:dashed;animation:spin 60s linear infinite}
+.orb.b{width:118%;aspect-ratio:1;border-color:rgba(217,16,28,.35);animation:spin 38s linear infinite reverse}
+.orb.b::after{content:'';position:absolute;left:50%;top:-5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--red);box-shadow:0 0 18px 4px var(--red)}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.stage .ttl{position:relative;font:800 clamp(46px,6.4vw,96px)/.9 var(--d);letter-spacing:-.05em;max-width:9ch}
+.stage .ttl .ln{display:block;overflow:hidden;padding-bottom:.05em}
+.stage .ttl .ln span{display:block;transform:translateY(105%);transition:transform 1.2s var(--e) .25s}
+.stage .ttl .ln+.ln span{transition-delay:.38s}
+.go .stage .ttl .ln span{transform:none}
+.stage .ttl em{font:700 1.12em/.9 var(--hw);font-style:normal;color:var(--red)}
+.stage .sub{margin-top:18px;max-width:420px;color:rgba(255,255,255,.66);font-size:clamp(15.5px,1.3vw,17.5px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chips span{padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font-size:13px;color:rgba(255,255,255,.8)}
+
+/* right: the card */
+.side{display:grid;place-items:center;padding:clamp(40px,8vh,110px) clamp(18px,4vw,48px)}
+.card{position:relative;width:min(440px,100%);padding:clamp(28px,4vw,40px);border-radius:32px;background:var(--card);box-shadow:0 0 0 1px var(--ln),0 60px 100px -60px rgba(12,11,10,.6)}
+.card::before{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,var(--red) 85%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rot 5s linear infinite;pointer-events:none}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes rot{to{--a:360deg}}
+.who{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.who .pf{position:relative;width:60px;height:60px}
+.who img{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--red)}
+.who .pf::after{content:'';position:absolute;right:-1px;bottom:1px;width:13px;height:13px;border-radius:50%;background:#2bd46b;box-shadow:0 0 0 3px #fff;animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 3px #fff,0 0 0 3px rgba(43,212,107,.6)}70%{box-shadow:0 0 0 3px #fff,0 0 0 10px rgba(43,212,107,0)}}
+.who b{display:block;font:700 17px/1.2 var(--d);letter-spacing:-.02em}
+.who span{font-size:13.5px;color:var(--mut)}
+.card h1{font:800 clamp(32px,3.2vw,40px)/1 var(--d);letter-spacing:-.04em;margin-bottom:8px}
+.card .hwl{display:block;font:700 26px/1 var(--hw);color:var(--red);transform:rotate(-2deg);transform-origin:0 50%;margin-bottom:22px}
+.go-w{width:100%;min-height:58px;font-size:16px}
+.go-w .wl{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#fff;color:var(--ink);font:800 13px/1 var(--d);letter-spacing:-.04em}
+.go-w.ld{pointer-events:none}
+.go-w .sp{display:none;width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;animation:sp .8s linear infinite}
+.go-w.ld .sp{display:block}.go-w.ld .wl,.go-w.ld .ar{display:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.or{display:flex;align-items:center;gap:12px;margin:22px 0;color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.12em}
+.or::before,.or::after{content:'';flex:1;height:1px;background:var(--ln)}
+.new{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.new a{display:block;padding:14px;border-radius:18px;background:var(--bg);transition:transform .4s var(--e),box-shadow .4s}
+.new a:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.new b{display:block;font:700 15.5px/1.15 var(--d);letter-spacing:-.02em}
+.new span{font-size:13px;color:var(--red);font-weight:600}
+.how{margin-top:24px;padding-top:20px;border-top:1px solid var(--ln)}
+.how li{display:flex;gap:12px;align-items:baseline;padding:5px 0;font-size:14px;color:var(--mut)}
+.how li i{flex:none;font:700 19px/1 var(--hw);font-style:normal;color:var(--ink)}
+.note{margin-top:18px;font-size:12.5px;color:var(--mut);text-align:center}
+.al{display:none;margin-bottom:18px;padding:12px 14px;border-radius:14px;background:rgba(217,16,28,.08);color:var(--red2);font-size:14px;font-weight:500}
+.al.on{display:block}
+.al.good{background:rgba(43,212,107,.12);color:#11753b}
+</style>
+</head>
+<body>
+<div class="cur" aria-hidden="true"><svg viewBox="0 0 100 180"><path d="M50 84C33 66 23 50 25 33 26 17 37 6 50 6s24 11 25 27c2 17-8 33-25 51z"/><path d="M50 73C38 59 31 47 32.5 34 33.6 21 41 13 50 13s16.4 8 17.5 21c1.5 13-5.5 25-17.5 39z"/><path d="M47 85.5 11 80.5 9.5 99.5 46.5 94 42 173H58L53.5 94 90.5 99.5 89 80.5 53 85.5Q50 87.5 47 85.5Z"/></svg></div>
+
+<header class="nav">
+<a class="wm" href="/"><img src="/assets/savi-sm.jpg" alt=""><span>Savi Yeshua</span></a>
+<div class="r"><a class="lk hide" href="/">Home</a><a class="btn mag" href="/checkout">Get access</a></div>
+</header>
+
+<main class="au">
+<section class="stage">
+  <div class="big" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div><div class="fl"><svg viewBox="0 0 100 180"><path d="M50 84C33 66 23 50 25 33 26 17 37 6 50 6s24 11 25 27c2 17-8 33-25 51z"/><path d="M50 73C38 59 31 47 32.5 34 33.6 21 41 13 50 13s16.4 8 17.5 21c1.5 13-5.5 25-17.5 39z"/><path d="M47 85.5 11 80.5 9.5 99.5 46.5 94 42 173H58L53.5 94 90.5 99.5 89 80.5 53 85.5Q50 87.5 47 85.5Z"/></svg></div></div>
+  <h2 class="ttl"><span class="ln"><span>Welcome</span></span><span class="ln"><span><em>back.</em></span></span></h2>
+  <p class="sub rv">Your lessons, worksheets and progress are right where you left them.</p>
+  <div class="chips rv"><span>Read the room</span><span>Read the algorithm</span><span>Same skill</span></div>
+</section>
+
+<section class="side">
+  <div class="card rv">
+    <div class="who"><div class="pf"><img src="/assets/savi-sm.jpg" alt=""></div><div><b>Savi Yeshua</b><span>Members area</span></div></div>
+    <p class="al" id="al" role="alert"></p>
+    <h1>Sign in</h1>
+    <span class="hwl">the room’s been waiting</span>
+    <a class="btn dk go-w mag" id="go" href="#"><span class="wl">W</span>Continue with Whop<span class="ar"><b>→</b><b>→</b></span><span class="sp" aria-hidden="true"></span></a>
+    <div class="or">new here?</div>
+    <div class="new">
+      <a href="/checkout/social-confidence"><b>Social Confidence</b><span>$250 →</span></a>
+      <a href="/checkout/personal-growth"><b>Personal Growth</b><span>$450 →</span></a>
+    </div>
+    <ol class="how">
+      <li><i>1</i>Use the same Whop account you bought with.</li>
+      <li><i>2</i>Whop asks once to confirm. Then you’re straight in.</li>
+      <li><i>3</i>Your courses open on the members site.</li>
+    </ol>
+    <p class="note">Secure sign in through Whop. We never see your password.</p>
+  </div>
+</section>
+</main>
+
+<script src="/assets/site.js"></script>
+<script src="/assets/ankh.js" defer></script>
+<script>
+(() => {
+  window.SAVI_TITLES = { on: ['Sign in · Savi Yeshua', 'Welcome back.', 'The room’s been waiting.'], off: ['👀 still there?', 'your lessons are waiting', 'come back…'] };
+  const q = new URLSearchParams(location.search);
+  const next = q.get('next');
+  const go = document.getElementById('go');
+  go.href = SAVI.signInUrl(next && next.startsWith('/learn') ? next : '/learn');
+  go.addEventListener('click', () => { go.classList.add('ld'); go.childNodes[1].textContent = 'Opening Whop…'; });
+  // back/forward cache: reset the button
+  addEventListener('pageshow', e => { if (e.persisted) { go.classList.remove('ld'); go.childNodes[1].textContent = 'Continue with Whop'; } });
+  const al = document.getElementById('al');
+  const err = q.get('error');
+  if (err) { al.textContent = err === 'config' ? 'Sign in is being set up. Try again in a minute.' : 'That sign in did not go through. Try again.'; al.classList.add('on'); }
+  if (q.get('out') === '1') { al.textContent = 'You’re signed out.'; al.classList.add('on', 'good'); }
+})();
+</script>
+</body>
+</html>
