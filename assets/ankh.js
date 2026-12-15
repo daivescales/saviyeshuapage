@@ -1,14 +1,13 @@
 /* Savi Yeshua — ankh brand layer.
    Adds the <symbol id="ankh"> sprite and a few very faint ankhs that drift in the page margins.
-   The ankh is one connected monoline mark: loop, crossbar and stem share one stroke.
-   Callers set the colour (stroke) and weight (stroke-width) on the <svg>.
+   The ankh is a solid mark (flared arms, tapered stem, open loop). pathLength=1 so callers can
+   draw it with stroke-dasharray:1 / stroke-dashoffset:1 and then fade the fill in.
    Include on every page: <script src="/assets/ankh.js" defer></script>
    Opt out of the floating ankhs on a page with <body data-ankh="off">. */
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
   const PATHS =
-    '<path d="M50 80C33 64 26 48 26 34 26 18 37 8 50 8s24 10 24 26c0 14-7 30-24 46Z"/>' +
-    '<path d="M14 84H86M50 80V174"/>';
+    '<path pathLength="1" fill-rule="evenodd" d="M44.5 77C31 64 22 49 22 34 22 16 34.5 4 50 4s28 12 28 30c0 15-9 30-22.5 43C67 76 79 73 90 67.5 87.5 78 87.5 87 90 100.5 79 95 67 92 56 91.5 56.5 122 59.5 152 68 176H32C40.5 152 43.5 122 44 91.5 33 92 21 95 10 100.5 12.5 87 12.5 78 10 67.5 21 73 33 76 44.5 77ZM50 15.5C41.5 15.5 35 22.5 35 34.5 35 46.5 41.5 58 50 68.5 58.5 58 65 46.5 65 34.5 65 22.5 58.5 15.5 50 15.5Z"/>';
   window.SAVI_ANKH = PATHS;
 
   // sprite (ankh + Discord mark)
@@ -28,7 +27,7 @@
   const css = document.createElement('style');
   css.textContent = `
 .ankf{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict}
-.ankf svg{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:calc(var(--s)*1.8);fill:none;stroke:var(--c);stroke-width:7;stroke-linejoin:round;opacity:0;
+.ankf svg{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:calc(var(--s)*1.8);fill:var(--c);opacity:0;
   transform:rotate(var(--r));animation:ankIn 2s cubic-bezier(.16,1,.3,1) var(--d) forwards,ankDrift var(--t) ease-in-out var(--d) infinite alternate}
 @keyframes ankIn{to{opacity:var(--o)}}
 @keyframes ankDrift{to{transform:translate3d(0,-18px,0) rotate(calc(var(--r) + 5deg))}}

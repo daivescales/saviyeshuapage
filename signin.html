@@ -21,12 +21,12 @@
 @media(max-width:900px){.stage{min-height:56svh}.big{left:80%;top:32%;width:80px}}
 .stage::before{content:'';position:absolute;inset:0;z-index:-2;background:radial-gradient(50% 45% at 66% 38%,rgba(217,16,28,.18),transparent 70%)}
 .big{position:absolute;z-index:-1;left:66%;top:40%;width:clamp(120px,12vw,170px);aspect-ratio:100/180;transform:translate(-50%,-50%)}
-.big svg{width:100%;height:100%;fill:none;stroke:#fff;stroke-width:4;stroke-linejoin:round;overflow:visible;opacity:.9}
-.big svg path{stroke-dasharray:420;stroke-dashoffset:420}
-.go .big svg path{animation:draw 2.2s var(--e) .5s forwards}
+.big svg{width:100%;height:100%;fill:#fff;fill-opacity:0;stroke:#fff;stroke-width:1;stroke-linejoin:round;overflow:visible;opacity:.9}
+.big svg path{stroke-dasharray:1;stroke-dashoffset:1}
+.go .big svg path{animation:draw 2.2s var(--e) .5s forwards,akfill .7s ease 1.82s forwards}
 .go .big svg path:nth-child(2){animation-delay:.75s}
 .big .fl{position:absolute;inset:0}
-@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes akfill{to{fill-opacity:1}}
 .stage .ttl{position:relative;font:800 clamp(46px,6.4vw,96px)/.9 var(--d);letter-spacing:-.05em;max-width:9ch}
 .stage .ttl .ln{display:block;overflow:hidden;padding-bottom:.05em}
 .stage .ttl .ln span{display:block;transform:translateY(105%);transition:transform 1.2s var(--e) .25s}
@@ -80,7 +80,7 @@
 
 <main class="au">
 <section class="stage">
-  <div class="big" aria-hidden="true"><div class="fl"><svg viewBox="0 0 100 180"><path d="M50 80C33 64 26 48 26 34 26 18 37 8 50 8s24 10 24 26c0 14-7 30-24 46Z"/><path d="M14 84H86M50 80V174"/></svg></div></div>
+  <div class="big" aria-hidden="true"><div class="fl"><svg viewBox="0 0 100 180"><path pathLength="1" fill-rule="evenodd" d="M44.5 77C31 64 22 49 22 34 22 16 34.5 4 50 4s28 12 28 30c0 15-9 30-22.5 43C67 76 79 73 90 67.5 87.5 78 87.5 87 90 100.5 79 95 67 92 56 91.5 56.5 122 59.5 152 68 176H32C40.5 152 43.5 122 44 91.5 33 92 21 95 10 100.5 12.5 87 12.5 78 10 67.5 21 73 33 76 44.5 77ZM50 15.5C41.5 15.5 35 22.5 35 34.5 35 46.5 41.5 58 50 68.5 58.5 58 65 46.5 65 34.5 65 22.5 58.5 15.5 50 15.5Z"/></svg></div></div>
   <h2 class="ttl"><span class="ln"><span>Welcome</span></span><span class="ln"><span><em>back.</em></span></span></h2>
   <p class="sub rv">Your lessons, worksheets and progress are right where you left them.</p>
   

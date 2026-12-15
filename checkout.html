@@ -97,8 +97,8 @@
 .gate{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:26px;text-align:center;border-radius:20px;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--ln);transition:opacity .6s var(--e),transform .8s var(--e),visibility 0s .8s}
 .gate.off{opacity:0;transform:scale(.96);visibility:hidden}
 .gate .ga{width:30px;height:54px}
-.gate .ga svg{width:100%;height:100%;fill:none;stroke:var(--red);stroke-width:9;stroke-linejoin:round}
-.gate .ga svg path{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.6s var(--e) .6s forwards}
+.gate .ga svg{width:100%;height:100%;fill:var(--red);fill-opacity:0;stroke:var(--red);stroke-width:2.2;stroke-linejoin:round}
+.gate .ga svg path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s var(--e) .6s forwards,akfill .7s ease 1.56s forwards}
 .gate p{font:700 20px/1.2 var(--d);letter-spacing:-.02em;max-width:300px}
 .gate small{color:var(--mut);font-size:13.5px}
 .sk{position:absolute;inset:0;padding:4px;display:grid;gap:12px;align-content:start}
@@ -147,11 +147,11 @@
 .ok.on{clip-path:circle(150% at var(--cx,50%) var(--cy,50%));visibility:visible}
 .ok .okin{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px}
 .ok .an{position:relative;width:50px;height:90px;margin-bottom:30px}
-.ok .an svg{width:100%;height:100%;fill:none;stroke:var(--red);stroke-width:8;stroke-linejoin:round;overflow:visible}
-.ok .an path{stroke-dasharray:420;stroke-dashoffset:420}
-.ok.on .an path{animation:draw 1.4s var(--e) .5s forwards}
+.ok .an svg{width:100%;height:100%;fill:var(--red);fill-opacity:0;stroke:var(--red);stroke-width:1.6;stroke-linejoin:round;overflow:visible}
+.ok .an path{stroke-dasharray:1;stroke-dashoffset:1}
+.ok.on .an path{animation:draw 1.4s var(--e) .5s forwards,akfill .7s ease 1.34s forwards}
 .ok.on .an path:nth-child(2){animation-delay:.65s}
-@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes akfill{to{fill-opacity:1}}
 .ok h2{font:800 clamp(38px,5vw,64px)/.95 var(--d);letter-spacing:-.045em;margin-bottom:14px;opacity:0;transform:translateY(20px);transition:all .9s var(--e) 1.1s}
 .ok.on h2{opacity:1;transform:none}
 .ok h2 em{font-style:normal;color:var(--red)}
@@ -178,7 +178,7 @@
 
 <div class="ok" id="ok" role="status" aria-live="polite">
 <div class="okin">
-<div class="an"><svg viewBox="0 0 100 180" aria-hidden="true"><path d="M50 80C33 64 26 48 26 34 26 18 37 8 50 8s24 10 24 26c0 14-7 30-24 46Z"/><path d="M14 84H86M50 80V174"/></svg></div>
+<div class="an"><svg viewBox="0 0 100 180" aria-hidden="true"><path pathLength="1" fill-rule="evenodd" d="M44.5 77C31 64 22 49 22 34 22 16 34.5 4 50 4s28 12 28 30c0 15-9 30-22.5 43C67 76 79 73 90 67.5 87.5 78 87.5 87 90 100.5 79 95 67 92 56 91.5 56.5 122 59.5 152 68 176H32C40.5 152 43.5 122 44 91.5 33 92 21 95 10 100.5 12.5 87 12.5 78 10 67.5 21 73 33 76 44.5 77ZM50 15.5C41.5 15.5 35 22.5 35 34.5 35 46.5 41.5 58 50 68.5 58.5 58 65 46.5 65 34.5 65 22.5 58.5 15.5 50 15.5Z"/></svg></div>
 <h2>You’re <em>in.</em></h2>
 <div class="msg"><ul id="okm"><li>Payment confirmed.</li><li>Setting up your access.</li><li>Opening the course.</li></ul></div>
 <div class="bar"><i></i></div>
