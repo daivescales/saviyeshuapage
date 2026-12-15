@@ -33,8 +33,8 @@ window.SAVI = {
   EMBED: false,
   hostedUrl(plan) { return `https://whop.com/checkout/${plan}/`; },
   // Must match the course app's REFUND_CONSENT_TEXT / VERSION exactly (lib/legal.ts).
-  CONSENT: 'I have read the terms and understand there is a ten day refund window from the date of purchase.',
-  CONSENT_V: 'v2-2026-08-13',
+  CONSENT: 'I have read the terms and understand this is a digital product with instant access, so all sales are final and there are no refunds.',
+  CONSENT_V: 'v3-2026-12-14',
   signInUrl(next = '/learn') { return `${this.APP}/api/auth/login?next=${encodeURIComponent(next)}`; },
   signOutUrl() { return `${this.APP}/api/auth/logout?return=${encodeURIComponent(location.origin + '/signout?done=1')}`; }
 };
@@ -58,5 +58,14 @@ window.SAVI = {
     io.observe(el);
   });
   saviReveal();
+
+  // tab title calls them back when they tab away
+  const base = document.title, away = ['👀 come back…', 'you were about to get it', 'it’s not luck. come back.', 'savi’s still talking…'];
+  let k = 0, tm = 0, bt = 0;
+  document.addEventListener('visibilitychange', () => {
+    clearInterval(tm); clearTimeout(bt);
+    if (document.hidden) { k = 0; document.title = away[0]; tm = setInterval(() => { k = (k + 1) % away.length; document.title = away[k]; }, 1800); }
+    else { document.title = 'welcome back 👋'; bt = setTimeout(() => document.title = base, 1400); }
+  });
 
 })();

@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Checkout · Savi Yeshua</title>
-<meta name="description" content="Secure checkout through Whop. Instant access, ten day refund window.">
+<meta name="description" content="Secure checkout through Whop. Instant, lifetime access.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0c0b0a">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Savi Yeshua"><meta property="og:title" content="Savi Yeshua"><meta property="og:image" content="https://saviyeshuapage.vercel.app/assets/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://saviyeshuapage.vercel.app/assets/og.jpg">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://js.whop.com"><link rel="preconnect" href="https://whop.com">
@@ -174,7 +175,7 @@
 
 <main class="wrap" id="app"></main>
 
-<footer class="mini"><span>© 2026 Savi Yeshua</span><a href="/">Home</a><a href="/signin">Sign in</a><a id="tLink" href="#" target="_blank" rel="noopener">Terms</a><a id="rLink" href="#" target="_blank" rel="noopener">Refunds</a><a data-discord href="#">Free Discord</a></footer>
+<footer class="mini"><span>© 2026 Savi Yeshua</span><a href="/">Home</a><a href="/signin">Sign in</a><a href="/terms" target="_blank" rel="noopener">Terms</a><a href="/refunds" target="_blank" rel="noopener">Refunds</a><a data-discord href="#">Free Discord</a></footer>
 
 <div class="ok" id="ok" role="status" aria-live="polite">
 <div class="okin">
@@ -192,8 +193,6 @@
 (() => {
 const S = window.SAVI, APP = S.APP;
 const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
-document.getElementById('tLink').href = APP + '/terms';
-document.getElementById('rLink').href = APP + '/refunds';
 
 // /checkout/<slug>  (or checkout.html?c=<slug> when opened locally)
 const parts = location.pathname.replace(/\/+$/, '').split('/');
@@ -209,7 +208,7 @@ if (!C) {
   app.innerHTML = `<section class="pick">
     <span class="lb rv">Pick a course</span>
     <h1 class="h1"><span class="ln"><span>Two courses.</span></span><span class="ln"><span><em>One system.</em></span></span></h1>
-    <p class="line rv" style="margin:0 auto">Both check out securely through Whop. Lifetime access, ten day refund window.</p>
+    <p class="line rv" style="margin:0 auto">Both check out securely through Whop. Instant, lifetime access.</p>
     <div class="g">${Object.entries(S.COURSES).map(([k, c]) => `<a class="rv" href="/checkout/${k}">${pic(c)}<div><span>${c.title}</span><b>$${c.price}</b></div></a>`).join('')}</div>
   </section>`;
   return;
@@ -243,7 +242,7 @@ app.innerHTML = `
     <label class="cs" id="cs">
       <input type="checkbox" id="agree">
       <span class="box">${ck}</span>
-      <span class="ct">I have read the <a href="${APP}/terms" target="_blank" rel="noopener">terms</a> and understand there is a ten day refund window from the date of purchase.</span>
+      <span class="ct">I have read the <a href="/terms" target="_blank" rel="noopener">terms</a> and understand this is a digital product with instant access, so all sales are final and there are no refunds.</span>
     </label>
     <p class="wn" id="wn" role="alert">Tick the box above before you pay.</p>
     <div class="ck" id="ckw">
@@ -256,7 +255,7 @@ app.innerHTML = `
       <div id="whopbox"></div>
     </div>
     <p class="err" id="err" role="alert"></p>
-    <div class="trust"><span>Instant access</span><span>Secure through Whop</span><span>Ten day refunds</span></div>
+    <div class="trust"><span>Instant access</span><span>Secure through Whop</span><span>Lifetime access</span></div>
     <p class="alt">Already bought it? <a href="/signin">Sign in with Whop</a></p>
     <p class="alt" id="hostAlt" hidden>Checkout not loading? <a id="hostLink" href="#" target="_blank" rel="noopener">Pay on Whop’s page instead</a></p>
   </div>
