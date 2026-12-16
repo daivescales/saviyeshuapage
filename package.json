@@ -1,0 +1,11 @@
+{
+  "name": "saviyeshuapage",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@vercel/blob": "^1.1.1",
+    "@vercel/functions": "^2.2.0",
+    "@whop/sdk": "0.0.42"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "social-confidence",
+  "title": "Social Confidence",
+  "tagline": "Real approaches, broken down live, move by move. Watch what he notices, why it works, and the rep to practice it yourself.",
+  "kicker": "Video breakdown course",
+  "source": "the-savi-effect.source.md",
+  "parts": [
+    { "id": "tape", "title": "The Tape", "label": "Part I",
+      "summary": "Real approaches filmed in public. A live breakdown pops up as each move happens.",
+      "modules": [
+        { "title": "Read The Moment", "lessons": ["sc-hands", "sc-pass", "sc-plaza"] },
+        { "title": "The Open", "lessons": ["sc-rail", "sc-aisle", "sc-drinks"] },
+        { "title": "Carry It", "lessons": ["sc-levis", "sc-snacks"] },
+        { "title": "Respect And Resistance", "lessons": ["sc-produce", "sc-cold"] }
+      ] },
+    { "id": "effect", "title": "The Savi Effect", "label": "Part II",
+      "summary": "Eight episodes in Savi's own words, each with a rep to do in the real world.",
+      "lessons": ["ep-1", "ep-2", "ep-3", "ep-4", "ep-5", "ep-6", "ep-7", "ep-8"] }
+  ]
+}

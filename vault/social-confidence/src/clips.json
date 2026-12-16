@@ -1,0 +1,232 @@
+{
+  "_how_to_add_a_clip": "Put the video in vault/social-confidence/media/ (mp4, H.264). Add an entry below with an id, add the id to outline.json, then run: python3 scripts/build-courses.py. Each beat: at = second it pops up, tag = READ | OPEN | MOVE | TALK | CALIBRATE | CLOSE, live = what he is doing right now (short), why = why it works.",
+  "clips": [
+    {
+      "id": "sc-hands",
+      "title": "The Hand Asks First",
+      "summary": "Two moving escalators, a few seconds of window. He opens with a gesture, not a line.",
+      "video": "/vault/social-confidence/media/hands.mp4",
+      "poster": "/vault/social-confidence/media/hands.jpg",
+      "duration": 14.6,
+      "beats": [
+        { "at": 0, "tag": "OPEN", "live": "He reaches across the divider with an open hand. No words yet.", "why": "An open palm reads as friendly before anything is said. It asks for a look, nothing more." },
+        { "at": 1.2, "tag": "READ", "live": "She turns her head toward the gesture.", "why": "First signal. She looked because his body asked, not because of a clever line." },
+        { "at": 2.6, "tag": "CALIBRATE", "live": "He keeps it light while the escalators pull them apart.", "why": "A moving room gives you seconds. Keep it simple. Nobody can hear a speech on a pass." },
+        { "at": 4.4, "tag": "READ", "live": "She looks back up at him as she rides down.", "why": "Looking back after the pass is a stronger signal than looking during it. That's curiosity." },
+        { "at": 6.2, "tag": "READ", "live": "Big smile now. She's playing along.", "why": "Attention is the start, not the yes. He still has to earn the next part on solid ground." },
+        { "at": 8.5, "tag": "MOVE", "live": "She steps off. He comes down to meet her at the bottom.", "why": "The pass gets the look. The floor gets the conversation. Finish where both people can stand still." },
+        { "at": 11.5, "tag": "TALK", "live": "Face to face. Relaxed, same easy energy as the wave.", "why": "No sudden switch into 'pitch mode'. The vibe that opened it is the vibe that carries it." },
+        { "at": 13.2, "tag": "TALK", "live": "She's turned toward him and talking back.", "why": "Her whole body faces him now, not just her head. That's when it's a real conversation." }
+      ],
+      "rep": "Next time you pass someone in a moving space (escalator, hallway, sidewalk), give a small open-hand wave and a smile. No words. Write down whether they returned it.",
+      "mistakes": ["Shouting a line across a moving gap. Nobody hears it and it looks desperate.", "Treating a smile on the pass as a yes and coming on strong at the bottom."]
+    },
+    {
+      "id": "sc-rail",
+      "title": "Commit To The Moment",
+      "summary": "She's leaving with her bags. Instead of letting the pass end, he makes a move she can't ignore.",
+      "video": "/vault/social-confidence/media/rail.mp4",
+      "poster": "/vault/social-confidence/media/rail.jpg",
+      "duration": 17.3,
+      "beats": [
+        { "at": 0, "tag": "READ", "live": "She's riding down with shopping bags and her phone. He's going up.", "why": "Read the window first. She's in motion, so there are only a few seconds to make it count." },
+        { "at": 1, "tag": "OPEN", "live": "He reaches across and says something as they pass. She bursts out laughing.", "why": "Humor at the right second beats a perfect line at the wrong one. The laugh opens the door." },
+        { "at": 3, "tag": "READ", "live": "She's still laughing, eyes on him.", "why": "She's curious what he'll do next. That's the window. It closes the moment she looks away." },
+        { "at": 4.4, "tag": "MOVE", "live": "He climbs onto the divider to go after the moment.", "why": "Visible commitment. He's showing her this isn't a throwaway comment. (Don't copy the stunt. Copy the commitment.)" },
+        { "at": 6.2, "tag": "MOVE", "live": "He slides down to catch up instead of letting it pass.", "why": "Most people let the pass end and regret it. He'd rather look a little crazy than wonder 'what if'." },
+        { "at": 8.6, "tag": "MOVE", "live": "Off at the bottom and walking over calmly.", "why": "The big move is done. Now he slows right down. Calm after bold reads as confident, not chaotic." },
+        { "at": 10.2, "tag": "TALK", "live": "Next to her now. She's smiling down at her phone.", "why": "She stayed. She didn't walk off. That's her answer to the move." },
+        { "at": 12, "tag": "CLOSE", "live": "She's typing on her phone while they talk. Swapping socials.", "why": "He didn't have to push for it. The laugh and the commitment did the work." },
+        { "at": 14.3, "tag": "CLOSE", "live": "A friendly hug to finish. She's still smiling.", "why": "Mutual and easy. She leans in too. End it on the high point." }
+      ],
+      "rep": "Find one moment this week where you'd normally let it pass (someone you'd like to talk to is leaving). Do one visible thing to stay in the moment: turn around, walk over, say hi. Write what happened.",
+      "mistakes": ["Copying the stunt instead of the timing. Never do anything unsafe. The lesson is committing, not climbing.", "Going big with the move, then staying big. After the bold move, slow down."]
+    },
+    {
+      "id": "sc-pass",
+      "title": "Read The Look Back",
+      "summary": "A smile on the escalator isn't the whole story. What she does after it is.",
+      "video": "/vault/social-confidence/media/pass.mp4",
+      "poster": "/vault/social-confidence/media/pass.jpg",
+      "duration": 23.8,
+      "beats": [
+        { "at": 0, "tag": "OPEN", "live": "From the up escalator, he leans across toward her as she rides down.", "why": "A quick, friendly signal while there's a window. Short and light." },
+        { "at": 1.3, "tag": "READ", "live": "She smiles and keeps her eyes on him.", "why": "Good sign, but a smile on a pass is just politeness until something else backs it up." },
+        { "at": 2.8, "tag": "READ", "live": "She turns and looks back over her shoulder while still riding down.", "why": "Here's the backup. Head turned back, body still going. That's curiosity. She wants to see what happens." },
+        { "at": 4.5, "tag": "CALIBRATE", "live": "He doesn't chase across. He lets the ride finish.", "why": "She's carrying a drink and shoes, mid-trip. Give the moment room instead of forcing it." },
+        { "at": 11.8, "tag": "MOVE", "live": "At the bottom, he walks up and stops in front of her.", "why": "Now she's standing still. That's when an actual conversation can happen." },
+        { "at": 13.4, "tag": "OPEN", "live": "Handshake. He introduces himself.", "why": "Simple and respectful. A handshake makes it a normal meeting between two people, not a 'move'." },
+        { "at": 15.2, "tag": "TALK", "live": "She's listening, relaxed, drink in hand.", "why": "She's planted. Feet still, facing him. She's choosing to stay." },
+        { "at": 18, "tag": "READ", "live": "Her friends come down behind her. She stays in the conversation.", "why": "When friends arrive and she doesn't leave with them, that tells you she's interested." },
+        { "at": 21, "tag": "CLOSE", "live": "She's smiling as it wraps up.", "why": "He leaves her with a good feeling. Short and positive beats long and awkward." }
+      ],
+      "rep": "Watch for 'look backs' today: people who look again after the first glance. Count how many you notice. You're training your eye to see the second signal, not just the first.",
+      "mistakes": ["Calling the first smile a yes.", "Chasing someone while they're still moving and their hands are full."]
+    },
+    {
+      "id": "sc-plaza",
+      "title": "Busy Room, Calm Energy",
+      "summary": "A packed outdoor event, cameras and crowds everywhere. He stays calm and makes it about her.",
+      "video": "/vault/social-confidence/media/plaza.mp4",
+      "poster": "/vault/social-confidence/media/plaza.jpg",
+      "duration": 61.3,
+      "beats": [
+        { "at": 0, "tag": "READ", "live": "Busy outdoor event. People, cameras and noise everywhere.", "why": "Scan the room before you focus on one person. A crowd changes how loud and how close you should be." },
+        { "at": 2, "tag": "OPEN", "live": "He walks up beside her. She turns, a little surprised, drinks in hand.", "why": "Coming in from the side, not head-on, feels less like an ambush in a crowd." },
+        { "at": 5, "tag": "TALK", "live": "She's answering him with a smile, hands still full.", "why": "Hands full doesn't mean no. Her face and her answers tell you more than her hands." },
+        { "at": 9.5, "tag": "READ", "live": "Big smile. She's enjoying this.", "why": "This is the signal to keep going, but at the same calm pace. Don't speed up because it's working." },
+        { "at": 13.5, "tag": "CALIBRATE", "live": "She glances around at the crowd.", "why": "She's checking her surroundings. Normal in a busy place. Give her a second instead of talking over it." },
+        { "at": 16, "tag": "CALIBRATE", "live": "The shot opens up to the crowd around them.", "why": "There's an audience everywhere. He's not performing for it. The energy stays on her." },
+        { "at": 24, "tag": "TALK", "live": "Back with her. She's smiling and playing with her hair.", "why": "One gesture means nothing. Smiling + staying + answering + relaxed body together means she's comfortable." },
+        { "at": 30, "tag": "TALK", "live": "She laughs, hand to her chin, still facing him.", "why": "She's not looking for an exit. Her feet and shoulders are still pointed at him." },
+        { "at": 34, "tag": "CLOSE", "live": "Phones come out. They swap contacts.", "why": "He asked once the conversation was clearly good, not before." },
+        { "at": 50, "tag": "TALK", "live": "Number saved. She's still smiling, still chatting.", "why": "The conversation doesn't die the second he gets the number. That's what makes it feel real, not transactional." },
+        { "at": 56, "tag": "CLOSE", "live": "He wraps it up while the energy is still high.", "why": "Leave on a high. The last ten seconds are what she'll remember." }
+      ],
+      "rep": "Go somewhere busy. Before you talk to anyone, name three things about the room out loud (to yourself): how loud it is, how people are grouped, where there's space. Then start one short conversation at a calm volume.",
+      "mistakes": ["Getting louder and faster because there's a crowd watching.", "Over-reading one gesture (hair touch, smile) instead of the whole picture."]
+    },
+    {
+      "id": "sc-aisle",
+      "title": "The Aisle Open",
+      "summary": "A school-supply aisle, a shopping cart, a phone. Simple, low-pressure, and she ends up laughing.",
+      "video": "/vault/social-confidence/media/aisle.mp4",
+      "poster": "/vault/social-confidence/media/aisle.jpg",
+      "duration": 38.6,
+      "beats": [
+        { "at": 0, "tag": "READ", "live": "She's shopping with her cart in the school-supply aisle.", "why": "Calm setting, she's not in a rush. A good window: unhurried, not on the phone, not with anyone." },
+        { "at": 1.5, "tag": "OPEN", "live": "He walks up and holds his phone out to show her something.", "why": "Giving her something to look at takes the pressure off. It's not just two strangers staring at each other." },
+        { "at": 6, "tag": "READ", "live": "She looks over and smiles. Curious, not annoyed.", "why": "First reaction is the most honest. A smile and turning toward you is a green light to continue." },
+        { "at": 9, "tag": "TALK", "live": "He shows the screen again. She laughs.", "why": "He built on what worked. If something gets a reaction, stay with it." },
+        { "at": 10.5, "tag": "READ", "live": "Full laugh, looking straight at him.", "why": "Eye contact plus laughing. She's in the conversation now, not just being polite." },
+        { "at": 13.5, "tag": "TALK", "live": "She turns her body toward him, hand off the cart.", "why": "When someone lets go of what they were doing and turns to you, they've given you their attention." },
+        { "at": 16.5, "tag": "TALK", "live": "She's talking with her hands now, telling him something.", "why": "She's adding to the conversation, not just answering. That's real engagement." },
+        { "at": 20.5, "tag": "READ", "live": "Relaxed, smiling, comfortable.", "why": "No crossed arms, no looking away, no leaning back. Everything says keep going." },
+        { "at": 22.5, "tag": "CLOSE", "live": "He holds out his phone.", "why": "Simple ask at the right moment. He didn't wait until the energy dropped." },
+        { "at": 27, "tag": "CLOSE", "live": "She takes it and types her number in.", "why": "She's doing it herself, smiling. That's a clear, comfortable yes." },
+        { "at": 34.5, "tag": "CLOSE", "live": "Phone handed back. Both smiling.", "why": "Clean finish. He doesn't hang around and make it awkward after." }
+      ],
+      "rep": "Start one conversation today using something in the environment (what they're holding, what's on the shelf, what's happening around you). Write down the first sentence you used.",
+      "mistakes": ["Using a memorized line that has nothing to do with where you are.", "Waiting so long to ask that the energy drops first."]
+    },
+    {
+      "id": "sc-produce",
+      "title": "When She's Not Alone",
+      "summary": "She's with her partner. Watch how respect turns what could be awkward into everyone laughing.",
+      "video": "/vault/social-confidence/media/produce.mp4",
+      "poster": "/vault/social-confidence/media/produce.jpg",
+      "duration": 67.6,
+      "beats": [
+        { "at": 0, "tag": "OPEN", "live": "He walks up in the produce aisle with a rose.", "why": "The rose is the signature. It says 'this is a compliment, I'm not asking for anything'." },
+        { "at": 2, "tag": "READ", "live": "She turns, surprised. Her partner is right beside her.", "why": "Read the situation instantly. She's with someone. This changes everything about how you continue." },
+        { "at": 4.5, "tag": "CALIBRATE", "live": "He turns to include the boyfriend instead of ignoring him.", "why": "Respect. You never act like the partner isn't there. Including him keeps everybody comfortable." },
+        { "at": 9.5, "tag": "TALK", "live": "The boyfriend is holding the rose, laughing.", "why": "He gave the moment to both of them. Now it's a funny story for the couple, not a threat." },
+        { "at": 15, "tag": "TALK", "live": "She takes the rose too. Everyone's relaxed.", "why": "Because he handled the partner right, she feels free to enjoy it." },
+        { "at": 20, "tag": "TALK", "live": "All three talking and laughing.", "why": "The goal isn't always a number. Sometimes it's making someone's day. This is that." },
+        { "at": 30, "tag": "READ", "live": "She holds her partner's arm while smiling.", "why": "She's showing she's with him. Read it, respect it, keep it friendly." },
+        { "at": 44, "tag": "TALK", "live": "He shakes the boyfriend's hand.", "why": "Man to man respect. This is what makes the whole interaction feel safe and good." },
+        { "at": 54, "tag": "TALK", "live": "She's pointing at her partner, laughing.", "why": "They're having fun together because of him. That's a win." },
+        { "at": 63, "tag": "CLOSE", "live": "The couple walk off together with the rose, both smiling.", "why": "He leaves them better than he found them. That's the Savi Effect." }
+      ],
+      "rep": "Give one genuine compliment this week to someone who's with other people. Include the people they're with. Notice how it changes the reaction.",
+      "mistakes": ["Ignoring the partner or friend and talking only to her.", "Treating 'she's taken' as a failure instead of a chance to just make someone's day."]
+    },
+    {
+      "id": "sc-levis",
+      "title": "Carry The Conversation",
+      "summary": "A full in-store conversation from walk-up to number, with nothing flashy, just calm talk.",
+      "video": "/vault/social-confidence/media/levis.mp4",
+      "poster": "/vault/social-confidence/media/levis.jpg",
+      "duration": 80.3,
+      "beats": [
+        { "at": 0, "tag": "MOVE", "live": "He walks into the store and spots her at the jeans.", "why": "He's walking with purpose, not hovering. Hovering makes people uneasy." },
+        { "at": 5, "tag": "READ", "live": "She's browsing, fixing her hair. Hasn't noticed him yet.", "why": "She's unhurried and alone. A good window." },
+        { "at": 10, "tag": "OPEN", "live": "He comes around the rack to face her.", "why": "Approach from the front so you don't startle someone. Let them see you coming." },
+        { "at": 15, "tag": "OPEN", "live": "Handshake as he introduces himself.", "why": "Grown, simple, normal. Names early make it a real conversation." },
+        { "at": 18, "tag": "TALK", "live": "He talks; she listens with a slight smile.", "why": "She's open but still figuring him out. Keep it relaxed and let her catch up." },
+        { "at": 23, "tag": "READ", "live": "She's turned toward him, hands relaxed.", "why": "Body facing you, hands loose: she's comfortable enough to stay." },
+        { "at": 31, "tag": "TALK", "live": "She laughs at something he said.", "why": "The first real laugh is the turning point. From here she starts giving more." },
+        { "at": 38, "tag": "TALK", "live": "Easy back and forth. He stands still, not crowding her.", "why": "Space shows confidence. He doesn't need to lean in to keep her attention." },
+        { "at": 45, "tag": "READ", "live": "She's smiling and talking now, carrying part of it herself.", "why": "When she starts asking or telling, the conversation is two-way. That's the goal." },
+        { "at": 50, "tag": "TALK", "live": "She gestures with her hands, explaining something.", "why": "Animated = engaged. People don't explain things to someone they want to leave." },
+        { "at": 55, "tag": "CLOSE", "live": "Phones out. She looks at his phone.", "why": "He asks while she's in the middle of enjoying it." },
+        { "at": 63, "tag": "TALK", "live": "He keeps talking while she types. No rush.", "why": "The ask doesn't end the conversation. He's still present." },
+        { "at": 70, "tag": "TALK", "live": "She points, laughing, telling him where she's from.", "why": "She's sharing personal details. That's trust." },
+        { "at": 76, "tag": "CLOSE", "live": "Warm finish. She's smiling as he steps back.", "why": "Ends with her smiling. That's the memory she keeps." }
+      ],
+      "rep": "Have one conversation this week that lasts at least two minutes with someone new. Your only goal: get them to tell you something about themselves without you asking a direct question.",
+      "mistakes": ["Firing question after question like an interview.", "Getting the number and immediately walking away."]
+    },
+    {
+      "id": "sc-cold",
+      "title": "Reading A Guarded Start",
+      "summary": "Her shirt literally says NOT FRIENDLY. Watch how patience and space turn guarded into laughing.",
+      "video": "/vault/social-confidence/media/cold-case.mp4",
+      "poster": "/vault/social-confidence/media/cold-case.jpg",
+      "duration": 63.6,
+      "beats": [
+        { "at": 0, "tag": "OPEN", "live": "He comes in with a bunch of roses while she's at the freezer.", "why": "The roses do the talking: it's clearly a compliment, not a threat." },
+        { "at": 2, "tag": "READ", "live": "She turns, unsure. Her shirt says NOT FRIENDLY.", "why": "Guarded start. That's information, not a final answer. Watch what she does next." },
+        { "at": 4, "tag": "READ", "live": "She steps back, hand to her chest. Guarded.", "why": "She took space. He has to respect it, not close it." },
+        { "at": 6, "tag": "CALIBRATE", "live": "He offers the roses with distance between them.", "why": "He gives her space and lets her decide. No pressure." },
+        { "at": 11, "tag": "READ", "live": "A rose falls on the floor. She's laughing but not taking them.", "why": "Laughing is a crack in the guard. But she hasn't said yes yet. Stay patient." },
+        { "at": 15, "tag": "TALK", "live": "She reaches out and shakes his hand.", "why": "She chose to come closer. That's the shift. Let her set the pace." },
+        { "at": 18, "tag": "TALK", "live": "She takes a rose and steps back, laughing.", "why": "Accepting, but still keeping her space. Respect both parts of that signal." },
+        { "at": 24, "tag": "CALIBRATE", "live": "He doesn't push. Just stands there, easy.", "why": "Calm presence. If he got pushy here, the guard would go right back up." },
+        { "at": 30, "tag": "TALK", "live": "She's gesturing and laughing. The guard is coming down.", "why": "Her energy changed on her own time. That only happens if you don't force it." },
+        { "at": 36, "tag": "READ", "live": "She's holding the whole bunch of roses now, smiling.", "why": "Look how different she is from the first second. Guarded at the start doesn't always mean no." },
+        { "at": 40, "tag": "TALK", "live": "Her friend steps in; everybody's laughing.", "why": "The friend joining in good energy means the vibe is genuinely good." },
+        { "at": 48, "tag": "CLOSE", "live": "Phones out. They swap contacts.", "why": "Only after she fully relaxed. Asking at second four would have killed it." },
+        { "at": 58, "tag": "CLOSE", "live": "Big smile as it wraps up.", "why": "Patience turned a 'not friendly' into a smile. But if she had stayed guarded, the right move is to say 'have a good day' and leave." }
+      ],
+      "rep": "Next time someone gives you a guarded first reaction, slow down and give them space for ten seconds instead of talking more. Note whether their energy changed, and if it didn't, practice leaving politely.",
+      "mistakes": ["Pushing harder when someone is guarded. That always makes it worse.", "Assuming a slow start means you should keep going no matter what. If the guard stays up, leave kindly."]
+    },
+    {
+      "id": "sc-snacks",
+      "title": "Match Her Energy",
+      "summary": "She's a little shy. Instead of getting louder, he gets quieter, and she opens up.",
+      "video": "/vault/social-confidence/media/snacks.mp4",
+      "poster": "/vault/social-confidence/media/snacks.jpg",
+      "duration": 57.7,
+      "beats": [
+        { "at": 0, "tag": "READ", "live": "Chip aisle. She's shopping alone with her basket.", "why": "Quiet aisle, unhurried. A calm setting calls for calm energy." },
+        { "at": 2.5, "tag": "OPEN", "live": "He walks up and says something. She glances over, phone in hand.", "why": "Low-key open. Nothing loud for a quiet setting." },
+        { "at": 8, "tag": "READ", "live": "She smiles but looks away. A little shy.", "why": "Smiling while looking away is usually nerves, not disinterest. The smile is the tell." },
+        { "at": 16, "tag": "READ", "live": "She glances at him, then back down at her phone.", "why": "Shy, not closed. She's still standing there. If she wanted out, she'd be walking." },
+        { "at": 22, "tag": "CALIBRATE", "live": "He slows down and softens his voice.", "why": "Matching energy. A shy person needs less intensity, not more. This is the whole lesson." },
+        { "at": 26, "tag": "TALK", "live": "She looks up and smiles more.", "why": "Because he came down to her level, she's coming up to his." },
+        { "at": 30, "tag": "CALIBRATE", "live": "Same calm pace. She's relaxing.", "why": "Consistency. He doesn't spike the energy the moment it starts working." },
+        { "at": 36, "tag": "TALK", "live": "She's on her phone while they talk, keeping it light.", "why": "Having something to do with her hands helps a shy person feel comfortable. Let her." },
+        { "at": 44, "tag": "CLOSE", "live": "He holds his phone out. She smiles at it.", "why": "A simple ask, no big speech." },
+        { "at": 50, "tag": "READ", "live": "She laughs and covers her face.", "why": "Shy laugh. Happy, a little flustered. That's a good sign." },
+        { "at": 54, "tag": "CLOSE", "live": "She walks off smiling.", "why": "She leaves feeling good. That's always the goal, number or not." }
+      ],
+      "rep": "In your next conversation, consciously match the other person's volume and speed for the first 30 seconds. Write down what their energy was and whether matching it helped.",
+      "mistakes": ["Getting louder or pushier when someone is quiet.", "Reading shyness as rejection and leaving too early."]
+    },
+    {
+      "id": "sc-drinks",
+      "title": "Use What's In Front Of You",
+      "summary": "She can't reach the top shelf. He doesn't need a line. The situation is the open.",
+      "video": "/vault/social-confidence/media/drinks.mp4",
+      "poster": "/vault/social-confidence/media/drinks.jpg",
+      "duration": 37.5,
+      "beats": [
+        { "at": 0, "tag": "OPEN", "live": "He reaches up for a drink on the top shelf she can't get.", "why": "Helping is the most natural open there is. The situation started the conversation for him." },
+        { "at": 1.5, "tag": "READ", "live": "She's reaching too. He's right there helping.", "why": "No awkward intro needed. He's useful first, interesting second." },
+        { "at": 3, "tag": "READ", "live": "She turns and smiles at him.", "why": "Gratitude turns into openness. She's looking at him as a person now, not a stranger." },
+        { "at": 6, "tag": "CALIBRATE", "live": "Her kid is in the cart. He stays relaxed and respectful.", "why": "Read the whole scene. She's with her child. Keep it warm and appropriate." },
+        { "at": 9, "tag": "TALK", "live": "He grabs more drinks from the top shelf for her.", "why": "He keeps being helpful. Actions build trust faster than words." },
+        { "at": 13, "tag": "TALK", "live": "She's smiling and talking while handing things to her kid.", "why": "She's comfortable enough to keep doing her thing while talking. That's ease." },
+        { "at": 16.5, "tag": "TALK", "live": "She's laughing. He stands beside the cart, not in front of it.", "why": "Not blocking her path. She never feels trapped, so she stays." },
+        { "at": 24, "tag": "READ", "live": "She looks over at him smiling while she sorts the cart.", "why": "She keeps checking back in with him. She's into the conversation." },
+        { "at": 27, "tag": "CLOSE", "live": "Phones out. She's putting her number in.", "why": "The ask comes naturally after a few minutes of easy talk." },
+        { "at": 33, "tag": "CALIBRATE", "live": "Someone walks through the aisle. He waits.", "why": "Small thing, big signal: aware of his surroundings, not tunnel-visioned." },
+        { "at": 34.5, "tag": "CLOSE", "live": "A friendly side hug to finish.", "why": "Warm, mutual, short. Leave while it's good." }
+      ],
+      "rep": "Today, help one stranger with something small (reach a shelf, hold a door, give directions) and let it turn into a short conversation if they're open to it.",
+      "mistakes": ["Overthinking the 'perfect' opener when the situation is handing you one.", "Blocking someone's path or cart while you talk."]
+    }
+  ]
+}

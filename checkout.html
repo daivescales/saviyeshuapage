@@ -191,7 +191,7 @@
 <script src="/assets/ankh.js" defer></script>
 <script>
 (() => {
-const S = window.SAVI, APP = S.APP;
+const S = window.SAVI;
 const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 // /checkout/<slug>  (or checkout.html?c=<slug> when opened locally)
@@ -298,8 +298,8 @@ const mount = () => {
     requestAnimationFrame(() => host.classList.add('in'));
     document.getElementById('payBtn').addEventListener('click', () => {
       step(2);
-      try { fetch(`${APP}/api/checkout/acknowledge`, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ receiptId: null, wordingVersion: S.CONSENT_V, wordingText: S.CONSENT }) }).catch(() => {}); } catch (e) {}
-      setTimeout(() => { const g = document.querySelector('.alt'); g.innerHTML = `Paid? <a href="/signin?next=/learn/${slug}">Sign in with Whop to open your course</a>`; g.style.fontSize = '15px'; }, 600);
+      try { fetch(`/api/consent`, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ receiptId: null, wordingVersion: S.CONSENT_V, wordingText: S.CONSENT }) }).catch(() => {}); } catch (e) {}
+      setTimeout(() => { const g = document.querySelector('.alt'); g.innerHTML = `Paid? <a href="/signin?next=/learn/${slug}%3Fwelcome%3D1">Sign in with Whop to open your course</a>`; g.style.fontSize = '15px'; }, 600);
     });
     return;
   }
@@ -309,7 +309,7 @@ const mount = () => {
   d.whopCheckoutTheme = 'light';
   d.whopCheckoutThemeAccentColor = '#d9101c';
   d.whopCheckoutThemeBorderRadius = '14';
-  d.whopCheckoutReturnUrl = `${APP}/checkout/complete?course=${encodeURIComponent(slug)}`;
+  d.whopCheckoutReturnUrl = `${location.origin}${S.signInUrl('/learn/' + slug + '?welcome=1')}`;
   d.whopCheckoutOnComplete = 'saviCheckoutComplete';
   d.whopCheckoutOnStateChange = 'saviCheckoutState';
   d.whopCheckoutHidePrice = 'true';
@@ -317,7 +317,7 @@ const mount = () => {
   el.addEventListener('payment-error', e => { err.textContent = (e.detail && e.detail.message) || 'Payment failed. Try again.'; err.classList.add('on'); });
   const s = document.createElement('script');
   s.src = 'https://js.whop.com/static/checkout/loader.js'; s.async = true;
-  s.onerror = () => { err.innerHTML = `Checkout could not load. <a href="${APP}/checkout/${slug}" style="text-decoration:underline">Open checkout on Whop</a>`; err.classList.add('on'); };
+  s.onerror = () => { err.innerHTML = `Checkout could not load. <a href="${S.hostedUrl(C.plan)}" target="_blank" rel="noopener" style="text-decoration:underline">Open checkout on Whop</a>`; err.classList.add('on'); };
   document.head.appendChild(s);
   // hide skeleton once Whop's iframe is in
   const mo = new MutationObserver(() => { const f = el.querySelector('iframe'); if (f) { f.addEventListener('load', () => sk.classList.add('off'), { once: true }); setTimeout(() => sk.classList.add('off'), 2500); mo.disconnect(); } });
@@ -333,18 +333,18 @@ agree.addEventListener('change', () => {
 });
 gate.addEventListener('click', () => { if (!agree.checked) { wn.classList.add('on'); } });
 
-// payment done -> record consent -> takeover -> course app provisions + signs them in
+// payment done -> record consent -> takeover -> sign in with Whop -> course opens
 const ok = document.getElementById('ok');
 window.saviCheckoutComplete = (planId, receiptId) => {
   step(2);
   try {
-    fetch(`${APP}/api/checkout/acknowledge`, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' },
+    fetch(`/api/consent`, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' },
       body: JSON.stringify({ receiptId: receiptId || null, wordingVersion: S.CONSENT_V, wordingText: S.CONSENT }) }).catch(() => {});
   } catch (e) { /* non-fatal */ }
   const q = new URLSearchParams({ course: slug });
   if (receiptId) q.set('receipt_id', receiptId);
   if (planId) q.set('plan_id', planId);
-  const dest = `${APP}/checkout/complete?${q}`;
+  const dest = S.signInUrl(`/learn/${slug}?welcome=1`);
   document.getElementById('okl').href = dest;
   const r = document.getElementById('pn').getBoundingClientRect();
   ok.style.setProperty('--cx', `${r.left + r.width / 2}px`); ok.style.setProperty('--cy', `${r.top + r.height / 2}px`);

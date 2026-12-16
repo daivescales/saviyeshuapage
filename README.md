@@ -5,11 +5,12 @@ Savi Yeshua's site. Static pages on Vercel, no build step.
 | Page | File | What it does |
 |---|---|---|
 | `/` | `index.html` | Landing page |
-| `/checkout/social-confidence`, `/checkout/personal-growth` | `checkout.html` | Whop embedded checkout. After payment it sends the buyer to the course app's `/checkout/complete`, which grants access, signs them in and opens the course |
+| `/checkout/social-confidence`, `/checkout/personal-growth` | `checkout.html` | Whop checkout. After payment the buyer signs in with Whop and lands in the course |
 | `/checkout` | `checkout.html` | Course picker |
-| `/signin` | `signin.html` | "Continue with Whop" → course app's Whop sign in → `/learn` |
-| `/signout`, `/signout?done=1` | `signout.html` | Signs out of the course app (its GET `/api/auth/logout?return=`), then shows the goodbye screen |
-| `/terms`, `/privacy`, `/refunds` | `terms.html`, `privacy.html`, `refunds.html` | Legal pages (all sales final). Styles in `assets/legal.css`. The course app's own /terms, /privacy, /refunds redirect here |
+| `/signin` | `signin.html` | "Continue with Whop" → `/api/auth/login` → Whop → `/api/auth/callback/whop` → `/learn` |
+| `/signout`, `/signout?done=1` | `signout.html` | `/api/auth/logout` clears the session, then shows the goodbye screen |
+| `/learn`, `/learn/<course>`, `/learn/<course>/<lesson>` | `learn.html` + `assets/learn.js/.css` | Members area: dashboard, course pages, reader with worksheets, live-breakdown video player |
+| `/terms`, `/privacy`, `/refunds` | `terms.html`, `privacy.html`, `refunds.html` | Legal pages (all sales final). Styles in `assets/legal.css`. |
 
 Whop plan ids, the course app URL and the refund consent text live in `assets/site.js` (`window.SAVI`).
 The ankh mark and the Discord mark live in the sprite in `assets/ankh.js`, which also draws a few faint ankhs in the page margins (add `data-ankh="off"` on `<body>` to turn those off for a page). The free Discord link is `SAVI.DISCORD` in `assets/site.js`; any link with `data-discord` picks it up.
@@ -17,3 +18,24 @@ The ankh mark and the Discord mark live in the sprite in `assets/ankh.js`, which
 Hero shows reel 1 (muted loop) instead of a big portrait; nav/avatar photo is `assets/savi-sm.jpg`. The "Who is Savi" section (`#about`) is the dedicated bio and credentials block. No smooth-scroll library and no cursor effects; motion is limited to the intro, a one-time fade-in per block and the marquee. The intro plays once per tab session; add `?intro` to the URL to replay it.
 
 Link previews use `assets/og.jpg` (1200×630). The landing page's reel row is a plain scrollable row with arrow buttons: reel list is `REELS` in `index.html`.
+
+## Members area (no Supabase, no old app)
+
+Everything runs on this site. The old `savinoclout-rizz-blueprint` app is no longer used.
+
+- **Sign in**: Whop OAuth (`api/auth/*`). Uses the project env vars already set: `NEXT_PUBLIC_WHOP_APP_ID`, `WHOP_CLIENT_SECRET`, `WHOP_API_KEY`, `WHOP_COMPANY_ID`, product ids, `COMP_EMAILS`/`ADMIN_EMAILS` (free access). The Whop app must list `https://<your domain>/api/auth/callback/whop` as a redirect URL.
+- **Session**: signed cookie `savi_s` (key = `SESSION_SECRET`, or derived from `WHOP_CLIENT_SECRET` if not set). `/api/me` re-checks Whop every 5 minutes, so purchases and cancellations apply without signing out.
+- **Access**: Personal Growth ($450) unlocks both courses. Social Confidence ($250) unlocks only itself.
+- **Protection**: `middleware.js` only serves `/vault/<course>/...` (course text, videos) to people who own that course, and sends signed-out visitors from `/learn` to `/signin`.
+- **Progress**: saved in the browser; also synced across devices when a Vercel Blob store is connected to the project (`BLOB_READ_WRITE_TOKEN`).
+
+## Editing the courses
+
+Sources live in `vault/<course>/src/` (protected like the rest of the vault):
+
+- `outline.json` — parts, modules and lesson order
+- `*.md` — written lessons (blocks: `:::principle`, `:::example`, `:::try`, `:::worksheet`, `:::checklist`)
+- `clips.json` (Social Confidence) — each video and its live breakdown beats (`at` seconds, `tag`, `live` text, `why`)
+- Videos and posters go in `vault/social-confidence/media/`
+
+After any change run `python3 scripts/build-courses.py` (needs `pip install markdown`) and commit the rebuilt `vault/<course>/course.json`.

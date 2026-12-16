@@ -76,7 +76,7 @@
   out.href = SAVI.signOutUrl();
   out.addEventListener('click', () => { out.classList.add('ld'); out.childNodes[0].textContent = 'Signing out… '; });
   addEventListener('pageshow', e => { if (e.persisted) { out.classList.remove('ld'); out.childNodes[0].textContent = 'Sign me out '; } });
-  document.getElementById('stay').href = SAVI.APP + '/learn';
+  document.getElementById('stay').href = '/learn';
   if (done) {
     document.title = 'Signed out · Savi Yeshua';
     history.replaceState(null, '', '/signout?done=1');

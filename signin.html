@@ -118,6 +118,8 @@
   const next = q.get('next');
   const go = document.getElementById('go');
   go.href = SAVI.signInUrl(next && next.startsWith('/learn') ? next : '/learn');
+  // already signed in? skip straight to the courses
+  fetch('/api/me', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null).then(d => { if (d && d.user && !q.get('error') && q.get('out') !== '1') location.replace(next && next.startsWith('/learn') ? next : '/learn'); }).catch(() => {});
   go.addEventListener('click', () => { go.classList.add('ld'); go.childNodes[1].textContent = 'Opening Whop…'; });
   // back/forward cache: reset the button
   addEventListener('pageshow', e => { if (e.persisted) { go.classList.remove('ld'); go.childNodes[1].textContent = 'Continue with Whop'; } });

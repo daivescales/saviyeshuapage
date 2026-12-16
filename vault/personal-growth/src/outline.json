@@ -1,0 +1,42 @@
+{
+  "id": "personal-growth",
+  "title": "Personal Growth",
+  "tagline": "The Viral Code, The Brand Blueprint and a 90-day plan. Build a brand people recognize, then turn it into income.",
+  "kicker": "Personal brand course",
+  "source": "the-viral-code.source.md",
+  "perks": [
+    { "icon": "discord", "title": "Private Discord", "text": "Members-only community through your Whop membership. Share your worksheets, numbers and wins." },
+    { "icon": "mentor", "title": "One on one mentorship", "text": "Bring your audit, your brand line and your analytics. Get direct feedback on your page." },
+    { "icon": "video", "title": "Personalised videos", "text": "Videos made for you and sent in Discord, answering your questions about your brand." },
+    { "icon": "play", "title": "Social Confidence included", "text": "Your membership also unlocks the full Social Confidence course with every breakdown." }
+  ],
+  "parts": [
+    {
+      "id": "viral-code", "title": "The Viral Code", "label": "Part I",
+      "summary": "Savi's written system for growing pages, printed exactly as he wrote it, with a breakdown and worksheet for every step.",
+      "lessons": ["vc-0", "vc-1", "vc-2", "vc-3", "vc-4", "vc-5", "vc-6", "vc-7", "vc-8"]
+    },
+    {
+      "id": "blueprint", "title": "The Brand Blueprint", "label": "Part II",
+      "summary": "Turn attention into a brand. Identity, content engine, platforms, community and income, in eighteen lessons.",
+      "modules": [
+        { "title": "Foundations", "lessons": ["bb-01", "bb-02", "bb-03"] },
+        { "title": "Identity", "lessons": ["bb-04", "bb-05", "bb-06"] },
+        { "title": "The Content Engine", "lessons": ["bb-07", "bb-08", "bb-09"] },
+        { "title": "Platforms", "lessons": ["bb-10", "bb-11", "bb-12"] },
+        { "title": "Audience To Community", "lessons": ["bb-13", "bb-14", "bb-15"] },
+        { "title": "Turning It Into Income", "lessons": ["bb-16", "bb-17", "bb-18"] }
+      ]
+    },
+    {
+      "id": "run", "title": "The 90-Day Run", "label": "Part III",
+      "summary": "Everything in the course, turned into a day-by-day plan with checklists that save as you go.",
+      "lessons": ["run-0", "run-1", "run-2", "run-3"]
+    },
+    {
+      "id": "toolkit", "title": "The Toolkit", "label": "Toolkit",
+      "summary": "Templates you'll come back to every week.",
+      "lessons": ["tk-1", "tk-2", "tk-3", "tk-4"]
+    }
+  ]
+}

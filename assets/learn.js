@@ -1,0 +1,455 @@
+/* Savi Yeshua — members area.
+   Routes:  /learn                      dashboard
+            /learn/<course>             course home
+            /learn/<course>/<lesson>    reader or clip player
+   Data:    /api/me                     who you are + what you own
+            /vault/<course>/course.json the course (middleware only serves it to owners)
+            /api/progress               cross-device progress (when a Blob store is connected; otherwise this browser) */
+(() => {
+  const S = window.SAVI || {};
+  const app = document.getElementById('app');
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // Public info about each course (titles, art, price) so locked courses can still be shown.
+  const INFO = {
+    'personal-growth': { title: 'Personal Growth', img: '/assets/course-brand', kicker: 'Personal brand course', line: 'The Viral Code, The Brand Blueprint and a 90-day plan. Includes Social Confidence.', price: 450 },
+    'social-confidence': { title: 'Social Confidence', img: '/assets/course-social', kicker: 'Video breakdowns', line: 'Real approaches, broken down live, move by move.', price: 250 }
+  };
+  const ORDER = ['personal-growth', 'social-confidence'];
+
+  const I = {
+    play: '<svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+    vol: '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
+    mute: '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
+    full: '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    back: '<svg viewBox="0 0 24 24"><path d="M12 5a7 7 0 1 1-6.6 4.7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M4 4v5h5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    check: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
+    doc: '<svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/></svg>',
+    vid: '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg>',
+    lock: '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+    discord: '<svg viewBox="0 0 24 24"><path d="M7 7c3-1.3 7-1.3 10 0l2 9c-1.5 1.2-3 2-4.5 2.3l-1-1.8m-3 0l-1 1.8C8 18 6.5 17.2 5 16z"/><circle cx="9.5" cy="12.5" r="1"/><circle cx="14.5" cy="12.5" r="1"/></svg>',
+    mentor: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5"/><path d="M16 5.5a3 3 0 0 1 0 5.5M17.5 14c1.7.6 2.7 2.4 3 5"/></svg>',
+    video: '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/></svg>',
+    playc: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></svg>'
+  };
+
+  let ME = null;            // { user, acc }
+  const CACHE = {};         // course.json by id
+
+  /* ---------------- progress store ---------------- */
+  const P = {
+    key: '', state: { done: {}, notes: {}, last: {} }, sync: false, timer: 0, dirty: false,
+    init(uid) {
+      this.key = `savi:p:${uid}`;
+      try { const s = JSON.parse(localStorage.getItem(this.key) || 'null'); if (s) this.state = norm(s); } catch (e) {}
+      fetch('/api/progress', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null).then(d => {
+        if (!d || !d.sync) return;
+        this.sync = true;
+        if (d.state) { this.state = merge(this.state, d.state); this.saveLocal(); document.dispatchEvent(new Event('savi:progress')); }
+        this.push();
+      }).catch(() => {});
+      addEventListener('pagehide', () => this.flush());
+      document.addEventListener('visibilitychange', () => { if (document.hidden) this.flush(); });
+    },
+    saveLocal() { try { localStorage.setItem(this.key, JSON.stringify(this.state)); } catch (e) {} },
+    touch() { this.saveLocal(); this.dirty = true; clearTimeout(this.timer); this.timer = setTimeout(() => this.push(), 1500); },
+    push() {
+      if (!this.sync) return; this.dirty = false;
+      fetch('/api/progress', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(this.state) }).catch(() => { this.dirty = true; });
+    },
+    flush() {
+      if (!this.sync || !this.dirty) return; this.dirty = false;
+      try { fetch('/api/progress', { method: 'POST', keepalive: true, credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(this.state) }); } catch (e) {}
+    },
+    isDone(id) { return (this.state.done[id] || 0) > 0; },
+    setDone(id, on) { this.state.done[id] = on ? Date.now() : -Date.now(); this.touch(); },
+    note(k) { return this.state.notes[k]?.v || ''; },
+    setNote(k, v) { this.state.notes[k] = { v, t: Date.now() }; this.touch(); },
+    setLast(course, id, at) { this.state.last[course] = { id, t: Date.now(), ...(at ? { at } : {}) }; this.touch(); },
+    last(course) { return this.state.last[course]; }
+  };
+  function norm(s) { return { done: s.done || {}, notes: s.notes || {}, last: s.last || {} }; }
+  function tOf(v) { return typeof v === 'number' ? Math.abs(v) : (v && v.t) || 0; }
+  function merge(a, b) {
+    a = norm(a); b = norm(b); const o = {};
+    for (const k of ['done', 'notes', 'last']) { o[k] = { ...a[k] }; for (const [x, v] of Object.entries(b[k])) if (!(x in o[k]) || tOf(v) >= tOf(o[k][x])) o[k][x] = v; }
+    return o;
+  }
+  const pct = c => { const n = c.order.length; return n ? Math.round(c.order.filter(id => P.isDone(id)).length / n * 100) : 0; };
+  const nextUp = c => c.order.find(id => !P.isDone(id)) || c.order[0];
+
+  /* ---------------- helpers ---------------- */
+  const toast = (msg, ms = 3200) => { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.k); toast.k = setTimeout(() => t.classList.remove('on'), ms); };
+  const owns = c => ME && Array.isArray(ME.acc) && (ME.acc.includes(c) || (ME.acc.includes('personal-growth') && INFO[c]));
+  const fmt = s => { s = Math.max(0, Math.floor(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+  const pic = (base, alt = '') => `<picture><source type="image/webp" srcset="${base}-800.webp 800w, ${base}-1600.webp 1600w" sizes="(min-width:900px) 560px, 100vw"><img src="${base}-800.jpg" srcset="${base}-800.jpg 800w, ${base}-1600.jpg 1600w" sizes="(min-width:900px) 560px, 100vw" alt="${esc(alt)}" loading="lazy" decoding="async"></picture>`;
+  const first = n => (n || '').trim().split(/\s+/)[0] || '';
+
+  async function getMe(fresh) {
+    const r = await fetch(`/api/me${fresh ? '?fresh=1' : ''}`, { credentials: 'same-origin', cache: 'no-store' });
+    if (r.status === 401) { location.replace(`/signin?next=${encodeURIComponent(location.pathname + location.search)}`); throw new Error('signed out'); }
+    if (!r.ok) throw new Error('me');
+    return r.json();
+  }
+  async function course(id) {
+    if (CACHE[id]) return CACHE[id];
+    const r = await fetch(`/vault/${id}/course.json`, { credentials: 'same-origin' });
+    if (r.status === 401) { location.replace(`/signin?next=${encodeURIComponent(location.pathname)}`); throw new Error('signed out'); }
+    if (r.status === 403) return null;
+    if (!r.ok) throw new Error('course');
+    return (CACHE[id] = await r.json());
+  }
+
+  function go(path, replace) {
+    if (path === location.pathname + location.search) return;
+    history[replace ? 'replaceState' : 'pushState'](null, '', path);
+    route();
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="/learn"]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
+    e.preventDefault(); go(a.getAttribute('href'));
+  });
+  addEventListener('popstate', route);
+
+  /* ---------------- account menu ---------------- */
+  function chrome() {
+    const u = ME.user || {};
+    const av = document.getElementById('avi');
+    av.innerHTML = u.pic ? `<img src="${esc(u.pic)}" alt="">` : esc((first(u.name) || u.username || 'M')[0].toUpperCase());
+    document.getElementById('mname').textContent = u.name || u.username || 'Member';
+    document.getElementById('mmail').textContent = u.email || '';
+    const me = document.getElementById('me'), b = document.getElementById('avb');
+    b.onclick = e => { e.stopPropagation(); const on = me.classList.toggle('on'); b.setAttribute('aria-expanded', on); };
+    document.addEventListener('click', e => { if (!me.contains(e.target)) { me.classList.remove('on'); b.setAttribute('aria-expanded', 'false'); } });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') me.classList.remove('on'); });
+    document.getElementById('refresh').onclick = refreshAccess;
+  }
+  async function refreshAccess() {
+    toast('Checking your Whop memberships…');
+    try {
+      const before = (ME.acc || []).join();
+      ME = await getMe(true);
+      Object.keys(CACHE).forEach(k => delete CACHE[k]);
+      toast(ME.acc.join() !== before ? 'Access updated. Your courses are unlocked.' : (ME.acc.length ? 'You’re up to date.' : 'No course found on this Whop account yet.'));
+      route();
+    } catch (e) { toast('Could not reach Whop. Try again in a minute.'); }
+  }
+
+  /* ---------------- dashboard ---------------- */
+  async function dashboard() {
+    document.title = 'Your courses · Savi Yeshua';
+    const owned = ORDER.filter(owns);
+    const courses = {};
+    await Promise.all(owned.map(async id => { courses[id] = await course(id).catch(() => null); }));
+
+    // most recent lesson across courses
+    let cont = null;
+    for (const id of owned) {
+      const l = P.last(id), c = courses[id];
+      if (l && c && c.lessons[l.id] && (!cont || l.t > cont.t)) cont = { ...l, course: id };
+    }
+    const name = first(ME.user?.name) || ME.user?.username || '';
+    const card = id => {
+      const i = INFO[id], c = courses[id];
+      if (c) {
+        const p = pct(c);
+        return `<a class="cc" href="/learn/${id}"><div class="im">${pic(i.img, i.title)}<span class="k">${esc(c.kicker || i.kicker)}</span></div>
+          <div class="bd"><h3>${esc(c.title)}</h3><p>${esc(c.tagline)}</p>
+          <div class="ft"><div class="bar"><i style="width:${p}%"></i></div><span>${p ? `${p}% done` : `${c.stats.lessons} lessons`}</span></div></div></a>`;
+      }
+      return `<a class="cc lk" href="/checkout/${id}"><div class="im">${pic(i.img, i.title)}<div class="lock"><span>${I.lock}Unlock for $${i.price}</span></div></div>
+        <div class="bd"><h3>${esc(i.title)}</h3><p>${esc(i.line)}</p><div class="ft"><span class="mut">Not in your account yet →</span></div></div></a>`;
+    };
+
+    app.innerHTML = `<div class="wrap">
+      <section class="hi"><div><span class="tg">Members area</span><h1 class="h1" style="margin-top:12px">${name ? `Welcome back,<br><em>${esc(name)}.</em>` : `Your <em>courses.</em>`}</h1>
+      <p>${owned.length ? 'Everything you own is here. Your progress and worksheets save as you go.' : 'You’re signed in with Whop, but no course is unlocked on this account yet.'}</p></div></section>
+      ${!owned.length ? `<div class="empty"><h2 class="h2">Just bought it?</h2><p>Access can take a minute to come through from Whop. Make sure you signed in with the same Whop account you paid with, then refresh.</p>
+        <div class="row"><button class="btn sm" type="button" id="rf">Refresh my access</button><a class="btn o sm" href="/checkout">See the courses</a><a class="btn o sm" href="/signout">Use a different Whop account</a></div></div>` : ''}
+      ${cont ? `<a class="cont" href="/learn/${cont.course}/${cont.id}"><span class="pl">${I.play}</span><span><small>Continue · ${esc(courses[cont.course].title)}</small><b>${esc(courses[cont.course].lessons[cont.id].title)}</b></span><span class="go">Pick up where you left off →</span></a>` : ''}
+      <div class="cards">${ORDER.map(card).join('')}</div>
+      <div class="side-links"><a data-discord href="#"><span class="dsc"><svg viewBox="0 0 24 24"><use href="#dsc"/></svg></span>Free Discord</a><a href="/">Main site</a><a href="/terms">Terms</a></div>
+    </div>`;
+    const rf = document.getElementById('rf'); if (rf) rf.onclick = refreshAccess;
+    discordLinks();
+  }
+
+  /* ---------------- course home ---------------- */
+  async function courseHome(id) {
+    const c = await course(id);
+    if (!c) return locked(id);
+    document.title = `${c.title} · Savi Yeshua`;
+    const p = pct(c), nx = P.last(id)?.id && !P.isDone(P.last(id).id) ? P.last(id).id : nextUp(c);
+    const started = c.order.some(x => P.isDone(x));
+    let n = 0;
+    const row = lid => {
+      const l = c.lessons[lid]; n++;
+      return `<a class="ls${P.isDone(lid) ? ' dn' : ''}" href="/learn/${id}/${lid}"><span class="n">${P.isDone(lid) ? I.check : n}</span>
+        <span class="t"><b>${esc(l.title)}</b><span>${esc(l.summary)}</span></span>
+        <span class="m">${l.type === 'clip' ? I.vid + fmt(l.duration) : I.doc + l.minutes + ' min'}</span></a>`;
+    };
+    const parts = c.parts.map(pt => {
+      const ids = pt.modules.flatMap(m => m.lessons), dn = ids.filter(x => P.isDone(x)).length;
+      return `<section class="part"><header><span class="tg">${esc(pt.label || '')}</span><h2>${esc(pt.title)}</h2><span class="pc">${dn}/${ids.length} done</span></header>
+        <p>${esc(pt.summary || '')}</p>
+        ${pt.modules.map(m => `<div class="mod">${m.title ? `<h3>${esc(m.title)}</h3>` : ''}${m.lessons.map(row).join('')}</div>`).join('')}</section>`;
+    }).join('');
+    const st = c.stats;
+    app.innerHTML = `<div class="wrap">
+      <a class="crumb" href="/learn">← All courses</a>
+      <section class="ch"><div class="tl"><span class="tg">${esc(c.kicker || '')}</span><h1 class="h1" style="margin-top:12px">${esc(c.title)}</h1><p>${esc(c.tagline)}</p>
+        <div class="st"><span class="pill">${st.lessons} lessons</span>${st.clips ? `<span class="pill">${st.clips} live breakdowns</span>` : ''}${st.worksheets ? `<span class="pill">${st.worksheets} worksheets</span>` : ''}<span class="pill">~${Math.round(st.minutes / 60 * 10) / 10} hours</span></div></div>
+        <div class="pcard"><div class="top"><div><small>Your progress</small><b>${p}%</b></div><div class="ring" style="--p:${p}"><b>${c.order.filter(x => P.isDone(x)).length}/${c.order.length}</b></div></div>
+          <div class="bar"><i style="width:${p}%"></i></div>
+          <a class="btn" href="/learn/${id}/${nx}">${started ? 'Continue' : 'Start the course'} <span class="ar"><b>→</b><b>→</b></span></a>
+          <p class="nx">Next: ${esc(c.lessons[nx].title)}</p></div></section>
+      ${c.perks ? `<div class="perks">${c.perks.map(k => `<div class="perk"><i>${I[k.icon] || I.playc}</i><div><b>${esc(k.title)}</b><span>${esc(k.text)}</span></div></div>`).join('')}</div>` : ''}
+      ${id === 'personal-growth' ? `<a class="cont" href="/learn/social-confidence"><span class="pl">${I.play}</span><span><small>Included with your membership</small><b>Social Confidence · live video breakdowns</b></span><span class="go">Open it →</span></a>` : ''}
+      ${parts}
+    </div>`;
+    requestAnimationFrame(() => $$('.bar i', app).forEach(b => { const w = b.style.width; b.style.width = '0'; requestAnimationFrame(() => b.style.width = w); }));
+  }
+
+  function locked(id) {
+    const i = INFO[id];
+    if (!i) return notFound();
+    document.title = `${i.title} · Savi Yeshua`;
+    app.innerHTML = `<div class="wrap"><a class="crumb" href="/learn">← All courses</a>
+      <div class="empty"><span class="tg">Locked</span><h2 class="h2" style="margin-top:10px">${esc(i.title)} isn’t in your account yet.</h2>
+      <p>${esc(i.line)} If you already bought it, make sure you signed in with the same Whop account, then refresh.</p>
+      <div class="row"><a class="btn sm" href="/checkout/${id}">Unlock for $${i.price}</a><button class="btn o sm" type="button" id="rf">Refresh my access</button></div></div></div>`;
+    document.getElementById('rf').onclick = refreshAccess;
+  }
+  function notFound() {
+    app.innerHTML = `<div class="wrap"><div class="empty"><h2 class="h2">That page doesn’t exist.</h2><p>It may have moved.</p><div class="row"><a class="btn sm" href="/learn">Back to your courses</a></div></div></div>`;
+  }
+
+  /* ---------------- lesson ---------------- */
+  let cleanup = null;
+  async function lesson(cid, lid) {
+    const c = await course(cid);
+    if (!c) return locked(cid);
+    const l = c.lessons[lid];
+    if (!l) return notFound();
+    document.title = `${l.title} · ${c.title}`;
+    const ix = c.order.indexOf(lid), prev = c.order[ix - 1], next = c.order[ix + 1];
+    const part = c.parts.find(p => p.modules.some(m => m.lessons.includes(lid)));
+    P.setLast(cid, lid);
+
+    const toc = `<div class="ttl"><div class="ring" style="--p:${pct(c)}"><b>${pct(c)}%</b></div><b>${esc(c.title)}</b></div>` +
+      c.parts.map(pt => `<h4>${esc(pt.title)}</h4>` + pt.modules.map(m => (m.title ? `<h5>${esc(m.title)}</h5>` : '') +
+        m.lessons.map(x => `<a href="/learn/${cid}/${x}" class="${x === lid ? 'on ' : ''}${P.isDone(x) ? 'dn' : ''}" data-l="${x}"><span class="d"></span>${esc(c.lessons[x].title)}</a>`).join('')).join('')).join('');
+
+    const head = `<div class="lh"><div class="row"><a class="crumb" style="margin:0" href="/learn/${cid}">← ${esc(c.title)}</a><button type="button" class="pill tocb" id="tocb">☰ Contents</button></div>
+      <span class="tg">${esc(part?.title || '')} · ${l.type === 'clip' ? 'Live breakdown' : l.minutes + ' min read'}</span>
+      <h1>${esc(l.title)}</h1>${l.summary ? `<p>${esc(l.summary)}</p>` : ''}</div>`;
+
+    const foot = `<div class="lf"><button type="button" class="btn done-btn" id="dn"></button>
+      <div class="nv">${prev ? `<a href="/learn/${cid}/${prev}"><small>← Previous</small><b>${esc(c.lessons[prev].title)}</b></a>` : ''}
+      ${next ? `<a href="/learn/${cid}/${next}"><small>Next →</small><b>${esc(c.lessons[next].title)}</b></a>` : `<a href="/learn/${cid}"><small>Finished</small><b>Back to the course</b></a>`}</div></div>`;
+
+    const body = l.type === 'clip' ? clipHTML(l) : `<article class="rd" id="rd">${l.html}</article>`;
+    app.innerHTML = `<div class="wrap lw"><nav class="toc" id="toc" aria-label="Course contents">${toc}</nav><div>${head}${body}${foot}</div></div>`;
+    scrollTo(0, 0);
+
+    // done button
+    const dn = document.getElementById('dn');
+    const paint = () => { const d = P.isDone(lid); dn.classList.toggle('is', d); dn.innerHTML = d ? 'Completed ✓' : 'Mark as complete <span class="ar"><b>→</b><b>→</b></span>'; const t = $(`.toc a[data-l="${lid}"]`); if (t) t.classList.toggle('dn', d); };
+    paint();
+    dn.onclick = () => {
+      const d = !P.isDone(lid); P.setDone(lid, d); paint();
+      if (d) { toast(next ? 'Nice. On to the next one.' : 'Course finished. Proud of you.'); if (next) setTimeout(() => go(`/learn/${cid}/${next}`), 700); }
+    };
+    // contents drawer (mobile)
+    const tocEl = document.getElementById('toc'), tb = document.getElementById('tocb');
+    tb.onclick = e => { e.stopPropagation(); tocEl.classList.add('on'); };
+    const closeToc = e => { if (tocEl.classList.contains('on') && (!tocEl.contains(e.target) || e.target.closest('a'))) tocEl.classList.remove('on'); };
+    document.addEventListener('click', closeToc);
+    const on = tocEl.querySelector('a.on'); if (on) on.scrollIntoView({ block: 'center' });
+
+    // worksheets + checklists
+    $$('textarea[data-f]', app).forEach(ta => {
+      ta.value = P.note(ta.dataset.f);
+      const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 2, 600) + 'px'; };
+      grow();
+      let k = 0;
+      ta.addEventListener('input', () => {
+        grow(); clearTimeout(k);
+        const sm = ta.closest('.ws')?.querySelector('[data-saved]'); if (sm) { sm.textContent = 'Saving…'; sm.classList.remove('ok'); }
+        k = setTimeout(() => { P.setNote(ta.dataset.f, ta.value); if (sm) { sm.textContent = 'Saved ✓'; sm.classList.add('ok'); } }, 500);
+      });
+    });
+    $$('input[data-c]', app).forEach(cb => {
+      cb.checked = P.note(cb.dataset.c) === '1';
+      cb.addEventListener('change', () => P.setNote(cb.dataset.c, cb.checked ? '1' : '0'));
+    });
+
+    let player = null;
+    if (l.type === 'clip') player = clipPlayer(l, cid, lid, () => { if (!P.isDone(lid)) { P.setDone(lid, true); paint(); toast('Breakdown complete ✓'); } });
+    cleanup = () => { document.removeEventListener('click', closeToc); if (player) player.destroy(); };
+  }
+
+  /* ---------------- clip player ---------------- */
+  function clipHTML(l) {
+    const tags = [...new Set(l.beats.map(b => b.tag))];
+    return `<section class="cp">
+      <div class="stage" id="stg">
+        <video id="vid" playsinline preload="metadata" poster="${esc(l.poster)}" src="${esc(l.video)}"></video>
+        <button class="big" type="button" id="bigp" aria-label="Play"><span>${I.play}</span></button>
+        <div class="live" aria-hidden="true"><div class="bx" id="lbx"><div class="hd"><i class="dot"></i><small>Live</small><span class="chip" id="lchip"></span></div><div class="tx" id="ltx"></div></div></div>
+        <div class="ctl" id="ctl">
+          <div class="sk" id="sk" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="${Math.round(l.duration)}" aria-valuenow="0">
+            <div class="tr"><div class="bf" id="bf"></div><div class="fl" id="fl"></div>${l.beats.map((b, i) => `<span class="mk" data-i="${i}" style="left:${Math.min(100, b.at / l.duration * 100)}%"></span>`).join('')}</div><span class="kn" id="kn"></span>
+          </div>
+          <div class="cb"><button type="button" id="pp" aria-label="Play">${I.play}</button><button type="button" id="rw" aria-label="Back 5 seconds">${I.back}</button>
+            <button type="button" id="mu" aria-label="Mute">${I.vol}</button><span class="tm" id="tm">0:00 / ${fmt(l.duration)}</span>
+            <span class="sp"></span><button type="button" id="spd" aria-label="Playback speed">1×</button><button type="button" id="lt" class="on" aria-label="Live text on video" title="Live text on video">Aa</button><button type="button" id="fs" aria-label="Fullscreen">${I.full}</button></div>
+        </div>
+      </div>
+      <div class="feed">
+        <div class="fh"><b><i class="dot"></i>Live breakdown</b><small>Tap any moment to jump to it</small></div>
+        <div class="now" id="now"><div class="hd"><span class="chip READ">READY</span></div><h3>Press play. Each move pops up the second it happens.</h3><p>Watch it once all the way through, then rewatch and pause on each moment.</p></div>
+        <ol class="bts" id="bts">${l.beats.map((b, i) => `<li class="bt fu" data-i="${i}"><button type="button"><time>${fmt(b.at)}</time><span class="chip ${esc(b.tag)}">${esc(b.tag)}</span><span>${esc(b.live)}</span></button></li>`).join('')}</ol>
+        <div class="legend">${tags.map(t => `<span class="chip ${esc(t)}">${esc(t)}</span>`).join('')}</div>
+      </div>
+    </section>
+    <section class="cx">
+      <div class="bx rp"><span class="tg">Your rep</span><p>${esc(l.rep)}</p><div class="rd" style="font-size:16px"><label class="wf"><span>How did it go?</span><textarea data-f="${esc(l.id)}:rep" rows="3" placeholder="What you did, what happened, what you'd change"></textarea></label></div></div>
+      ${l.mistakes?.length ? `<div class="bx"><span class="tg">Don’t do this</span><ul>${l.mistakes.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>` : ''}
+    </section>${l.html ? `<article class="rd" style="margin-top:28px">${l.html}</article>` : ''}`;
+  }
+
+  function clipPlayer(l, cid, lid, onDone) {
+    const v = $('#vid'), stg = $('#stg'), bts = $$('#bts .bt'), marks = $$('.mk', stg);
+    const now = $('#now'), lbx = $('#lbx'), ltx = $('#ltx'), lchip = $('#lchip');
+    const sk = $('#sk'), fl = $('#fl'), bf = $('#bf'), kn = $('#kn'), tm = $('#tm');
+    const B = l.beats;
+    let cur = -2, typeT = 0, idleT = 0, dragging = false, watched = 0, lastT = 0, done = false;
+    const dur = () => (isFinite(v.duration) && v.duration) || l.duration;
+
+    // resume
+    const last = P.last(cid);
+    const resume = last && last.id === lid && last.at && last.at < dur() - 3 ? last.at : 0;
+    if (resume) v.addEventListener('loadedmetadata', () => { v.currentTime = resume; }, { once: true });
+
+    const setIcon = () => { const p = !v.paused; $('#pp').innerHTML = p ? I.pause : I.play; $('#pp').setAttribute('aria-label', p ? 'Pause' : 'Play'); stg.classList.toggle('pl', p); };
+    const toggle = () => { if (v.paused) v.play().catch(() => {}); else v.pause(); };
+    $('#bigp').onclick = toggle; $('#pp').onclick = toggle;
+    v.addEventListener('click', toggle);
+    v.addEventListener('play', setIcon); v.addEventListener('pause', setIcon);
+    $('#rw').onclick = () => { v.currentTime = Math.max(0, v.currentTime - 5); };
+    $('#mu').onclick = () => { v.muted = !v.muted; $('#mu').innerHTML = v.muted ? I.mute : I.vol; };
+    const speeds = [1, 0.75, 0.5, 1.25];
+    $('#spd').onclick = () => { const i = (speeds.indexOf(v.playbackRate) + 1) % speeds.length; v.playbackRate = speeds[i]; $('#spd').textContent = speeds[i] + '×'; };
+    $('#lt').onclick = () => { const off = stg.classList.toggle('nolive'); $('#lt').classList.toggle('on', !off); };
+    $('#fs').onclick = () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (stg.requestFullscreen) stg.requestFullscreen().catch(() => {});
+      else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+    };
+    const idle = () => { stg.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => { if (!v.paused) stg.classList.add('idle'); }, 2600); };
+    stg.addEventListener('pointermove', idle); stg.addEventListener('touchstart', idle, { passive: true });
+
+    // seeking
+    const seekTo = x => { const r = sk.getBoundingClientRect(); v.currentTime = Math.min(Math.max((x - r.left) / r.width, 0), 1) * dur(); };
+    sk.addEventListener('pointerdown', e => { dragging = true; sk.setPointerCapture(e.pointerId); seekTo(e.clientX); });
+    sk.addEventListener('pointermove', e => { if (dragging) seekTo(e.clientX); });
+    sk.addEventListener('pointerup', () => { dragging = false; });
+    sk.addEventListener('keydown', e => { if (e.key === 'ArrowRight') v.currentTime += 5; if (e.key === 'ArrowLeft') v.currentTime -= 5; });
+    bts.forEach(li => li.querySelector('button').onclick = () => { const b = B[+li.dataset.i]; v.currentTime = Math.max(0, b.at - 0.15); if (v.paused) v.play().catch(() => {}); if (innerWidth < 900) stg.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); });
+
+    const type = text => {
+      clearInterval(typeT);
+      if (RM) { ltx.textContent = text; return; }
+      let i = 0; ltx.innerHTML = '<span class="c"></span>';
+      typeT = setInterval(() => { i += 2; ltx.innerHTML = esc(text.slice(0, i)) + (i < text.length ? '<span class="c"></span>' : ''); if (i >= text.length) clearInterval(typeT); }, 18);
+    };
+    const show = i => {
+      if (i === cur) return; cur = i;
+      bts.forEach((li, k) => { li.classList.toggle('cur', k === i); li.classList.toggle('fu', k > i); });
+      marks.forEach((m, k) => m.classList.toggle('ps', k <= i));
+      if (i < 0) { lbx.classList.remove('on'); return; }
+      const b = B[i];
+      lchip.className = `chip ${b.tag}`; lchip.textContent = b.tag;
+      lbx.classList.remove('on'); void lbx.offsetWidth; lbx.classList.add('on'); type(b.live);
+      now.innerHTML = `<div class="hd"><span class="chip ${esc(b.tag)}">${esc(b.tag)}</span><time>${fmt(b.at)}</time></div><h3>${esc(b.live)}</h3><p><b>Why it works:</b> ${esc(b.why)}</p>`;
+      const el = bts[i]; const box = $('#bts');
+      if (el && box) box.scrollTo({ top: box.scrollTop + el.getBoundingClientRect().top - box.getBoundingClientRect().top - 8, behavior: RM ? 'auto' : 'smooth' });
+    };
+    const tick = () => {
+      const t = v.currentTime, d = dur(), p = Math.min(t / d, 1) * 100;
+      fl.style.width = p + '%'; kn.style.left = p + '%'; tm.textContent = `${fmt(t)} / ${fmt(d)}`;
+      sk.setAttribute('aria-valuenow', Math.round(t));
+      try { if (v.buffered.length) bf.style.width = Math.min(v.buffered.end(v.buffered.length - 1) / d * 100, 100) + '%'; } catch (e) {}
+      let i = -1; for (let k = 0; k < B.length; k++) if (B[k].at <= t + 0.05) i = k;
+      show(i);
+      // watch time (only counts real playback, not seeking)
+      if (!v.paused && t > lastT && t - lastT < 1.5) watched += t - lastT;
+      lastT = t;
+      if (!done && (watched > d * 0.8 || (t > d - 0.6 && watched > d * 0.5))) { done = true; onDone(); }
+    };
+    v.addEventListener('timeupdate', tick); v.addEventListener('seeked', tick); v.addEventListener('progress', tick);
+    let raf = 0; const loop = () => { tick(); raf = requestAnimationFrame(loop); };
+    v.addEventListener('play', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); idle(); });
+    v.addEventListener('pause', () => { cancelAnimationFrame(raf); stg.classList.remove('idle'); P.setLast(cid, lid, Math.floor(v.currentTime)); });
+    v.addEventListener('ended', () => { cancelAnimationFrame(raf); setIcon(); P.setLast(cid, lid, 0); });
+    v.addEventListener('error', () => { now.innerHTML = '<h3>This video didn’t load.</h3><p>Check your connection and refresh. If it keeps happening, sign out and back in.</p>'; });
+
+    const key = e => {
+      if (/input|textarea|select/i.test(e.target.tagName)) return;
+      if (e.key === ' ' || e.key === 'k') { e.preventDefault(); toggle(); }
+      else if (e.key === 'ArrowLeft' && e.target !== sk) v.currentTime = Math.max(0, v.currentTime - 5);
+      else if (e.key === 'ArrowRight' && e.target !== sk) v.currentTime = Math.min(dur(), v.currentTime + 5);
+      else if (e.key === 'f') $('#fs').click();
+      else if (e.key === 'm') $('#mu').click();
+    };
+    document.addEventListener('keydown', key);
+    return { destroy() { document.removeEventListener('keydown', key); cancelAnimationFrame(raf); clearInterval(typeT); clearTimeout(idleT); try { if (!v.paused) P.setLast(cid, lid, Math.floor(v.currentTime)); v.pause(); } catch (e) {} } };
+  }
+
+  function discordLinks() { $$('[data-discord]').forEach(a => { a.href = S.DISCORD || '#'; a.target = '_blank'; a.rel = 'noopener'; }); }
+
+  /* ---------------- router ---------------- */
+  let seq = 0;
+  async function route() {
+    const my = ++seq;
+    if (cleanup) { try { cleanup(); } catch (e) {} cleanup = null; }
+    const parts = location.pathname.replace(/\/+$/, '').split('/').filter(Boolean); // ['learn', course?, lesson?]
+    const [, cid, lid] = parts;
+    try {
+      if (!cid) await dashboard();
+      else if (!INFO[cid]) notFound();
+      else if (!lid) await courseHome(cid);
+      else await lesson(cid, lid);
+    } catch (e) {
+      if (my !== seq || /signed out/.test(e.message)) return;
+      console.error(e);
+      app.innerHTML = `<div class="wrap"><div class="empty"><h2 class="h2">Something didn’t load.</h2><p>Check your connection and try again.</p><div class="row"><button class="btn sm" type="button" onclick="location.reload()">Try again</button></div></div></div>`;
+    }
+    discordLinks();
+    if (window.saviReveal) saviReveal(app);
+  }
+  document.addEventListener('savi:progress', () => { if (!/\/learn\/[^/]+\/[^/]+/.test(location.pathname)) route(); });
+
+  /* ---------------- boot ---------------- */
+  (async () => {
+    try { ME = await getMe(false); } catch (e) {
+      if (!/signed out/.test(e.message)) app.innerHTML = `<div class="wrap"><div class="empty"><h2 class="h2">Couldn’t reach your account.</h2><p>Refresh the page in a moment.</p></div></div>`;
+      return;
+    }
+    chrome();
+    P.init(ME.user.id);
+    const q = new URLSearchParams(location.search);
+    if (q.get('welcome') === '1') {
+      history.replaceState(null, '', location.pathname);
+      if (!ME.acc.length) { try { ME = await getMe(true); } catch (e) {} }
+      toast(ME.acc.length ? 'You’re in. Welcome to the course.' : 'Payment received? Access can take a minute. Hit “Refresh my access”.', 5000);
+    }
+    route();
+  })();
+})();
