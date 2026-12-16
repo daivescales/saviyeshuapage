@@ -95,13 +95,16 @@
 .wn.on{display:block}
 
 .ck{position:relative;margin-top:18px;min-height:430px;border-radius:20px;transition:min-height .6s var(--e)}
-.gate{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:26px;text-align:center;border-radius:20px;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--ln);transition:opacity .6s var(--e),transform .8s var(--e),visibility 0s .8s}
-.gate.off{opacity:0;transform:scale(.96);visibility:hidden}
-.gate .ga{width:30px;height:54px}
-.gate .ga svg{width:100%;height:100%;fill:var(--red);fill-opacity:0;stroke:var(--red);stroke-width:2.2;stroke-linejoin:round}
-.gate .ga svg path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s var(--e) .6s forwards,akfill .7s ease 1.56s forwards}
-.gate p{font:700 20px/1.2 var(--d);letter-spacing:-.02em;max-width:300px}
-.gate small{color:var(--mut);font-size:13.5px}
+.ck .lk{position:absolute;inset:0;z-index:3;display:flex;align-items:flex-start;justify-content:center;padding-top:150px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.7));backdrop-filter:blur(2.5px);-webkit-backdrop-filter:blur(2.5px);cursor:pointer;transition:opacity .5s var(--e),visibility 0s .5s}
+.ck .lk span{display:inline-flex;align-items:center;gap:9px;padding:12px 18px;border-radius:99px;background:var(--ink);color:#fff;font:600 14.5px var(--s);box-shadow:0 14px 30px -14px rgba(12,11,10,.55);transition:transform .4s var(--e)}
+.ck .lk span svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.ck .lk:hover span{transform:translateY(-2px)}
+.ck .lk.nudge span{animation:nudge .45s var(--e)}
+@keyframes nudge{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.ck.open .lk{opacity:0;visibility:hidden}
+.ck:not(.open) #whopbox,.ck:not(.open) .host{opacity:.6;pointer-events:none;transition:opacity .5s}
+.cs.pulse{animation:csp .9s var(--e)}
+@keyframes csp{30%{box-shadow:inset 0 0 0 2px var(--red)}}
 .sk{position:absolute;inset:0;padding:4px;display:grid;gap:12px;align-content:start}
 .sk div{height:52px;border-radius:12px;background:linear-gradient(90deg,#efe9df 0%,#f8f4ee 50%,#efe9df 100%);background-size:200% 100%;animation:sh 1.3s linear infinite}
 .sk div:nth-child(3){height:110px}.sk div:last-child{height:56px;border-radius:99px;margin-top:8px}
@@ -244,13 +247,9 @@ app.innerHTML = `
       <span class="box">${ck}</span>
       <span class="ct">I have read the <a href="/terms" target="_blank" rel="noopener">terms</a> and understand this is a digital product with instant access, so all sales are final and there are no refunds.</span>
     </label>
-    <p class="wn" id="wn" role="alert">Tick the box above before you pay.</p>
+    <p class="wn" id="wn" role="alert">Tick the box first. Then the payment form unlocks.</p>
     <div class="ck" id="ckw">
-      <div class="gate" id="gate">
-        <div class="ga">${ankh}</div>
-        <p>Tick the box to unlock checkout.</p>
-        <small>Card, Apple Pay and more through Whop</small>
-      </div>
+      <div class="lk" id="gate" role="button" tabindex="0" aria-label="Tick the box above to pay"><span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Tick the box above to pay</span></div>
       <div class="sk" id="sk"><div></div><div></div><div></div><div></div><div></div></div>
       <div id="whopbox"></div>
     </div>
@@ -298,7 +297,6 @@ const hosted = () => {
   requestAnimationFrame(() => host.classList.add('in'));
   document.getElementById('payBtn').addEventListener('click', () => {
     step(2);
-    try { fetch(`/api/consent`, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ receiptId: null, wordingVersion: S.CONSENT_V, wordingText: S.CONSENT }) }).catch(() => {}); } catch (e) {}
     setTimeout(() => { const g = document.querySelector('.alt'); g.innerHTML = `Paid? <a href="/signin?next=/learn/${slug}%3Fwelcome%3D1">Sign in with Whop to open your course</a>`; g.style.fontSize = '15px'; }, 600);
   });
 };
@@ -332,14 +330,18 @@ const mount = () => {
   if (!S.EMBED) return hosted();
   embed().catch(e => { console.warn('[checkout] embedded checkout unavailable, using hosted page', e); hosted(); });
 };
+const ckw = document.getElementById('ckw');
 agree.addEventListener('change', () => {
   wn.classList.remove('on');
   cs.classList.toggle('agreed', agree.checked);
-  gate.classList.toggle('off', agree.checked);
+  ckw.classList.toggle('open', agree.checked);
   step(agree.checked ? 1 : 0);
-  if (agree.checked) mount();
+  if (agree.checked) { try { fetch(`/api/consent`, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ receiptId: null, wordingVersion: S.CONSENT_V, wordingText: S.CONSENT }) }).catch(() => {}); } catch (e) {} }
 });
-gate.addEventListener('click', () => { if (!agree.checked) { wn.classList.add('on'); } });
+const nudge = () => { if (agree.checked) return; wn.classList.add('on'); gate.classList.remove('nudge'); void gate.offsetWidth; gate.classList.add('nudge'); cs.classList.remove('pulse'); void cs.offsetWidth; cs.classList.add('pulse'); cs.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' }); };
+gate.addEventListener('click', nudge);
+gate.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nudge(); } });
+mount();
 
 // payment done -> record consent -> takeover -> sign in with Whop -> course opens
 const ok = document.getElementById('ok');
