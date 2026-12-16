@@ -5,7 +5,7 @@ Savi Yeshua's site. Static pages on Vercel, no build step.
 | Page | File | What it does |
 |---|---|---|
 | `/` | `index.html` | Landing page |
-| `/checkout/social-confidence`, `/checkout/personal-growth` | `checkout.html` | Whop checkout. After payment the buyer signs in with Whop and lands in the course |
+| `/checkout/social-confidence`, `/checkout/personal-growth` | `checkout.html` | Whop embedded checkout (Whop Elements, from a checkout configuration made by `api/checkout.js`; falls back to a button to Whop's hosted page if it can't load). After payment the buyer signs in with Whop and lands in the course |
 | `/checkout` | `checkout.html` | Course picker |
 | `/signin` | `signin.html` | "Continue with Whop" → `/api/auth/login` → Whop → `/api/auth/callback/whop` → `/learn` |
 | `/signout`, `/signout?done=1` | `signout.html` | `/api/auth/logout` clears the session, then shows the goodbye screen |

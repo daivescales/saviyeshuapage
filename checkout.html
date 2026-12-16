@@ -12,7 +12,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Savi Yeshua"><meta property="og:title" content="Savi Yeshua"><meta property="og:image" content="https://saviyeshuapage.vercel.app/assets/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://saviyeshuapage.vercel.app/assets/og.jpg">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://js.whop.com"><link rel="preconnect" href="https://whop.com">
+<link rel="preconnect" href="https://cdn.whop.com"><link rel="preconnect" href="https://whop.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
@@ -281,49 +281,57 @@ const step = n => { [...lis].forEach((li, i) => { li.classList.toggle('on', i ==
 // consent gate -> mount Whop
 const agree = document.getElementById('agree'), cs = document.getElementById('cs'), gate = document.getElementById('gate'), wn = document.getElementById('wn'), err = document.getElementById('err'), sk = document.getElementById('sk');
 let mounted = false;
+// Fallback: button that opens Whop's hosted checkout in a new tab.
+const hosted = () => {
+  sk.classList.add('off');
+  const box = document.getElementById('whopbox');
+  box.outerHTML = `<div class="host" id="host">
+    <a class="btn dk pay" id="payBtn" href="${S.hostedUrl(C.plan)}" target="_blank" rel="noopener">Pay securely on Whop <span class="amt">$${C.price}</span><span class="ar"><b>→</b><b>→</b></span></a>
+    <ol>
+      <li><b>1</b><span><strong>Pay on Whop.</strong> Card, Apple Pay or Google Pay. It opens in a new tab.</span></li>
+      <li><b>2</b><span><strong>Come back here</strong> and hit sign in with the same Whop account.</span></li>
+      <li><b>3</b><span><strong>Your course unlocks</strong> instantly on the members site.</span></li>
+    </ol>
+  </div>`;
+  document.getElementById('hostAlt').hidden = true;
+  const host = document.getElementById('host');
+  requestAnimationFrame(() => host.classList.add('in'));
+  document.getElementById('payBtn').addEventListener('click', () => {
+    step(2);
+    try { fetch(`/api/consent`, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ receiptId: null, wordingVersion: S.CONSENT_V, wordingText: S.CONSENT }) }).catch(() => {}); } catch (e) {}
+    setTimeout(() => { const g = document.querySelector('.alt'); g.innerHTML = `Paid? <a href="/signin?next=/learn/${slug}%3Fwelcome%3D1">Sign in with Whop to open your course</a>`; g.style.fontSize = '15px'; }, 600);
+  });
+};
+// Whop's embedded checkout (Whop Elements), mounted from a checkout configuration made by /api/checkout.
+const loadElements = () => window.WhopElements ? Promise.resolve() : new Promise((res, rej) => {
+  const s = document.createElement('script');
+  s.src = 'https://cdn.whop.com/elements/amber/elements.js'; s.async = true; s.setAttribute('data-whop-elements', '');
+  s.onload = res; s.onerror = rej; document.head.appendChild(s);
+});
+const embed = async () => {
+  const ha = document.getElementById('hostAlt'); document.getElementById('hostLink').href = S.hostedUrl(C.plan); ha.hidden = false;
+  const [cfg] = await Promise.all([
+    fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ course: slug }) })
+      .then(r => r.ok ? r.json() : Promise.reject(new Error('api ' + r.status))),
+    loadElements()
+  ]);
+  if (!cfg || !cfg.id || !window.WhopElements) throw new Error('no checkout');
+  const whop = window.WhopElements({ appearance: { theme: { appearance: 'light', accentColor: 'red', grayColor: 'sand' } } });
+  const handle = whop.checkout.create({
+    checkoutConfiguration: cfg.id,
+    returnUrl: `${location.origin}/checkout/${slug}?paid=1`,
+    metadata: { course: slug, consent: S.CONSENT_V },
+    onLoadingChange: loading => { if (!loading) sk.classList.add('off'); },
+    onComplete: p => { if (p && p.result === 'payment') window.saviCheckoutComplete(C.plan, p.paymentId); }
+  });
+  handle.create('checkout', {}).mount('#whopbox');
+  setTimeout(() => sk.classList.add('off'), 6000);
+};
 const mount = () => {
   if (mounted) return; mounted = true;
-  if (!S.EMBED) {
-    sk.classList.add('off');
-    const box = document.getElementById('whopbox');
-    box.outerHTML = `<div class="host" id="host">
-      <a class="btn dk pay" id="payBtn" href="${S.hostedUrl(C.plan)}" target="_blank" rel="noopener">Pay securely on Whop <span class="amt">$${C.price}</span><span class="ar"><b>→</b><b>→</b></span></a>
-      <ol>
-        <li><b>1</b><span><strong>Pay on Whop.</strong> Card, Apple Pay or Google Pay. It opens in a new tab.</span></li>
-        <li><b>2</b><span><strong>Come back here</strong> and hit sign in with the same Whop account.</span></li>
-        <li><b>3</b><span><strong>Your course unlocks</strong> instantly on the members site.</span></li>
-      </ol>
-    </div>`;
-    const host = document.getElementById('host');
-    requestAnimationFrame(() => host.classList.add('in'));
-    document.getElementById('payBtn').addEventListener('click', () => {
-      step(2);
-      try { fetch(`/api/consent`, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ receiptId: null, wordingVersion: S.CONSENT_V, wordingText: S.CONSENT }) }).catch(() => {}); } catch (e) {}
-      setTimeout(() => { const g = document.querySelector('.alt'); g.innerHTML = `Paid? <a href="/signin?next=/learn/${slug}%3Fwelcome%3D1">Sign in with Whop to open your course</a>`; g.style.fontSize = '15px'; }, 600);
-    });
-    return;
-  }
-  const el = document.getElementById('whopbox');
-  const d = el.dataset;
-  d.whopCheckoutPlanId = C.plan;
-  d.whopCheckoutTheme = 'light';
-  d.whopCheckoutThemeAccentColor = '#d9101c';
-  d.whopCheckoutThemeBorderRadius = '14';
-  d.whopCheckoutReturnUrl = `${location.origin}${S.signInUrl('/learn/' + slug + '?welcome=1')}`;
-  d.whopCheckoutOnComplete = 'saviCheckoutComplete';
-  d.whopCheckoutOnStateChange = 'saviCheckoutState';
-  d.whopCheckoutHidePrice = 'true';
-  const ha = document.getElementById('hostAlt'); document.getElementById('hostLink').href = S.hostedUrl(C.plan); ha.hidden = false;
-  el.addEventListener('payment-error', e => { err.textContent = (e.detail && e.detail.message) || 'Payment failed. Try again.'; err.classList.add('on'); });
-  const s = document.createElement('script');
-  s.src = 'https://js.whop.com/static/checkout/loader.js'; s.async = true;
-  s.onerror = () => { err.innerHTML = `Checkout could not load. <a href="${S.hostedUrl(C.plan)}" target="_blank" rel="noopener" style="text-decoration:underline">Open checkout on Whop</a>`; err.classList.add('on'); };
-  document.head.appendChild(s);
-  // hide skeleton once Whop's iframe is in
-  const mo = new MutationObserver(() => { const f = el.querySelector('iframe'); if (f) { f.addEventListener('load', () => sk.classList.add('off'), { once: true }); setTimeout(() => sk.classList.add('off'), 2500); mo.disconnect(); } });
-  mo.observe(el, { childList: true, subtree: true });
+  if (!S.EMBED) return hosted();
+  embed().catch(e => { console.warn('[checkout] embedded checkout unavailable, using hosted page', e); hosted(); });
 };
-window.saviCheckoutState = state => { if (state === 'loading' || state === 'ready') sk.classList.add('off'); };
 agree.addEventListener('change', () => {
   wn.classList.remove('on');
   cs.classList.toggle('agreed', agree.checked);
@@ -355,6 +363,16 @@ window.saviCheckoutComplete = (planId, receiptId) => {
   setTimeout(() => location.assign(dest), RM ? 600 : 4900);
   setTimeout(() => document.getElementById('okf').classList.add('on'), 8000);
 };
+
+// Back from an off-site payment step (3D Secure, bank page): Whop adds ?payment=…&status=…
+{
+  const q = new URLSearchParams(location.search), st = q.get('status');
+  if (q.has('paid') && st) {
+    history.replaceState(null, '', location.pathname);
+    if (st === 'succeeded') window.saviCheckoutComplete(C.plan, q.get('payment'));
+    else { err.textContent = st === 'canceled' ? 'Payment was canceled. You can try again below.' : 'Payment did not go through. Try again or use another card.'; err.classList.add('on'); }
+  }
+}
 })();
 </script>
 </body>

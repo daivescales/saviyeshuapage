@@ -24,11 +24,10 @@ window.SAVI = {
       stats: [['35', 'lessons'], ['34', 'worksheets'], ['+18', 'Social Confidence']]
     }
   },
-  // true  = Whop's checkout form embedded right on the page.
+  // true  = Whop's checkout form embedded right on the page (Whop Elements, from a checkout
+  //         configuration made by /api/checkout). Falls back to the hosted button if it can't load.
   // false = button that opens Whop's hosted checkout page.
-  // Whop currently answers "This checkout is no longer available" to the embedded form for both plans
-  // (the hosted page works), so this stays false until embedded checkout is enabled on Whop.
-  EMBED: false,
+  EMBED: true,
   hostedUrl(plan) { return `https://whop.com/checkout/${plan}/`; },
   // Consent wording logged by /api/consent when someone ticks the box and pays.
   CONSENT: 'I have read the terms and understand this is a digital product with instant access, so all sales are final and there are no refunds.',
