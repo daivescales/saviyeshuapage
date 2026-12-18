@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Checkout · Savi Yeshua</title>
-<meta name="description" content="Secure checkout through Whop. Instant, lifetime access.">
+<meta name="description" content="Secure checkout. Instant, lifetime access.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0c0b0a">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
@@ -91,34 +91,36 @@
 .cs .ct{font-size:14.5px;line-height:1.45;color:var(--mut);transition:color .3s}
 .cs .ct a{text-decoration:underline;text-underline-offset:3px}
 .cs.agreed{background:#f3eee6}
-.wn{display:none;margin-top:10px;font-size:13.5px;color:var(--red);font-weight:600}
-.wn.on{display:block}
 
-.ck{position:relative;margin-top:18px;min-height:430px;border-radius:20px;transition:min-height .6s var(--e)}
-.ck .lk{position:absolute;inset:0;z-index:3;display:flex;align-items:flex-start;justify-content:center;padding-top:150px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.7));backdrop-filter:blur(2.5px);-webkit-backdrop-filter:blur(2.5px);cursor:pointer;transition:opacity .5s var(--e),visibility 0s .5s}
-.ck .lk span{display:inline-flex;align-items:center;gap:9px;padding:12px 18px;border-radius:99px;background:var(--ink);color:#fff;font:600 14.5px var(--s);box-shadow:0 14px 30px -14px rgba(12,11,10,.55);transition:transform .4s var(--e)}
-.ck .lk span svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
-.ck .lk:hover span{transform:translateY(-2px)}
-.ck .lk.nudge span{animation:nudge .45s var(--e)}
-@keyframes nudge{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-.ck.open .lk{opacity:0;visibility:hidden}
-.ck:not(.open) #whopbox,.ck:not(.open) .host{opacity:.6;pointer-events:none;transition:opacity .5s}
+/* checkout: hidden until the box is ticked, then slides open below it */
+.hint{display:flex;align-items:center;gap:10px;margin-top:14px;padding:14px 16px;border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--ln);color:var(--mut);font-size:14px;transition:opacity .4s var(--e),margin .6s var(--e),padding .6s var(--e),max-height .6s var(--e);max-height:80px;overflow:hidden}
+.hint svg{flex:none;width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hint.off{opacity:0;max-height:0;margin-top:0;padding-top:0;padding-bottom:0}
 .cs.pulse{animation:csp .9s var(--e)}
 @keyframes csp{30%{box-shadow:inset 0 0 0 2px var(--red)}}
-.sk{position:absolute;inset:0;padding:4px;display:grid;gap:12px;align-content:start}
-.sk div{height:52px;border-radius:12px;background:linear-gradient(90deg,#efe9df 0%,#f8f4ee 50%,#efe9df 100%);background-size:200% 100%;animation:sh 1.3s linear infinite}
-.sk div:nth-child(3){height:110px}.sk div:last-child{height:56px;border-radius:99px;margin-top:8px}
+.ck{display:grid;grid-template-rows:0fr;opacity:0;transform:translateY(-8px);transition:grid-template-rows .7s var(--e),opacity .5s var(--e),transform .7s var(--e)}
+.ck.open{grid-template-rows:1fr;opacity:1;transform:none}
+.ck>.ckin{min-height:0;overflow:hidden}
+.ck.open>.ckin{overflow:visible}
+.ckc{position:relative;margin-top:18px;padding:18px 16px 16px;border-radius:22px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--ln)}
+.ckh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 4px 14px}
+.ckh b{font:700 17px/1 var(--d);letter-spacing:-.02em}
+.ckh span{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:99px;background:var(--card);box-shadow:0 0 0 1px var(--ln);font-size:12.5px;font-weight:600}
+.ckh span svg{width:12px;height:12px;fill:none;stroke:#1aa35a;stroke-width:2.6;stroke-linecap:round}
+.ckf{position:relative;min-height:440px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px var(--ln);overflow:hidden}
+.sk{position:absolute;inset:0;padding:18px;display:grid;gap:12px;align-content:start;transition:opacity .5s}
+.sk div{height:50px;border-radius:12px;background:linear-gradient(90deg,#f1ece4 0%,#faf7f2 50%,#f1ece4 100%);background-size:200% 100%;animation:sh 1.3s linear infinite}
+.sk div:first-child{height:16px;width:40%;border-radius:6px}
+.sk div:nth-child(4){height:104px}.sk div:last-child{height:56px;border-radius:99px;margin-top:6px}
 @keyframes sh{to{background-position:-200% 0}}
-.sk.off{opacity:0;transition:opacity .5s;pointer-events:none}
-#whopbox{position:relative;z-index:1;min-height:430px}
-.host{position:relative;z-index:1;min-height:430px;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:6px 2px}
-.host .pay{width:100%;min-height:64px;font-size:17px}
-.host .pay .amt{padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.16);font-size:14px}
-.host ol{display:grid;gap:10px;margin-top:6px}
-.host li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--bg);font-size:14.5px;color:var(--mut);opacity:0;transform:translateY(12px);transition:all .7s var(--e)}
-.host.in li{opacity:1;transform:none}.host.in li:nth-child(2){transition-delay:.1s}.host.in li:nth-child(3){transition-delay:.2s}
-.host li b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font:700 12px var(--s)}
-.host li strong{color:var(--ink);font-weight:600}
+.sk.off{opacity:0;pointer-events:none}
+#whopbox{position:relative;z-index:1;min-height:440px;padding:6px}
+.ckf.failed{min-height:0}.ckf.failed #whopbox{min-height:0;padding:0}
+.ckx{display:none;flex-direction:column;align-items:center;gap:14px;padding:34px 22px;text-align:center}
+.ckf.failed .ckx{display:flex}
+.ckx p{font-size:14.5px;color:var(--mut);max-width:300px}
+.ckx p strong{display:block;margin-bottom:4px;color:var(--ink);font:700 18px/1.2 var(--d);letter-spacing:-.02em}
+.ckx .btn{min-height:48px;padding:0 22px;font-size:14.5px}
 .trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:18px;color:var(--mut);font-size:13px}
 .trust span{display:inline-flex;align-items:center;gap:7px}
 .trust span::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--red)}
@@ -247,16 +249,22 @@ app.innerHTML = `
       <span class="box">${ck}</span>
       <span class="ct">I have read the <a href="/terms" target="_blank" rel="noopener">terms</a> and understand this is a digital product with instant access, so all sales are final and there are no refunds.</span>
     </label>
-    <p class="wn" id="wn" role="alert">Tick the box first. Then the payment form unlocks.</p>
-    <div class="ck" id="ckw">
-      <div class="lk" id="gate" role="button" tabindex="0" aria-label="Tick the box above to pay"><span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Tick the box above to pay</span></div>
-      <div class="sk" id="sk"><div></div><div></div><div></div><div></div><div></div></div>
-      <div id="whopbox"></div>
+    <p class="hint" id="hint"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Tick the box and the secure checkout opens right here.</p>
+    <div class="ck" id="ckw" aria-hidden="true">
+      <div class="ckin">
+        <div class="ckc">
+          <div class="ckh"><b>Payment</b><span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure checkout</span></div>
+          <div class="ckf" id="ckf">
+            <div class="sk" id="sk"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+            <div id="whopbox"></div>
+            <div class="ckx"><p><strong>Checkout didn’t load.</strong>Check your connection and try again. Nothing was charged.</p><button type="button" class="btn dk" id="retry">Try again</button></div>
+          </div>
+        </div>
+      </div>
     </div>
     <p class="err" id="err" role="alert"></p>
     <div class="trust"><span>Instant access</span><span>Secure through Whop</span><span>Lifetime access</span></div>
     <p class="alt">Already bought it? <a href="/signin">Sign in with Whop</a></p>
-    <p class="alt" id="hostAlt" hidden>Checkout not loading? <a id="hostLink" href="#" target="_blank" rel="noopener">Pay on Whop’s page instead</a></p>
   </div>
 </aside>`;
 
@@ -277,71 +285,54 @@ new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disco
 const stp = document.getElementById('stp'), lis = stp.children;
 const step = n => { [...lis].forEach((li, i) => { li.classList.toggle('on', i === n); li.classList.toggle('dn', i < n); }); stp.style.setProperty('--p', n / 2); };
 
-// consent gate -> mount Whop
-const agree = document.getElementById('agree'), cs = document.getElementById('cs'), gate = document.getElementById('gate'), wn = document.getElementById('wn'), err = document.getElementById('err'), sk = document.getElementById('sk');
-let mounted = false;
-// Fallback: button that opens Whop's hosted checkout in a new tab.
-const hosted = () => {
-  sk.classList.add('off');
-  const box = document.getElementById('whopbox');
-  box.outerHTML = `<div class="host" id="host">
-    <a class="btn dk pay" id="payBtn" href="${S.hostedUrl(C.plan)}" target="_blank" rel="noopener">Pay securely on Whop <span class="amt">$${C.price}</span><span class="ar"><b>→</b><b>→</b></span></a>
-    <ol>
-      <li><b>1</b><span><strong>Pay on Whop.</strong> Card, Apple Pay or Google Pay. It opens in a new tab.</span></li>
-      <li><b>2</b><span><strong>Come back here</strong> and hit sign in with the same Whop account.</span></li>
-      <li><b>3</b><span><strong>Your course unlocks</strong> instantly on the members site.</span></li>
-    </ol>
-  </div>`;
-  document.getElementById('hostAlt').hidden = true;
-  const host = document.getElementById('host');
-  requestAnimationFrame(() => host.classList.add('in'));
-  document.getElementById('payBtn').addEventListener('click', () => {
-    step(2);
-    setTimeout(() => { const g = document.querySelector('.alt'); g.innerHTML = `Paid? <a href="/signin?next=/learn/${slug}%3Fwelcome%3D1">Sign in with Whop to open your course</a>`; g.style.fontSize = '15px'; }, 600);
-  });
-};
-// Whop's embedded checkout (Whop Elements), mounted from a checkout configuration made by /api/checkout.
+// consent gate -> checkout slides open below the box, Whop's embedded checkout mounts inside it
+const agree = document.getElementById('agree'), cs = document.getElementById('cs'), hint = document.getElementById('hint'), err = document.getElementById('err'), sk = document.getElementById('sk');
+const ckw = document.getElementById('ckw'), ckf = document.getElementById('ckf');
+// Whop Elements, mounted from a checkout configuration made by /api/checkout (Whop refuses bare plan ids).
 const loadElements = () => window.WhopElements ? Promise.resolve() : new Promise((res, rej) => {
   const s = document.createElement('script');
   s.src = 'https://cdn.whop.com/elements/amber/elements.js'; s.async = true; s.setAttribute('data-whop-elements', '');
   s.onload = res; s.onerror = rej; document.head.appendChild(s);
 });
-const embed = async () => {
-  const ha = document.getElementById('hostAlt'); document.getElementById('hostLink').href = S.hostedUrl(C.plan); ha.hidden = false;
-  const [cfg] = await Promise.all([
-    fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ course: slug }) })
-      .then(r => r.ok ? r.json() : Promise.reject(new Error('api ' + r.status))),
-    loadElements()
-  ]);
-  if (!cfg || !cfg.id || !window.WhopElements) throw new Error('no checkout');
-  const whop = window.WhopElements({ appearance: { theme: { appearance: 'light', accentColor: 'red', grayColor: 'sand' } } });
-  const handle = whop.checkout.create({
-    checkoutConfiguration: cfg.id,
-    returnUrl: `${location.origin}/checkout/${slug}?paid=1`,
-    metadata: { course: slug, consent: S.CONSENT_V },
-    onLoadingChange: loading => { if (!loading) sk.classList.add('off'); },
-    onComplete: p => { if (p && p.result === 'payment') window.saviCheckoutComplete(C.plan, p.paymentId); }
-  });
-  handle.create('checkout', {}).mount('#whopbox');
-  setTimeout(() => sk.classList.add('off'), 6000);
+const getCfg = () => fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ course: slug }) })
+  .then(r => r.ok ? r.json() : Promise.reject(new Error('api ' + r.status)))
+  .then(c => (c && c.id) ? c : Promise.reject(new Error('no checkout id')));
+// Warm up while they read, so the form is ready the moment they tick the box.
+let prep = Promise.all([getCfg(), loadElements()]); prep.catch(() => {});
+let mounted = false, mounting = false;
+const fail = e => { console.warn('[checkout] embedded checkout failed to load', e); mounting = false; sk.classList.add('off'); ckf.classList.add('failed'); };
+const mount = async () => {
+  if (mounted || mounting) return; mounting = true;
+  ckf.classList.remove('failed'); sk.classList.remove('off');
+  try {
+    const [cfg] = await prep;
+    if (!window.WhopElements) throw new Error('elements missing');
+    const whop = window.WhopElements({ appearance: { theme: { appearance: 'light', accentColor: 'red', grayColor: 'sand' } } });
+    const handle = whop.checkout.create({
+      checkoutConfiguration: cfg.id,
+      returnUrl: `${location.origin}/checkout/${slug}?paid=1`,
+      metadata: { course: slug, consent: S.CONSENT_V },
+      onLoadingChange: loading => { if (!loading) sk.classList.add('off'); },
+      onComplete: p => { if (p && p.result === 'payment') window.saviCheckoutComplete(C.plan, p.paymentId); }
+    });
+    handle.create('checkout', {}).mount('#whopbox');
+    mounted = true; mounting = false;
+    setTimeout(() => sk.classList.add('off'), 6000);
+  } catch (e) { fail(e); }
 };
-const mount = () => {
-  if (mounted) return; mounted = true;
-  if (!S.EMBED) return hosted();
-  embed().catch(e => { console.warn('[checkout] embedded checkout unavailable, using hosted page', e); hosted(); });
-};
-const ckw = document.getElementById('ckw');
+document.getElementById('retry').addEventListener('click', () => { prep = Promise.all([getCfg(), loadElements()]); mount(); });
 agree.addEventListener('change', () => {
-  wn.classList.remove('on');
-  cs.classList.toggle('agreed', agree.checked);
-  ckw.classList.toggle('open', agree.checked);
-  step(agree.checked ? 1 : 0);
-  if (agree.checked) { try { fetch(`/api/consent`, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ receiptId: null, wordingVersion: S.CONSENT_V, wordingText: S.CONSENT }) }).catch(() => {}); } catch (e) {} }
+  const on = agree.checked;
+  cs.classList.toggle('agreed', on);
+  hint.classList.toggle('off', on);
+  ckw.classList.toggle('open', on);
+  ckw.setAttribute('aria-hidden', on ? 'false' : 'true');
+  step(on ? 1 : 0);
+  if (!on) return;
+  mount();
+  setTimeout(() => ckw.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' }), RM ? 0 : 380);
+  try { fetch(`/api/consent`, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ receiptId: null, wordingVersion: S.CONSENT_V, wordingText: S.CONSENT }) }).catch(() => {}); } catch (e) {}
 });
-const nudge = () => { if (agree.checked) return; wn.classList.add('on'); gate.classList.remove('nudge'); void gate.offsetWidth; gate.classList.add('nudge'); cs.classList.remove('pulse'); void cs.offsetWidth; cs.classList.add('pulse'); cs.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' }); };
-gate.addEventListener('click', nudge);
-gate.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nudge(); } });
-mount();
 
 // payment done -> record consent -> takeover -> sign in with Whop -> course opens
 const ok = document.getElementById('ok');
