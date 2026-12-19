@@ -12,7 +12,7 @@ window.SAVI = {
       tag: 'The Read · live video breakdowns',
       line: 'Real approaches with live text showing every move as it happens. Read the room. Calibrate. Move with intention.',
       img: '/assets/course-social', alt: 'Social Confidence Masterclass: Talk, Connect, Dominate',
-      inc: ['10 real approaches broken down live, move by move', 'The Savi Effect: 8 episodes in his own words', 'A rep to practice after every breakdown', 'Progress that saves to your account', 'Lifetime access through Whop'],
+      inc: ['10 real approaches broken down live, move by move', 'The Savi Effect: 8 episodes in his own words', 'The mistakes to avoid, called out on every clip', 'Progress that saves to your account', 'Lifetime access through Whop'],
       stats: [['10', 'live breakdowns'], ['8', 'episodes'], ['18', 'lessons']]
     },
     'personal-growth': {
@@ -20,8 +20,8 @@ window.SAVI = {
       tag: 'Personal brand course + The Read',
       line: 'The full personal brand course, plus Discord, one on one mentorship and personalised videos. Social Confidence is included.',
       img: '/assets/course-brand', alt: 'Personal Brand Blueprint: Build, Grow, Monetize',
-      inc: ['The Viral Code + The Brand Blueprint: 35 lessons', '34 worksheets and a 90-day plan that save as you go', 'Discord community, one on one mentorship and personalised videos', 'The full Social Confidence course included', 'Lifetime access through Whop'],
-      stats: [['35', 'lessons'], ['34', 'worksheets'], ['+18', 'Social Confidence']]
+      inc: ['The Viral Code + The Brand Blueprint: 35 chapters, laid out like a book', 'A 90-day roadmap, week by week', 'Discord community, one on one mentorship and personalised videos', 'The full Social Confidence course included', 'Lifetime access through Whop'],
+      stats: [['35', 'chapters'], ['90', 'day roadmap'], ['+18', 'Social Confidence']]
     }
   },
   // Consent wording logged by /api/consent when someone ticks the box and pays.

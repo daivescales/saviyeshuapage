@@ -6,14 +6,14 @@
 <title>Checkout · Savi Yeshua</title>
 <meta name="description" content="Secure checkout. Instant, lifetime access.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0c0b0a">
+<meta name="theme-color" content="#140f16">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Savi Yeshua"><meta property="og:title" content="Savi Yeshua"><meta property="og:image" content="https://saviyeshuapage.vercel.app/assets/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://saviyeshuapage.vercel.app/assets/og.jpg">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.whop.com"><link rel="preconnect" href="https://whop.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
 .wrap{position:relative;z-index:4;max-width:1180px;margin:0 auto;padding:clamp(108px,13vh,132px) clamp(18px,4vw,40px) 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(28px,4.5vw,64px);align-items:start}
@@ -62,7 +62,7 @@
 .qt p small{display:block;margin-top:4px;font-size:13px;color:rgba(255,255,255,.55)}
 
 /* right: the panel */
-.pn{position:sticky;top:96px;border-radius:30px;background:var(--card);box-shadow:0 0 0 1px var(--ln),0 30px 60px -44px rgba(12,11,10,.4);overflow:hidden}
+.pn{position:sticky;top:96px;border-radius:30px;background:var(--card);box-shadow:0 0 0 1px var(--ln),0 30px 60px -44px rgba(20,15,22,.4);overflow:hidden}
 @media(max-width:940px){.pn{position:relative;top:0}}
 .pn .hd{position:relative;padding:22px 24px 20px;background:var(--ink);color:#fff}
 .pn .hd .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
@@ -127,7 +127,7 @@
 .alt{margin-top:16px;text-align:center;font-size:13.5px;color:var(--mut)}
 .alt a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .alt a:hover{color:var(--red)}
-.err{display:none;margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(217,16,28,.08);color:var(--red2);font-size:14px;font-weight:500}
+.err{display:none;margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(229,48,107,.08);color:var(--red2);font-size:14px;font-weight:500}
 .err.on{display:block}
 
 /* switcher (other course) */
@@ -173,10 +173,12 @@
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 <script type="module" src="/assets/ankh3d.js"></script>
+<link rel="stylesheet" href="/assets/fx.css">
+<script src="/assets/fx.js" defer></script>
 </head>
 <body>
 <header class="nav">
-<a class="wm" href="/"><img src="/assets/savi-sm.jpg" alt=""><span>Savi Yeshua</span></a>
+<a class="wm" href="/"><span class="mk" aria-hidden="true"><i></i></span><span class="nm">Savi <em>Yeshua</em></span></a>
 <div class="r"><a class="lk hide" href="/#access">Courses</a><a class="btn" href="/signin">Sign in</a></div>
 </header>
 

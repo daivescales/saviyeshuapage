@@ -50,10 +50,3 @@ Savi's page is a clear example. Real approaches, filmed in public, no script. Yo
 - Look at your last ten posts. Mark each one as in the lane or out of the lane.
 - For the next ten posts, only post in the lane. No exceptions, no "just this once".
 :::
-
-:::worksheet
-? Write your lane in one sentence: "This page shows ___ for people who ___." | This page shows real approaches for guys who freeze up around women.
-? Of your last 10 posts, how many were in that lane? | e.g. 4 of 10
-? What do you post that you will stop posting on this page? | Be specific.
-? Who is the exact person you are teaching the algorithm to find? Age, situation, what they want. | 
-:::

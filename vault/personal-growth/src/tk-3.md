@@ -29,8 +29,3 @@ Run this on your best and worst video every week (Viral Code, Chapters 2 and 6).
 - **Early drop:** your hook or first frame failed. Fix the opening, not the whole idea.
 - **Mid drop:** something slowed down. Cut it.
 - **Views but no follows:** the video was good, your page promise wasn't clear. Fix the profile.
-
-:::worksheet
-? Autopsy: your best video this week (use the sheet above) | 
-? Autopsy: your worst video this week | 
-:::

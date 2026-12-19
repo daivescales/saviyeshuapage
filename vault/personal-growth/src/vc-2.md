@@ -50,15 +50,6 @@ It is not about posting every day no matter what. It is about the audience never
 
 :::try
 - Find your best performing post from the last 90 days.
-- Do the full eight-part autopsy on it using the worksheet below.
+- Run the full eight-part autopsy on it in your head: hook, emotion, pacing, payoff and the rest.
 - Plan three new videos that use the same psychology with a different scene.
-:::
-
-:::worksheet
-? Your best recent post, in five words | 
-? The first two seconds: what did people see and hear? | 
-? The emotion it created | 
-? Why would someone share it? Finish: "You have to see this because…" | 
-? The most common type of comment | 
-? Three new video ideas with the same psychology, different scene | 1.\n2.\n3.
 :::

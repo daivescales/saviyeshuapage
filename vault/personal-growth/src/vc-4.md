@@ -65,10 +65,3 @@ After a month you will have more proven ideas than you can film.
 - Pick the best 3 and write their five-line breakdowns.
 - Write your own version of one and film it this week.
 :::
-
-:::worksheet
-? A winning video you found (link or description) | 
-? Its five lines: Hook / Setup / Tension / Payoff / Ending | Hook:\nSetup:\nTension:\nPayoff:\nEnding:
-? Your version in the same five lines | Hook:\nSetup:\nTension:\nPayoff:\nEnding:
-? One video outside your niche whose format you could bring in | 
-:::

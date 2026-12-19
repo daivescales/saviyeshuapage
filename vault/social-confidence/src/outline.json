@@ -1,7 +1,7 @@
 {
   "id": "social-confidence",
   "title": "Social Confidence",
-  "tagline": "Real approaches, broken down live, move by move. Watch what he notices, why it works, and the rep to practice it yourself.",
+  "tagline": "Real approaches, broken down live, move by move. Watch what he notices, why it works, and the mistakes to avoid.",
   "kicker": "Video breakdown course",
   "source": "the-savi-effect.source.md",
   "parts": [
@@ -14,7 +14,7 @@
         { "title": "Respect And Resistance", "lessons": ["sc-produce", "sc-cold"] }
       ] },
     { "id": "effect", "title": "The Savi Effect", "label": "Part II",
-      "summary": "Eight episodes in Savi's own words, each with a rep to do in the real world.",
+      "summary": "Eight episodes in Savi's own words, each with the key takeaways pulled out for you.",
       "lessons": ["ep-1", "ep-2", "ep-3", "ep-4", "ep-5", "ep-6", "ep-7", "ep-8"] }
   ]
 }

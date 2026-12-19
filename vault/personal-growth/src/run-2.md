@@ -10,7 +10,7 @@ You now have data. This month is about using it: more of what works, less of wha
 
 ## Week 5: Double down
 
-:::checklist
+:::steps
 - List your top 3 videos by shares and saves from month one
 - Plan 5 new videos using their psychology (Viral Code, Chapter 2)
 - Run one idea through the AI prompt pack (Viral Code, Chapter 3)
@@ -20,7 +20,7 @@ You now have data. This month is about using it: more of what works, less of wha
 
 ## Week 6: Sharpen
 
-:::checklist
+:::steps
 - A/B test one hook: same video, two different openings (Lesson 8)
 - Watch your last 3 videos on mute and fix anything that doesn't travel (Viral Code, Chapter 7)
 - Start reposting to your second platform (Lesson 11)
@@ -30,7 +30,7 @@ You now have data. This month is about using it: more of what works, less of wha
 
 ## Week 7: Build the room
 
-:::checklist
+:::steps
 - Set up your community: purpose, 5 channels, rules (Lesson 14)
 - Plan one weekly ritual (challenge, wins thread, call)
 - Add the community to your bio link
@@ -40,16 +40,10 @@ You now have data. This month is about using it: more of what works, less of wha
 
 ## Week 8: Borrow an audience
 
-:::checklist
+:::steps
 - List 5 collab partners (Lesson 15)
 - Send 5 outreach messages
 - Do one duet, stitch or reply video with a bigger creator in your space
 - Make your first long-form video from your shorts (Lesson 11)
 - Monthly zoom-out: 3 lessons from the month
-:::
-
-:::worksheet
-? Day 60: followers / average views / community members | 
-? What changed most between month one and month two? | 
-? Three lessons from month two | 1.\n2.\n3.
 :::

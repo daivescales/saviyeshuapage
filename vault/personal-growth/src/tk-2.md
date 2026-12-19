@@ -49,9 +49,3 @@ Keep it to three links, in this order:
 ## The five-second test
 
 Ask someone who doesn't follow you to look at your profile for five seconds. Then ask: "What is this page about, and would you follow?" If they can't answer the first part, start over.
-
-:::worksheet
-? Your bio | 
-? Your name field | 
-? Your 3 links in order | 
-:::

@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sign out · Savi Yeshua</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0c0b0a">
+<meta name="theme-color" content="#140f16">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Savi Yeshua"><meta property="og:title" content="Savi Yeshua"><meta property="og:image" content="https://saviyeshuapage.vercel.app/assets/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://saviyeshuapage.vercel.app/assets/og.jpg">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
 .so{position:relative;z-index:4;min-height:100svh;display:grid;place-items:center;padding:110px 20px 40px;text-align:center}
@@ -28,7 +28,7 @@
 .h1 .ln span{display:block;transform:translateY(105%);transition:transform 1.1s var(--e) .2s}
 .h1 .ln+.ln span{transition-delay:.32s}
 .go .on .h1 .ln span{transform:none}
-.h1 em{font:700 1.12em/.9 var(--hw);font-style:normal;color:var(--red)}
+.h1 em{font:italic 400 1.12em/.9 var(--hw);color:var(--red)}
 .p{color:var(--mut);font-size:clamp(16px,1.4vw,18px);max-width:440px;margin-bottom:30px}
 .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .btn .sp{display:none;width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;animation:spn .8s linear infinite}
@@ -40,10 +40,12 @@
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 <script type="module" src="/assets/ankh3d.js"></script>
+<link rel="stylesheet" href="/assets/fx.css">
+<script src="/assets/fx.js" defer></script>
 </head>
 <body>
 <header class="nav">
-<a class="wm" href="/"><img src="/assets/savi-sm.jpg" alt=""><span>Savi Yeshua</span></a>
+<a class="wm" href="/"><span class="mk" aria-hidden="true"><i></i></span><span class="nm">Savi <em>Yeshua</em></span></a>
 <div class="r"><a class="lk hide" href="/">Home</a><a class="btn" href="/signin">Sign in</a></div>
 </header>
 

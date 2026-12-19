@@ -43,10 +43,3 @@ Your analytics show audience location. If a big chunk of your viewers is in a co
 - Find one viral format from another country and plan your version.
 - Name the one feeling of your next video before you film it.
 :::
-
-:::worksheet
-? Your last 3 videos rated 1–10 on mute | 1.\n2.\n3.
-? The one feeling your next video creates (one word) | 
-? A format from another country or culture you could bring into your lane | 
-? Top 3 countries in your audience analytics | 
-:::

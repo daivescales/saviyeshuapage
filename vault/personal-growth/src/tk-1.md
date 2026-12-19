@@ -70,7 +70,3 @@ Use these as structures. Replace the blanks with your lane, then rewrite until i
 48. This is what ___ looks like after 90 days.
 49. One year ago I couldn't ___.
 50. I finally figured out ___.
-
-:::worksheet
-? Your 5 favorite structures, filled in for your lane | 1.\n2.\n3.\n4.\n5.
-:::

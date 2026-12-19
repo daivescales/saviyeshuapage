@@ -9,9 +9,3 @@ verbatim: Episode 4
 
 - "Excuse me. I thought you looked beautiful, and I wanted to come tell you." That's enough.
 - Persistence is not confidence. Respect the no and keep moving.
-
-:::worksheet
-? Who did you talk to, and what did you open with? | 
-? What story were you telling yourself before you approached? | 
-? How did it actually go compared to the story? | 
-:::

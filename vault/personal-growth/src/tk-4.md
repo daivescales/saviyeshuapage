@@ -40,7 +40,7 @@ These numbers vary a lot. Ask other creators your size what they charge, and rai
 
 ## Deal checklist
 
-:::checklist
+:::steps
 - Product fits my brand line and I'd recommend it to a friend
 - Deliverables are written down (how many videos, which platforms)
 - Deadlines are written down

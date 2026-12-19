@@ -9,9 +9,3 @@ verbatim: Episode 7
 
 - For Savi, flowers became part of his identity. Find what represents you.
 - The more substance you build, the less you need to prove.
-
-:::worksheet
-? Three things that make you different | 
-? Three things you want to improve about yourself | 
-? One thing that could become your signature | 
-:::

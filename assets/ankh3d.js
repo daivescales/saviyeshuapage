@@ -69,7 +69,7 @@
   panel(0.9, 7, 0xffffff, 5, [4.7, 0.5, -1], [0, -Math.PI / 2, 0]);
   panel(2.6, 2.6, 0xfffaf4, 3, [-1.3, 1.8, 4.8], [0, Math.PI, 0]);
   panel(0.9, 10, 0x0b0b0d, 1, [2.2, 0, 4.85], [0, Math.PI, 0]);
-  panel(0.35, 4, 0xd9101c, 3, [3.6, -0.5, -4.8], [0, 0, 0.35]);
+  panel(0.35, 4, 0xe5306b, 3, [3.6, -0.5, -4.8], [0, 0, 0.35]);
   const pm = new THREE.PMREMGenerator(renderer);
   scene.environment = pm.fromScene(env, 0.025).texture;
   pm.dispose();

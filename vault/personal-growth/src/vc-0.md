@@ -29,18 +29,12 @@ Same effort. Same number of posts. Completely different outcome. The difference 
 
 ## How to use this course
 
-Each chapter of The Viral Code is printed exactly as Savi wrote it. Read his words first. Then read the breakdown, which turns each step into actions, examples and a worksheet.
+Each chapter of The Viral Code is printed exactly as Savi wrote it. Read his words first. Then read the breakdown, which turns each step into plain explanations, examples and the thinking behind it.
 
-The worksheets save automatically to your account. Fill them in honestly. You are not being graded. You are building the notebook you will use for the next ninety days.
+There is nothing to fill in and nothing to hand in. Read it like a book, at your own pace, and let it change how you look at every video you scroll past.
 
 :::try
-- Read the whole book once, start to finish, before you do any worksheet. It takes about fifteen minutes.
-- Then come back and work through one chapter a day.
-- Keep a note on your phone called "Results". You will use it in almost every chapter.
-:::
-
-:::worksheet
-? Be honest. When a video of yours flopped in the past, what did you tell yourself the reason was? | "The algorithm hates me", "wrong time", "I'm not good at this"...
-? What is one thing you have posted that did better than everything else? Describe it in a sentence. | Even if it was small. Even if it was years ago.
-? If you had to guess right now, why did that one do better? | Topic, opening, emotion, timing, editing...
+- Read the whole book once, start to finish. It takes about fifteen minutes.
+- Then come back and read one chapter a day, slowly.
+- Watch your own feed with the chapter in mind. You will start seeing the patterns everywhere.
 :::

@@ -51,10 +51,3 @@ Copy these. Replace the brackets. Always paste your actual idea first.
 - Save the original idea and the best AI-assisted version side by side.
 - Post the improved version and compare it to your average.
 :::
-
-:::worksheet
-? Your original idea, in your own words, before AI touched it | 
-? The best hook you got from prompt 1, rewritten in your own voice | 
-? The best title from prompt 2 | 
-? What did the "share test" (prompt 3) tell you to change? | 
-:::

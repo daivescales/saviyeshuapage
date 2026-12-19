@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sign in · Savi Yeshua</title>
 <meta name="description" content="Sign in with Whop to open your Savi Yeshua courses.">
-<meta name="theme-color" content="#0c0b0a">
+<meta name="theme-color" content="#140f16">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Savi Yeshua"><meta property="og:title" content="Savi Yeshua"><meta property="og:image" content="https://saviyeshuapage.vercel.app/assets/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://saviyeshuapage.vercel.app/assets/og.jpg">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
 .au{position:relative;z-index:4;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
@@ -20,7 +20,7 @@
 /* left: black stage with the ankh */
 .stage{position:relative;overflow:hidden;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(100px,14vh,140px) clamp(24px,5vw,64px) clamp(36px,6vh,56px);isolation:isolate}
 @media(max-width:900px){.stage{min-height:56svh}.big{left:80%;top:32%;width:80px}}
-.stage::before{content:'';position:absolute;inset:0;z-index:-2;background:radial-gradient(50% 45% at 66% 38%,rgba(217,16,28,.18),transparent 70%)}
+.stage::before{content:'';position:absolute;inset:0;z-index:-2;background:radial-gradient(50% 45% at 66% 38%,rgba(229,48,107,.18),transparent 70%)}
 .big{position:absolute;z-index:-1;left:66%;top:40%;width:clamp(120px,12vw,170px);aspect-ratio:100/180;transform:translate(-50%,-50%)}
 .big svg{width:100%;height:100%;fill:#fff;fill-opacity:0;stroke:#fff;stroke-width:1;stroke-linejoin:round;overflow:visible;opacity:.9}
 .big svg path{stroke-dasharray:1;stroke-dashoffset:1}
@@ -33,14 +33,14 @@
 .stage .ttl .ln span{display:block;transform:translateY(105%);transition:transform 1.2s var(--e) .25s}
 .stage .ttl .ln+.ln span{transition-delay:.38s}
 .go .stage .ttl .ln span{transform:none}
-.stage .ttl em{font:700 1.12em/.9 var(--hw);font-style:normal;color:var(--red)}
+.stage .ttl em{font:italic 400 1.12em/.9 var(--hw);color:var(--red)}
 .stage .sub{margin-top:18px;max-width:420px;color:rgba(255,255,255,.66);font-size:clamp(15.5px,1.3vw,17.5px)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .chips span{padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font-size:13px;color:rgba(255,255,255,.8)}
 
 /* right: the card */
 .side{display:grid;place-items:center;padding:clamp(40px,8vh,110px) clamp(18px,4vw,48px)}
-.card{position:relative;width:min(440px,100%);padding:clamp(28px,4vw,40px);border-radius:28px;background:var(--card);box-shadow:0 0 0 1px var(--ln),0 30px 60px -44px rgba(12,11,10,.4)}
+.card{position:relative;width:min(440px,100%);padding:clamp(28px,4vw,40px);border-radius:28px;background:var(--card);box-shadow:0 0 0 1px var(--ln),0 30px 60px -44px rgba(20,15,22,.4)}
 .who{display:flex;align-items:center;gap:14px;margin-bottom:26px}
 .who .pf{position:relative;width:60px;height:60px}
 .who img{width:100%;height:100%;border-radius:50%;object-fit:cover}
@@ -68,16 +68,18 @@
 .free b{color:var(--ink);font-weight:600}
 .free:hover{background:var(--bg);color:var(--ink)}
 .note{margin-top:18px;font-size:12.5px;color:var(--mut);text-align:center}
-.al{display:none;margin-bottom:18px;padding:12px 14px;border-radius:14px;background:rgba(217,16,28,.08);color:var(--red2);font-size:14px;font-weight:500}
+.al{display:none;margin-bottom:18px;padding:12px 14px;border-radius:14px;background:rgba(229,48,107,.08);color:var(--red2);font-size:14px;font-weight:500}
 .al.on{display:block}
 .al.good{background:rgba(43,212,107,.12);color:#11753b}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 <script type="module" src="/assets/ankh3d.js"></script>
+<link rel="stylesheet" href="/assets/fx.css">
+<script src="/assets/fx.js" defer></script>
 </head>
 <body>
 <header class="nav">
-<a class="wm" href="/"><img src="/assets/savi-sm.jpg" alt=""><span>Savi Yeshua</span></a>
+<a class="wm" href="/"><span class="mk" aria-hidden="true"><i></i></span><span class="nm">Savi <em>Yeshua</em></span></a>
 <div class="r"><a class="lk hide" href="/">Home</a><a class="btn" href="/checkout">Get access</a></div>
 </header>
 
@@ -85,7 +87,7 @@
 <section class="stage">
   <div class="big" aria-hidden="true"><div class="fl"><svg viewBox="0 0 100 180"><path pathLength="1" fill-rule="evenodd" d="M44.5 77C31 64 22 49 22 34 22 16 34.5 4 50 4s28 12 28 30c0 15-9 30-22.5 43C67 76 79 73 90 67.5 87.5 78 87.5 87 90 100.5 79 95 67 92 56 91.5 56.5 122 59.5 152 68 176H32C40.5 152 43.5 122 44 91.5 33 92 21 95 10 100.5 12.5 87 12.5 78 10 67.5 21 73 33 76 44.5 77ZM50 15.5C41.5 15.5 35 22.5 35 34.5 35 46.5 41.5 58 50 68.5 58.5 58 65 46.5 65 34.5 65 22.5 58.5 15.5 50 15.5Z"/></svg></div></div>
   <h2 class="ttl"><span class="ln"><span>Welcome</span></span><span class="ln"><span><em>back.</em></span></span></h2>
-  <p class="sub rv">Your lessons, worksheets and progress are right where you left them.</p>
+  <p class="sub rv">Your lessons, your bookmark and your progress are right where you left them.</p>
   
 </section>
 

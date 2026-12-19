@@ -181,7 +181,7 @@
 
     app.innerHTML = `<div class="wrap">
       <section class="hi"><div><span class="tg">Members area</span><h1 class="h1" style="margin-top:12px">${name ? `Welcome back,<br><em>${esc(name)}.</em>` : `Your <em>courses.</em>`}</h1>
-      <p>${owned.length ? 'Everything you own is here. Your progress and worksheets save as you go.' : 'You’re signed in with Whop, but no course is unlocked on this account yet.'}</p></div></section>
+      <p>${owned.length ? 'Everything you own is here. Your progress saves as you go.' : 'You’re signed in with Whop, but no course is unlocked on this account yet.'}</p></div></section>
       ${!owned.length ? `<div class="empty"><h2 class="h2">Just bought it?</h2><p>Access can take a minute to come through from Whop. Make sure you signed in with the same Whop account you paid with, then refresh.</p>
         <div class="row"><button class="btn sm" type="button" id="rf">Refresh my access</button><a class="btn o sm" href="/checkout">See the courses</a><a class="btn o sm" href="/signout">Use a different Whop account</a></div></div>` : ''}
       ${cont ? `<a class="cont" href="/learn/${cont.course}/${cont.id}"><span class="pl">${I.play}</span><span><small>Continue · ${esc(courses[cont.course].title)}</small><b>${esc(courses[cont.course].lessons[cont.id].title)}</b></span><span class="go">Pick up where you left off →</span></a>` : ''}
@@ -213,19 +213,49 @@
         ${pt.modules.map(m => `<div class="mod">${m.title ? `<h3>${esc(m.title)}</h3>` : ''}${m.lessons.map(row).join('')}</div>`).join('')}</section>`;
     }).join('');
     const st = c.stats;
+    const perks = c.perks ? `<div class="perks">${c.perks.map(k => `<div class="perk rv"><i>${I[k.icon] || I.playc}</i><div><b>${esc(k.title)}</b><span>${esc(k.text)}</span></div></div>`).join('')}</div>` : '';
+    const incl = id === 'personal-growth' ? `<a class="cont" href="/learn/social-confidence"><span class="pl">${I.play}</span><span><small>Included with your membership</small><b>Social Confidence · live video breakdowns</b></span><span class="go">Open it →</span></a>` : '';
+    if (id === 'personal-growth') return bookHome(c, id, p, nx, started, perks, incl);
     app.innerHTML = `<div class="wrap">
       <a class="crumb" href="/learn">← All courses</a>
       <section class="ch"><div class="tl"><span class="tg">${esc(c.kicker || '')}</span><h1 class="h1" style="margin-top:12px">${esc(c.title)}</h1><p>${esc(c.tagline)}</p>
-        <div class="st"><span class="pill">${st.lessons} lessons</span>${st.clips ? `<span class="pill">${st.clips} live breakdowns</span>` : ''}${st.worksheets ? `<span class="pill">${st.worksheets} worksheets</span>` : ''}<span class="pill">~${Math.round(st.minutes / 60 * 10) / 10} hours</span></div></div>
+        <div class="st"><span class="pill">${st.lessons} lessons</span>${st.clips ? `<span class="pill">${st.clips} live breakdowns</span>` : ''}${id === 'personal-growth' ? `<span class="pill">Book format</span>` : ''}<span class="pill">~${Math.round(st.minutes / 60 * 10) / 10} hours</span></div></div>
         <div class="pcard"><div class="top"><div><small>Your progress</small><b>${p}%</b></div><div class="ring" style="--p:${p}"><b>${c.order.filter(x => P.isDone(x)).length}/${c.order.length}</b></div></div>
           <div class="bar"><i style="width:${p}%"></i></div>
           <a class="btn" href="/learn/${id}/${nx}">${started ? 'Continue' : 'Start the course'} <span class="ar"><b>→</b><b>→</b></span></a>
           <p class="nx">Next: ${esc(c.lessons[nx].title)}</p></div></section>
-      ${c.perks ? `<div class="perks">${c.perks.map(k => `<div class="perk"><i>${I[k.icon] || I.playc}</i><div><b>${esc(k.title)}</b><span>${esc(k.text)}</span></div></div>`).join('')}</div>` : ''}
-      ${id === 'personal-growth' ? `<a class="cont" href="/learn/social-confidence"><span class="pl">${I.play}</span><span><small>Included with your membership</small><b>Social Confidence · live video breakdowns</b></span><span class="go">Open it →</span></a>` : ''}
+      ${perks}${incl}
       ${parts}
     </div>`;
     requestAnimationFrame(() => $$('.bar i', app).forEach(b => { const w = b.style.width; b.style.width = '0'; requestAnimationFrame(() => b.style.width = w); }));
+  }
+
+  /* ---------------- the book (Personal Growth): cover + contents ---------------- */
+  function bookHome(c, id, p, nx, started, perks, incl) {
+    let n = 0;
+    const contents = c.parts.map(pt => {
+      const ids = pt.modules.flatMap(m => m.lessons), dn = ids.filter(x => P.isDone(x)).length;
+      return `<section class="bc-part rv"><header><span class="bc-pl">${esc(pt.label || '')}</span><h2>${esc(pt.title)}</h2><span class="bc-pc">${dn}/${ids.length} read</span></header>${pt.summary ? `<p class="bc-sum">${esc(pt.summary)}</p>` : ''}
+        ${pt.modules.map(m => `${m.title ? `<h3>${esc(m.title)}</h3>` : ''}<ol>${m.lessons.map(lid => {
+          const l = c.lessons[lid]; n++;
+          return `<li><a class="bc-ch${P.isDone(lid) ? ' dn' : ''}" href="/learn/${id}/${lid}"><span class="no">${String(n).padStart(2, '0')}</span><span class="tt"><b>${esc(l.title)}</b><small>${esc(l.summary)}</small></span><span class="dots" aria-hidden="true"></span><span class="pg">${P.isDone(lid) ? 'Read ✓' : l.minutes + ' min'}</span></a></li>`;
+        }).join('')}</ol>`).join('')}</section>`;
+    }).join('');
+    app.innerHTML = `<div class="wrap bk-home">
+      <a class="crumb" href="/learn">← All courses</a>
+      <section class="cover">
+        <div class="book3d" aria-hidden="true"><div class="bk-in">
+          <div class="bk-front"><span class="bk-frame"></span><span class="bk-by">Savi Yeshua</span><span class="bk-emb"></span><b class="bk-t">Personal<br><em>Growth</em></b><span class="bk-s">The Viral Code · The Brand Blueprint · The 90-Day Run</span></div>
+          <div class="bk-pages"></div><div class="bk-spine"></div>
+        </div><div class="bk-shadow"></div></div>
+        <div class="cv-tx"><span class="tg">${esc(c.kicker || '')} · the book</span><h1 class="h1" style="margin-top:12px">Personal <em>Growth.</em></h1><p>${esc(c.tagline)}</p>
+          <div class="st"><span class="pill">${c.stats.lessons} chapters</span><span class="pill">~${Math.round(c.stats.minutes / 60 * 10) / 10} hours of reading</span><span class="pill">Text only</span></div>
+          <div class="cv-pr"><div class="ring" style="--p:${p}"><b>${p}%</b></div><div><small>${started ? 'Your bookmark' : 'Start at chapter one'}</small><b>${esc(c.lessons[nx].title)}</b></div></div>
+          <a class="btn" href="/learn/${id}/${nx}">${started ? 'Continue reading' : 'Open the book'} <span class="ar"><b>→</b><b>→</b></span></a></div>
+      </section>
+      ${perks}${incl}
+      <div class="bc"><div class="bc-h rv"><span class="tg">Inside the book</span><h2 class="h2" style="margin-top:10px">Contents</h2></div>${contents}</div>
+    </div>`;
   }
 
   function locked(id) {
@@ -243,7 +273,7 @@
   }
 
   /* ---------------- lesson ---------------- */
-  let cleanup = null;
+  let cleanup = null, lastPage = null;
   async function lesson(cid, lid) {
     const c = await course(cid);
     if (!c) return locked(cid);
@@ -253,26 +283,37 @@
     const ix = c.order.indexOf(lid), prev = c.order[ix - 1], next = c.order[ix + 1];
     const part = c.parts.find(p => p.modules.some(m => m.lessons.includes(lid)));
     P.setLast(cid, lid);
+    const book = cid === 'personal-growth' && l.type !== 'clip';
+    const chap = ix + 1;
+    const dir = book ? (lastPage && lastPage.cid === cid ? (ix > lastPage.ix ? 'next' : ix < lastPage.ix ? 'prev' : 'open') : 'open') : '';
+    lastPage = book ? { cid, ix } : null;
 
     const toc = `<div class="ttl"><div class="ring" style="--p:${pct(c)}"><b>${pct(c)}%</b></div><b>${esc(c.title)}</b></div>` +
       c.parts.map(pt => `<h4>${esc(pt.title)}</h4>` + pt.modules.map(m => (m.title ? `<h5>${esc(m.title)}</h5>` : '') +
         m.lessons.map(x => `<a href="/learn/${cid}/${x}" class="${x === lid ? 'on ' : ''}${P.isDone(x) ? 'dn' : ''}" data-l="${x}"><span class="d"></span>${esc(c.lessons[x].title)}</a>`).join('')).join('')).join('');
 
-    const head = `<div class="lh"><div class="row"><a class="crumb" style="margin:0" href="/learn/${cid}">← ${esc(c.title)}</a><button type="button" class="pill tocb" id="tocb">☰ Contents</button></div>
+    const head = book ? `<div class="lh bkh"><div class="row"><a class="crumb" style="margin:0" href="/learn/${cid}">← Contents</a><button type="button" class="pill tocb" id="tocb">☰ Chapters</button></div></div>` : `<div class="lh"><div class="row"><a class="crumb" style="margin:0" href="/learn/${cid}">← ${esc(c.title)}</a><button type="button" class="pill tocb" id="tocb">☰ Contents</button></div>
       <span class="tg">${esc(part?.title || '')} · ${l.type === 'clip' ? 'Live breakdown' : l.minutes + ' min read'}</span>
       <h1>${esc(l.title)}</h1>${l.summary ? `<p>${esc(l.summary)}</p>` : ''}</div>`;
 
-    const foot = `<div class="lf"><button type="button" class="btn done-btn" id="dn"></button>
-      <div class="nv">${prev ? `<a href="/learn/${cid}/${prev}"><small>← Previous</small><b>${esc(c.lessons[prev].title)}</b></a>` : ''}
-      ${next ? `<a href="/learn/${cid}/${next}"><small>Next →</small><b>${esc(c.lessons[next].title)}</b></a>` : `<a href="/learn/${cid}"><small>Finished</small><b>Back to the course</b></a>`}</div></div>`;
+    const foot = `<div class="lf${book ? ' bkf' : ''}"><button type="button" class="btn done-btn" id="dn"></button>
+      <div class="nv">${prev ? `<a href="/learn/${cid}/${prev}" data-turn="prev"><small>← ${book ? 'Previous chapter' : 'Previous'}</small><b>${esc(c.lessons[prev].title)}</b></a>` : ''}
+      ${next ? `<a href="/learn/${cid}/${next}" data-turn="next"><small>${book ? 'Next chapter' : 'Next'} →</small><b>${esc(c.lessons[next].title)}</b></a>` : `<a href="/learn/${cid}"><small>${book ? 'The end' : 'Finished'}</small><b>${book ? 'Back to the contents' : 'Back to the course'}</b></a>`}</div></div>`;
 
-    const body = l.type === 'clip' ? clipHTML(l) : `<article class="rd" id="rd">${l.html}</article>`;
-    app.innerHTML = `<div class="wrap lw"><nav class="toc" id="toc" aria-label="Course contents">${toc}</nav><div>${head}${body}${foot}</div></div>`;
+    const body = l.type === 'clip' ? clipHTML(l) : book ? `<article class="page turn-${dir}" id="rd">
+        <span class="rib" aria-hidden="true"><b>${chap}</b></span>
+        <div class="pg-hd"><span>${esc(c.title)}</span><span>${esc(part?.title || '')}</span></div>
+        <header class="pg-op"><span class="pg-k">${esc(part?.label || '')} · Chapter ${chap}</span><h1>${esc(l.title)}</h1>${l.summary ? `<p>${esc(l.summary)}</p>` : ''}<div class="orn" aria-hidden="true"><i></i><span></span><i></i></div><small>${l.minutes} min read</small></header>
+        <div class="rd bkt">${l.html}</div>
+        <div class="pg-end" aria-hidden="true"><span></span></div>
+        <div class="pg-ft"><span>Savi Yeshua</span><span>${chap} / ${c.order.length}</span></div>
+      </article>` : `<article class="rd" id="rd">${l.html}</article>`;
+    app.innerHTML = `<div class="wrap lw${book ? ' bkw' : ''}"><nav class="toc" id="toc" aria-label="Course contents">${toc}</nav><div>${head}${body}${foot}</div></div>`;
     scrollTo(0, 0);
 
     // done button
     const dn = document.getElementById('dn');
-    const paint = () => { const d = P.isDone(lid); dn.classList.toggle('is', d); dn.innerHTML = d ? 'Completed ✓' : 'Mark as complete <span class="ar"><b>→</b><b>→</b></span>'; const t = $(`.toc a[data-l="${lid}"]`); if (t) t.classList.toggle('dn', d); };
+    const paint = () => { const d = P.isDone(lid); dn.classList.toggle('is', d); dn.innerHTML = d ? (book ? 'Read ✓' : 'Completed ✓') : `${book ? 'Mark as read' : 'Mark as complete'} <span class="ar"><b>→</b><b>→</b></span>`; const t = $(`.toc a[data-l="${lid}"]`); if (t) t.classList.toggle('dn', d); };
     paint();
     dn.onclick = () => {
       const d = !P.isDone(lid); P.setDone(lid, d); paint();
@@ -285,26 +326,26 @@
     document.addEventListener('click', closeToc);
     const on = tocEl.querySelector('a.on'); if (on) on.scrollIntoView({ block: 'center' });
 
-    // worksheets + checklists
-    $$('textarea[data-f]', app).forEach(ta => {
-      ta.value = P.note(ta.dataset.f);
-      const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 2, 600) + 'px'; };
-      grow();
-      let k = 0;
-      ta.addEventListener('input', () => {
-        grow(); clearTimeout(k);
-        const sm = ta.closest('.ws')?.querySelector('[data-saved]'); if (sm) { sm.textContent = 'Saving…'; sm.classList.remove('ok'); }
-        k = setTimeout(() => { P.setNote(ta.dataset.f, ta.value); if (sm) { sm.textContent = 'Saved ✓'; sm.classList.add('ok'); } }, 500);
-      });
-    });
-    $$('input[data-c]', app).forEach(cb => {
-      cb.checked = P.note(cb.dataset.c) === '1';
-      cb.addEventListener('change', () => P.setNote(cb.dataset.c, cb.checked ? '1' : '0'));
-    });
+    // book: paragraphs settle in as you read, arrow keys turn the page
+    let pio = null, bookKey = null;
+    if (book) {
+      const kids = $$('.bkt > *', app);
+      if (RM || !('IntersectionObserver' in window)) kids.forEach(k => k.classList.add('in'));
+      else {
+        pio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); pio.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
+        kids.forEach(k => pio.observe(k));
+      }
+      bookKey = e => {
+        if (e.metaKey || e.ctrlKey || e.altKey || /input|textarea|select/i.test(e.target.tagName)) return;
+        if (e.key === 'ArrowRight' && next) go(`/learn/${cid}/${next}`);
+        else if (e.key === 'ArrowLeft' && prev) go(`/learn/${cid}/${prev}`);
+      };
+      document.addEventListener('keydown', bookKey);
+    }
 
     let player = null;
     if (l.type === 'clip') player = clipPlayer(l, cid, lid, () => { if (!P.isDone(lid)) { P.setDone(lid, true); paint(); toast('Breakdown complete ✓'); } });
-    cleanup = () => { document.removeEventListener('click', closeToc); if (player) player.destroy(); };
+    cleanup = () => { document.removeEventListener('click', closeToc); if (player) player.destroy(); if (pio) pio.disconnect(); if (bookKey) document.removeEventListener('keydown', bookKey); };
   }
 
   /* ---------------- clip player ---------------- */
@@ -326,13 +367,13 @@
       </div>
       <div class="feed">
         <div class="fh"><b><i class="dot"></i>Live breakdown</b><small>Tap any moment to jump to it</small></div>
-        <div class="now" id="now"><div class="hd"><span class="chip READ">READY</span></div><h3>Press play. Each move pops up the second it happens.</h3><p>Watch it once all the way through, then rewatch and pause on each moment.</p></div>
+        <div class="now" id="now"><div class="hd"><span class="chip READ">READY</span></div><h3>Press play. Each move pops up the second it happens.</h3><p>Sit back and watch. The breakdown explains every move as it happens.</p></div>
         <ol class="bts" id="bts">${l.beats.map((b, i) => `<li class="bt fu" data-i="${i}"><button type="button"><time>${fmt(b.at)}</time><span class="chip ${esc(b.tag)}">${esc(b.tag)}</span><span>${esc(b.live)}</span></button></li>`).join('')}</ol>
         <div class="legend">${tags.map(t => `<span class="chip ${esc(t)}">${esc(t)}</span>`).join('')}</div>
       </div>
     </section>
     <section class="cx">
-      <div class="bx rp"><span class="tg">Your rep</span><p>${esc(l.rep)}</p><div class="rd" style="font-size:16px"><label class="wf"><span>How did it go?</span><textarea data-f="${esc(l.id)}:rep" rows="3" placeholder="What you did, what happened, what you'd change"></textarea></label></div></div>
+      <div class="bx rp"><span class="tg">What to notice</span><p>${esc(l.summary)}</p><p class="mut" style="font-size:14.5px;margin:0">Watch it through once, then rewatch and tap each moment in the breakdown to see exactly why it works.</p></div>
       ${l.mistakes?.length ? `<div class="bx"><span class="tg">Don’t do this</span><ul>${l.mistakes.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>` : ''}
     </section>${l.html ? `<article class="rd" style="margin-top:28px">${l.html}</article>` : ''}`;
   }

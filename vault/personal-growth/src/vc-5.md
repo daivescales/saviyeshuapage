@@ -42,10 +42,3 @@ He says it directly: do not rush the edit just because you want to post. A video
 - Write down how many seconds you cut. Most people cut 20–30%.
 - Use the pass on your next three videos before posting.
 :::
-
-:::worksheet
-? Your last video's length before and after the edit pass | Before: __s  After: __s
-? The first frame of your video now. What does the viewer see? | 
-? Where in your video does the main emotional moment happen, and did you let it breathe? | 
-? One editing habit you are going to drop | 
-:::

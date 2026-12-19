@@ -1,0 +1,39 @@
+/* Savi Yeshua — shared brand + motion styles (every page). Pairs with assets/fx.js. */
+
+/* scroll progress */
+.sprog{position:fixed;top:0;left:0;right:0;height:3px;z-index:400;background:var(--gr);transform:scaleX(0);transform-origin:left;pointer-events:none;box-shadow:0 0 14px rgba(229,48,107,.55)}
+
+/* gradient text */
+.grad{background:var(--gr);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:gradx 7s ease-in-out infinite alternate}
+@keyframes gradx{to{background-position:100% 0}}
+
+/* ---------- brand mark: the ankh next to his name ---------- */
+.wm{display:flex;align-items:center;gap:11px}
+.wm .mk{position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:radial-gradient(120% 120% at 30% 18%,#3b2443 0%,#1a121c 55%,#120c14 100%);box-shadow:0 8px 22px -8px rgba(229,48,107,.75),inset 0 1px 0 rgba(255,255,255,.12);isolation:isolate}
+.wm .mk::before{content:'';position:absolute;inset:-1.5px;z-index:-1;border-radius:50%;background:conic-gradient(from 0deg,#ff7a95,#c084fc,#7c6cff,#ff8f7a,#ff7a95);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 1.6px),#000 calc(100% - 1.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 1.6px),#000 calc(100% - 1.5px));animation:mkspin 6s linear infinite}
+.wm .mk::after{content:'';position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle,rgba(255,122,149,.35),transparent 70%);z-index:-1;animation:mkpulse 3.2s ease-in-out infinite}
+.wm .mk i{display:block;width:13px;height:23px;background:linear-gradient(170deg,#ffffff 0%,#ffe1ea 30%,#ff8fab 55%,#c49bff 80%,#ffffff 100%);background-size:100% 260%;-webkit-mask:url(/assets/ankh.svg) center/contain no-repeat;mask:url(/assets/ankh.svg) center/contain no-repeat;animation:mkshine 5s ease-in-out infinite alternate}
+.wm .nm{display:inline-flex;align-items:baseline;gap:.28em;white-space:nowrap}
+.wm .nm em{font:italic 400 1.08em/1 var(--hw);letter-spacing:0;background:linear-gradient(100deg,#ffb3c5,#ff7a95 40%,#c49bff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.wm:hover .mk::before{animation-duration:2s}
+@keyframes mkspin{to{transform:rotate(360deg)}}
+@keyframes mkshine{to{background-position:0 100%}}
+@keyframes mkpulse{50%{opacity:.35;transform:scale(.8)}}
+
+/* word-by-word reveal */
+[data-split] .sw{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .1em;margin:0 -.02em -.1em}
+[data-split] .swi{display:inline-block;transform:translateY(110%) rotate(4deg);transform-origin:0 100%;transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+[data-split].in .swi{transform:none}
+
+/* sparkles */
+[data-sparkle]{position:relative}
+.spk{position:absolute;z-index:0;pointer-events:none;background:linear-gradient(135deg,#fff,#ffc2d1 50%,#d6b8ff);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);opacity:0;animation:twk 4s ease-in-out infinite}
+@keyframes twk{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:.9;transform:scale(1) rotate(45deg)}}
+
+/* shine sweep on primary buttons */
+.btn{transition:background-color .25s,color .25s,box-shadow .3s,transform .35s cubic-bezier(.16,1,.3,1)}
+.btn .sh{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.btn .sh::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shn 4.5s ease-in-out infinite}
+@keyframes shn{0%,62%{left:-60%}100%{left:130%}}
+
+@media (prefers-reduced-motion:reduce){.grad,.wm .mk::before,.wm .mk::after,.wm .mk i,.spk,.btn .sh::after{animation:none!important}.spk{opacity:.6}[data-split] .swi{transform:none}}

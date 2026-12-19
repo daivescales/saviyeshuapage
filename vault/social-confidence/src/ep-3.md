@@ -9,9 +9,3 @@ verbatim: Episode 3
 
 - A personal compliment beats a generic one every time.
 - Conversation is an exchange, not a performance.
-
-:::worksheet
-? Write the three conversations you had. How did each one start? | 
-? What detail did you notice and use? | 
-? Where did the conversation flow best, and why? | 
-:::

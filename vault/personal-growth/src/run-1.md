@@ -12,7 +12,7 @@ Don't chase views yet. Chase consistency and clarity. Views follow those.
 
 ## Week 1: Set up
 
-:::checklist
+:::steps
 - Finish the Honest Audit (Blueprint, Lesson 2)
 - Write your brand line (Lesson 3)
 - Pick your lane, narrow version (Lesson 4)
@@ -23,7 +23,7 @@ Don't chase views yet. Chase consistency and clarity. Views follow those.
 
 ## Week 2: Build the machine
 
-:::checklist
+:::steps
 - Design your format and write 30 episode ideas (Lesson 7)
 - Write 10 hooks using the hook structures (Lesson 8)
 - Set your four-block week in your calendar (Lesson 9)
@@ -33,7 +33,7 @@ Don't chase views yet. Chase consistency and clarity. Views follow those.
 
 ## Week 3: Post and learn
 
-:::checklist
+:::steps
 - Post on your chosen rhythm all week
 - Reply to comments in the first hour of every post
 - Run the edit pass on every video before posting (Viral Code, Chapter 5)
@@ -43,17 +43,11 @@ Don't chase views yet. Chase consistency and clarity. Views follow those.
 
 ## Week 4: Adjust
 
-:::checklist
+:::steps
 - Post on rhythm all week
 - Autopsy your best video of the month (Viral Code, Chapter 2)
 - Make one new video using that video's psychology
 - Weekly review
 - Monthly zoom-out: write 3 lessons from the month
 - Share your month-one numbers in the Discord or with your mentor
-:::
-
-:::worksheet
-? Day 30: followers / average views / posts this month | 
-? Your best video this month and why it worked | 
-? Three lessons from month one | 1.\n2.\n3.
 :::

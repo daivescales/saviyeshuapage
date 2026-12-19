@@ -9,9 +9,9 @@ Writes  vault/<course>/course.json        (served only to owners, through middle
 Lesson markdown supports these blocks:
   :::principle ... :::        pull quote
   :::example ... :::          example box
-  :::try ... :::              "Do this" action list
-  :::worksheet                one field per line:  ? Question | placeholder (use \\n for new lines)
-  :::checklist                one item per line:   - item text   (ticks save to the member's progress)
+  :::try ... :::              "In practice" box
+  :::steps                    one item per line:   - item text   (a numbered roadmap, read only)
+There are no worksheets or checklists to fill in: the courses are for reading and watching.
 Frontmatter: title, minutes, summary, verbatim (a heading in the source book to print word for word).
 """
 import json, os, re, sys, html
@@ -71,7 +71,7 @@ def find_section(sections, key):
 
 def render_blocks(lid, body, words):
     out, i, lines = [], 0, body.split('\n')
-    plain, n_field, n_check = [], 0, 0
+    plain = []
 
     def flush():
         if plain:
@@ -97,35 +97,16 @@ def render_blocks(lid, body, words):
         elif kind == 'example':
             out.append(f'<div class="ex"><span class="tg">Example</span>{md(text)}</div>')
         elif kind == 'try':
-            out.append(f'<div class="try"><span class="tg">Do this</span>{md(text)}</div>')
+            out.append(f'<div class="try"><span class="tg">In practice</span>{md(text)}</div>')
+        elif kind in ('steps', 'checklist'):
+            items = [f'<li><span>{md(it.strip()[2:])[3:-4]}</span></li>' for it in inner if it.strip().startswith('- ')]
+            out.append(f'<ol class="steps">{"".join(items)}</ol>')
         elif kind == 'worksheet':
-            fields = []
-            for q in inner:
-                q = q.strip()
-                if not q.startswith('?'):
-                    continue
-                q = q[1:].strip()
-                label, _, ph = q.partition('|')
-                n_field += 1
-                fid = f'{lid}:w{n_field}'
-                ph = ph.strip().replace('\\n', '\n')
-                rows = max(2, ph.count('\n') + 2)
-                fields.append(f'<label class="wf"><span>{html.escape(label.strip())}</span><textarea data-f="{fid}" rows="{rows}" placeholder="{html.escape(ph)}"></textarea></label>')
-            out.append(f'<div class="ws"><div class="wh"><span class="tg">Worksheet</span><small data-saved>Saves automatically</small></div>{"".join(fields)}</div>')
-        elif kind == 'checklist':
-            items = []
-            for it in inner:
-                it = it.strip()
-                if not it.startswith('- '):
-                    continue
-                n_check += 1
-                cid = f'{lid}:c{n_check}'
-                items.append(f'<li><label><input type="checkbox" data-c="{cid}"><i></i><span>{md(it[2:])[3:-4]}</span></label></li>')
-            out.append(f'<ul class="cl">{"".join(items)}</ul>')
+            raise SystemExit(f'{lid}: worksheets were removed from the courses; write it as plain text instead')
         else:
             raise SystemExit(f'{lid}: unknown block :::{kind}')
     flush()
-    return '\n'.join(out), n_field, n_check
+    return '\n'.join(out)
 
 
 def build(course):
@@ -146,11 +127,11 @@ def build(course):
             words = []
             body_html = ''
             if c.get('notes'):
-                body_html, _, _ = render_blocks(lid, c['notes'], words)
+                body_html = render_blocks(lid, c['notes'], words)
             L = {'id': lid, 'type': 'clip', 'title': c['title'], 'summary': c.get('summary', ''),
                  'minutes': c.get('minutes', max(3, round(c.get('duration', 60) / 60 * 3))),
                  'video': c['video'], 'poster': c.get('poster', ''), 'duration': c.get('duration', 0),
-                 'aspect': c.get('aspect', '9:16'), 'beats': c['beats'], 'rep': c.get('rep', ''),
+                 'aspect': c.get('aspect', '9:16'), 'beats': c['beats'],
                  'mistakes': c.get('mistakes', []), 'html': body_html}
         else:
             meta, body = frontmatter(open(os.path.join(src, f'{lid}.md'), encoding='utf-8').read())
@@ -160,9 +141,9 @@ def build(course):
                 h, sec = find_section(sections, meta['verbatim'])
                 words.append(len(re.findall(r'\w+', sec)))
                 vb = f'<section class="vb"><div class="vh"><span class="tg">In Savi’s words</span><b>{html.escape(h)}</b></div>{md(sec)}</section>'
-            body_html, nf, nc = render_blocks(lid, body, words)
+            body_html = render_blocks(lid, body, words)
             L = {'id': lid, 'type': 'read', 'title': meta['title'], 'summary': meta.get('summary', ''),
-                 'minutes': int(meta.get('minutes', 8)), 'html': vb + body_html, 'fields': nf, 'checks': nc}
+                 'minutes': int(meta.get('minutes', 8)), 'html': vb + body_html}
         L['words'] = sum(words)
         total_min += L['minutes']; total_words += L['words']
         lessons[lid] = L
@@ -181,11 +162,10 @@ def build(course):
     out = {k: v for k, v in outline.items() if k not in ('parts', 'source')}
     out.update({'parts': parts, 'order': order, 'lessons': lessons,
                 'stats': {'lessons': len(order), 'minutes': total_min, 'words': total_words,
-                          'worksheets': sum(1 for l in lessons.values() if l.get('fields')),
                           'clips': sum(1 for l in lessons.values() if l['type'] == 'clip')}})
     with open(os.path.join(base, 'course.json'), 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
-    print(f"{course}: {len(order)} lessons, {total_min} min, {total_words} words, {out['stats']['worksheets']} worksheets, {out['stats']['clips']} clips")
+    print(f"{course}: {len(order)} lessons, {total_min} min, {total_words} words, {out['stats']['clips']} clips")
 
 
 if __name__ == '__main__':

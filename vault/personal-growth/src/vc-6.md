@@ -38,17 +38,10 @@ A like costs nothing. A share means someone put their own reputation behind your
 
 ## Make it a weekly habit
 
-Once a week, sit down for 20 minutes. Open the analytics for every video you posted. Fill in the review below. That twenty minutes is worth more than any growth hack.
+Once a week, sit down for 20 minutes. Open the analytics for every video you posted and look at them in this order: retention, shares, saves, then comments. That twenty minutes is worth more than any growth hack.
 
 :::try
 - Pick your best and worst video from the last two weeks.
 - Look at both retention curves. Find the exact second each one loses people.
 - Write one instruction for your next video based on what you found.
-:::
-
-:::worksheet
-? Your best video this week: where did people rewatch, and why? | 
-? Your worst video this week: where did people leave, and why? | 
-? Top 3 videos by shares or saves (not likes) | 1.\n2.\n3.
-? One instruction your analytics gave you for next week | 
 :::

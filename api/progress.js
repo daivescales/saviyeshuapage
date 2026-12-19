@@ -2,7 +2,7 @@ import { put, head } from '@vercel/blob';
 import { Whop } from '@whop/sdk';
 import { getSession, secret } from './_lib/session.js';
 
-// Course progress, notes and worksheet answers, saved per Whop user.
+// Course progress and reading position, saved per Whop user.
 //
 // Where it lives:
 //  1) Whop: on the buyer's own Whop membership, as metadata (keys savi_p0, savi_p1, …, savi_pn).

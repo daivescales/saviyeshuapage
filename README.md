@@ -9,13 +9,13 @@ Savi Yeshua's site. Static pages on Vercel, no build step.
 | `/checkout` | `checkout.html` | Course picker |
 | `/signin` | `signin.html` | "Continue with Whop" → `/api/auth/login` → Whop → `/api/auth/callback/whop` → `/learn` |
 | `/signout`, `/signout?done=1` | `signout.html` | `/api/auth/logout` clears the session, then shows the goodbye screen |
-| `/learn`, `/learn/<course>`, `/learn/<course>/<lesson>` | `learn.html` + `assets/learn.js/.css` | Members area: dashboard, course pages, reader with worksheets, live-breakdown video player |
+| `/learn`, `/learn/<course>`, `/learn/<course>/<lesson>` | `learn.html` + `assets/learn.js/.css` | Members area: dashboard, course pages, live-breakdown video player, and Personal Growth laid out as a book (cover, contents, page-turn reader) |
 | `/terms`, `/privacy`, `/refunds` | `terms.html`, `privacy.html`, `refunds.html` | Legal pages (all sales final). Styles in `assets/legal.css`. |
 
 Whop plan ids, the course app URL and the refund consent text live in `assets/site.js` (`window.SAVI`).
 The ankh mark and the Discord mark live in the sprite in `assets/ankh.js`, while a few small, faint 3D silver ankhs float in the background of every page (`assets/ankh3d.js`, model `assets/ankh.glb` from `scripts/ankh3d.py`; each page needs the three.js importmap in its head; add `data-ankh="off"` on `<body>` to turn them off for a page). The free Discord link is `SAVI.DISCORD` in `assets/site.js`; any link with `data-discord` picks it up.
 
-Hero shows reel 1 (muted loop) instead of a big portrait; nav/avatar photo is `assets/savi-sm.jpg`. The "Who is Savi" section (`#about`) is the dedicated bio and credentials block. No smooth-scroll library and no cursor effects; motion is limited to the intro, a one-time fade-in per block and the marquee. The intro plays once per tab session; add `?intro` to the URL to replay it.
+Hero shows reel 1 (muted loop) instead of a big portrait; nav/avatar photo is `assets/savi-sm.jpg`. The "Who is Savi" section (`#about`) is the dedicated bio and credentials block. Shared motion lives in `assets/fx.js` + `assets/fx.css` (scroll progress, magnetic buttons, tilt cards, count-ups, sparkles, word reveals, and the ankh mark next to Savi's name in every nav). All of it switches off with reduced motion. The loading screen (ankh draws itself, name resolves, ring fills with the real load, iris opens) plays once per tab session; add `?intro` to the URL to replay it.
 
 Link previews use `assets/og.jpg` (1200×630). The landing page's reel row is a plain scrollable row with arrow buttons: reel list is `REELS` in `index.html`.
 
@@ -34,7 +34,7 @@ Everything runs on this site. The old `savinoclout-rizz-blueprint` app is no lon
 Sources live in `vault/<course>/src/` (protected like the rest of the vault):
 
 - `outline.json` — parts, modules and lesson order
-- `*.md` — written lessons (blocks: `:::principle`, `:::example`, `:::try`, `:::worksheet`, `:::checklist`)
+- `*.md` — written lessons (blocks: `:::principle`, `:::example`, `:::try`, `:::steps`). No worksheets or checklists: the courses are for reading and watching
 - `clips.json` (Social Confidence) — each video and its live breakdown beats (`at` seconds, `tag`, `live` text, `why`)
 - Videos and posters go in `vault/social-confidence/media/`
 

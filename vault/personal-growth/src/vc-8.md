@@ -37,9 +37,3 @@ The 90-Day Run at the end puts both together into a plan you can follow day by d
 - Write the one question you want your next post to answer.
 - Start the Brand Blueprint, Lesson 1.
 :::
-
-:::worksheet
-? The question your next post is testing | e.g. "Does a 15-second cut hold better than my usual 40?"
-? Which step of the loop are you weakest at right now? Find, study, improve, repeat or expand? | 
-? What will you do this week to fix that? | 
-:::
