@@ -8,7 +8,7 @@ window.SAVI = {
   // Live Whop plans (production).
   COURSES: {
     'social-confidence': {
-      plan: 'plan_fBp9pSs1S4xdX', title: 'Social Confidence', price: 250,
+      plan: 'plan_wwWrpag0EX5Uj', title: 'Social Confidence', price: 250,
       tag: 'The Read · live video breakdowns',
       line: 'Real approaches with live text showing every move as it happens. Read the room. Calibrate. Move with intention.',
       img: '/assets/course-social', alt: 'Social Confidence Masterclass: Talk, Connect, Dominate',
@@ -16,7 +16,7 @@ window.SAVI = {
       stats: [['10', 'live breakdowns'], ['8', 'episodes'], ['18', 'lessons']]
     },
     'personal-growth': {
-      plan: 'plan_rf4iarjLNth3v', title: 'Personal Growth', price: 450, badge: 'Social Confidence included',
+      plan: 'plan_K19MY3wApGY0C', title: 'Personal Growth', price: 450, badge: 'Social Confidence included',
       tag: 'Personal brand course + The Read',
       line: 'The full personal brand course, plus Discord, one on one mentorship and personalised videos. Social Confidence is included.',
       img: '/assets/course-brand', alt: 'Personal Brand Blueprint: Build, Grow, Monetize',

@@ -6,8 +6,8 @@ import { Whop } from '@whop/sdk';
 // to the embed ("This checkout is no longer available"), so the configuration is made here,
 // with the server's API key.
 const PLANS = {
-  'social-confidence': 'plan_fBp9pSs1S4xdX',
-  'personal-growth': 'plan_rf4iarjLNth3v'
+  'social-confidence': 'plan_wwWrpag0EX5Uj',
+  'personal-growth': 'plan_K19MY3wApGY0C'
 };
 
 const json = (body, status = 200) =>

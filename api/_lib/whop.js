@@ -2,12 +2,13 @@ import { Whop } from '@whop/sdk';
 import { seal, cookie, SESSION_COOKIE, SESSION_DAYS } from './session.js';
 
 // Which Whop products / plans unlock which course.
-// Product ids come from the project env (same names the old app used); plan ids are the live plans.
+// Live product and plan ids, plus the old (deleted) plans so earlier buyers keep access.
+// Env vars with the old app's names are still read if set.
 function resources() {
   const e = process.env;
   return {
-    'personal-growth': [e.NEXT_PUBLIC_WHOP_PRODUCT_ID_PERSONAL_GROWTH, e.NEXT_PUBLIC_WHOP_PLAN_ID_PERSONAL_GROWTH, 'plan_rf4iarjLNth3v'],
-    'social-confidence': [e.NEXT_PUBLIC_WHOP_PRODUCT_ID, e.NEXT_PUBLIC_WHOP_PLAN_ID, 'plan_fBp9pSs1S4xdX']
+    'personal-growth': [e.NEXT_PUBLIC_WHOP_PRODUCT_ID_PERSONAL_GROWTH, e.NEXT_PUBLIC_WHOP_PLAN_ID_PERSONAL_GROWTH, 'prod_jUKtf1SymcKqH', 'plan_K19MY3wApGY0C', 'plan_rf4iarjLNth3v'],
+    'social-confidence': [e.NEXT_PUBLIC_WHOP_PRODUCT_ID, e.NEXT_PUBLIC_WHOP_PLAN_ID, 'prod_Ydr2aqmuzEyRV', 'plan_wwWrpag0EX5Uj', 'plan_fBp9pSs1S4xdX']
   };
 }
 const uniq = a => [...new Set(a.filter(Boolean).map(s => String(s).trim()).filter(Boolean))];
