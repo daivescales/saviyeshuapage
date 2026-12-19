@@ -10,7 +10,9 @@ const json = (body, status = 200, extra = {}) =>
 // GET /api/me?fresh=1 forces the re-check (used by the "I just bought it" button).
 export async function GET(request) {
   const s = await getSession(request);
-  if (!s) return json({ user: null, acc: [] }, 401);
+  // Signed out is a normal answer (200 with user: null), so pages that only ask "am I signed in?"
+  // don't log a failed request in the browser console.
+  if (!s) return json({ user: null, acc: [] });
 
   const fresh = new URL(request.url).searchParams.get('fresh') === '1';
   let p = s, set = {};

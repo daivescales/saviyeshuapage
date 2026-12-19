@@ -91,12 +91,14 @@
 
   async function getMe(fresh) {
     const r = await fetch(`/api/me${fresh ? '?fresh=1' : ''}`, { credentials: 'same-origin', cache: 'no-store' });
-    if (r.status === 401) { location.replace(`/signin?next=${encodeURIComponent(location.pathname + location.search)}`); throw new Error('signed out'); }
-    if (!r.ok) throw new Error('me');
-    return r.json();
+    if (!r.ok && r.status !== 401) throw new Error('me');
+    const d = r.ok ? await r.json() : null;
+    if (!d || !d.user) { location.replace(`/signin?next=${encodeURIComponent(location.pathname + location.search)}`); throw new Error('signed out'); }
+    return d;
   }
   async function course(id) {
     if (CACHE[id]) return CACHE[id];
+    if (!owns(id)) return null; // don't ask the server for a course we know is locked
     const r = await fetch(`/vault/${id}/course.json`, { credentials: 'same-origin' });
     if (r.status === 401) { location.replace(`/signin?next=${encodeURIComponent(location.pathname)}`); throw new Error('signed out'); }
     if (r.status === 403) return null;
