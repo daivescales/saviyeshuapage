@@ -150,6 +150,13 @@ html.intro .ld{display:block;position:fixed;inset:0;z-index:300}
 .st1 .ci svg{width:18px;height:18px;fill:#fff}
 .hnote{position:absolute;z-index:2;right:-34px;bottom:-56px;display:flex;align-items:flex-start;gap:4px;font:700 25px/1 var(--hw);color:var(--ink);transform:rotate(-4deg);white-space:nowrap}
 .hnote svg{width:46px;height:40px;margin-top:-26px;fill:none;stroke:var(--red);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* 3D silver ankh (assets/ankh3d.js), floating in front of the reel's lower-left corner */
+.ak3{position:absolute;z-index:3;left:-190px;top:33%;width:300px;height:440px;pointer-events:none}
+.ak3 canvas,.ak3 img{position:absolute}
+.ak3 canvas{inset:-10%;width:120%;height:120%;opacity:0;transition:opacity 1s var(--e)}
+.ak3 img{left:50%;top:50%;height:64%;width:auto;transform:translate(-50%,-50%) rotate(-8deg);filter:drop-shadow(0 18px 24px rgba(12,11,10,.25));transition:opacity .6s var(--e)}
+.ak3.on canvas{opacity:1}.ak3.on img{opacity:0}
+.ak3 .sh{position:absolute;left:24%;right:24%;bottom:2%;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(12,11,10,.32),transparent);filter:blur(4px);transform:scale(var(--sh,.85));opacity:.9}
 @media(max-width:900px){
   .hero{padding:112px 0 96px}
   .hg{grid-template-columns:1fr;gap:46px;text-align:center}
@@ -158,8 +165,9 @@ html.intro .ld{display:block;position:fixed;inset:0;z-index:300}
   .hs{width:min(62vw,250px);margin:0 auto}
   .st1{left:-44px;top:10%;padding:9px 12px 9px 9px;font-size:12px}.st1 b{font-size:18px}.st1 .ci{width:30px;height:30px}
   .hnote{right:-30px;bottom:-50px;font-size:22px}
+  .ak3{left:-112px;top:46%;width:180px;height:270px}
 }
-@media(max-width:520px){.ctas{width:100%}.ctas .btn{flex:1 1 150px;padding:0 18px}.st1 .t{display:none}.st1{left:-26px}.hnote{right:auto;left:50%;transform:translateX(-30%) rotate(-4deg)}}
+@media(max-width:520px){.ak3{left:-62px;top:47%;width:150px;height:225px}.ctas{width:100%}.ctas .btn{flex:1 1 150px;padding:0 18px}.st1 .t{display:none}.st1{left:-26px}.hnote{right:auto;left:50%;transform:translateX(-30%) rotate(-4deg)}}
 
 /* marquee (constant, slow) */
 .mqw{position:relative;z-index:3;height:clamp(84px,9vw,116px);background:linear-gradient(var(--bg) 50%,var(--ink) 50%);overflow:hidden}
@@ -357,6 +365,8 @@ footer::before{content:'';position:absolute;inset:0;z-index:-1;background:radial
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html.js .rv{opacity:1;transform:none}}
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script type="module" src="/assets/ankh3d.js"></script>
 </head>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -404,6 +414,7 @@ footer::before{content:'';position:absolute;inset:0;z-index:-1;background:radial
 <span class="fm"><img src="/assets/savi-sm.jpg" alt=""><span>@saviyeshua<small>Real approach. No script.</small></span></span></button>
 <div class="st1" aria-hidden="true"><span class="ci"><svg viewBox="0 0 24 24"><use href="#eyeic"/></svg></span><span><b>27.8M</b><span class="t">views on one reel</span></span></div>
 <div class="hnote" aria-hidden="true"><svg viewBox="0 0 46 40"><path d="M42 36C30 34 16 26 9 8"/><path d="M3 15 9 6l8 7"/></svg>filmed live</div>
+<div class="ak3" aria-hidden="true"><span class="sh"></span><img src="/assets/ankh-3d.webp" alt="" width="368" height="745" decoding="async"><canvas></canvas></div>
 </div>
 </div></section>
 
