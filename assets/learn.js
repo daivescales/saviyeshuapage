@@ -4,7 +4,7 @@
             /learn/<course>/<lesson>    reader or clip player
    Data:    /api/me                     who you are + what you own
             /vault/<course>/course.json the course (middleware only serves it to owners)
-            /api/progress               cross-device progress (when a Blob store is connected; otherwise this browser) */
+            /api/progress               progress saved on the buyer's Whop membership (and Vercel Blob when connected) */
 (() => {
   const S = window.SAVI || {};
   const app = document.getElementById('app');
@@ -42,28 +42,39 @@
 
   /* ---------------- progress store ---------------- */
   const P = {
-    key: '', state: { done: {}, notes: {}, last: {} }, sync: false, timer: 0, dirty: false,
+    key: '', state: { done: {}, notes: {}, last: {} }, sync: false, timer: 0, retry: 0, fails: 0, dirty: false,
     init(uid) {
       this.key = `savi:p:${uid}`;
       try { const s = JSON.parse(localStorage.getItem(this.key) || 'null'); if (s) this.state = norm(s); } catch (e) {}
-      fetch('/api/progress', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null).then(d => {
-        if (!d || !d.sync) return;
-        this.sync = true;
-        if (d.state) { this.state = merge(this.state, d.state); this.saveLocal(); document.dispatchEvent(new Event('savi:progress')); }
-        this.push();
-      }).catch(() => {});
+      this.pull();
       addEventListener('pagehide', () => this.flush());
       document.addEventListener('visibilitychange', () => { if (document.hidden) this.flush(); });
     },
     saveLocal() { try { localStorage.setItem(this.key, JSON.stringify(this.state)); } catch (e) {} },
     touch() { this.saveLocal(); this.dirty = true; clearTimeout(this.timer); this.timer = setTimeout(() => this.push(), 1500); },
+    // Load saved progress from the server (Whop + Blob). Retries until it answers.
+    pull(tries = 0) {
+      fetch('/api/progress', { credentials: 'same-origin', cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
+        // No membership yet (a purchase still landing at Whop): ask again shortly.
+        if (!d || !d.sync) { if (tries < 6) setTimeout(() => this.pull(tries + 1), Math.min(30000, 4000 * 2 ** tries)); return; }
+        this.sync = true;
+        if (d.state) { this.state = merge(this.state, d.state); this.saveLocal(); document.dispatchEvent(new Event('savi:progress')); }
+        this.push();
+      }).catch(e => { if (e !== 401 && tries < 6) setTimeout(() => this.pull(tries + 1), Math.min(30000, 2000 * 2 ** tries)); });
+    },
+    // Save to the server. A failed save stays dirty and is retried with back-off, so nothing is lost.
     push() {
-      if (!this.sync) return; this.dirty = false;
-      fetch('/api/progress', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(this.state) }).catch(() => { this.dirty = true; });
+      if (!this.sync) return; this.dirty = false; clearTimeout(this.retry);
+      fetch('/api/progress', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(this.state) })
+        .then(r => { if (!r.ok) throw new Error(r.status); this.fails = 0; })
+        .catch(() => { this.dirty = true; this.fails = (this.fails || 0) + 1; this.retry = setTimeout(() => { if (this.dirty) this.push(); }, Math.min(60000, 3000 * 2 ** Math.min(this.fails, 5))); });
     },
     flush() {
-      if (!this.sync || !this.dirty) return; this.dirty = false;
-      try { fetch('/api/progress', { method: 'POST', keepalive: true, credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(this.state) }); } catch (e) {}
+      if (!this.sync || !this.dirty) return;
+      const body = JSON.stringify(this.state);
+      if (body.length > 60000) return this.push(); // keepalive requests are capped at 64 KB
+      this.dirty = false;
+      try { fetch('/api/progress', { method: 'POST', keepalive: true, credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body }); } catch (e) { this.dirty = true; }
     },
     isDone(id) { return (this.state.done[id] || 0) > 0; },
     setDone(id, on) { this.state.done[id] = on ? Date.now() : -Date.now(); this.touch(); },
@@ -449,8 +460,19 @@
     const q = new URLSearchParams(location.search);
     if (q.get('welcome') === '1') {
       history.replaceState(null, '', location.pathname);
-      if (!ME.acc.length) { try { ME = await getMe(true); } catch (e) {} }
-      toast(ME.acc.length ? 'You’re in. Welcome to the course.' : 'Payment received? Access can take a minute. Hit “Refresh my access”.', 5000);
+      // Just paid: Whop can take a few seconds to register the membership. Re-check until the
+      // course they bought is unlocked, then open it.
+      const bought = location.pathname.split('/')[2] || '';
+      const has = () => bought ? owns(bought) : ME.acc.length > 0;
+      if (!has()) {
+        toast('Unlocking your course…', 15000);
+        for (let i = 0; i < 8 && !has(); i++) {
+          await new Promise(r => setTimeout(r, i ? 2500 : 600));
+          try { ME = await getMe(true); } catch (e) {}
+        }
+        Object.keys(CACHE).forEach(k => delete CACHE[k]);
+      }
+      toast(has() ? 'You’re in. Welcome to the course.' : 'Payment received? Access can take a minute. Hit “Refresh my access”.', 5000);
     }
     route();
   })();

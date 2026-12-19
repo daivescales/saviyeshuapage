@@ -27,7 +27,7 @@ Everything runs on this site. The old `savinoclout-rizz-blueprint` app is no lon
 - **Session**: signed cookie `savi_s` (key = `SESSION_SECRET`, or derived from `WHOP_CLIENT_SECRET` if not set). `/api/me` re-checks Whop every 5 minutes, so purchases and cancellations apply without signing out.
 - **Access**: Personal Growth ($450) unlocks both courses. Social Confidence ($250) unlocks only itself.
 - **Protection**: `middleware.js` only serves `/vault/<course>/...` (course text, videos) to people who own that course, and sends signed-out visitors from `/learn` to `/signin`.
-- **Progress**: saved in the browser; also synced across devices when a Vercel Blob store is connected to the project (`BLOB_READ_WRITE_TOKEN`).
+- **Progress**: saved on the buyer's Whop membership as metadata (`savi_p0…`, `savi_pn`; every ticked lesson and last position, plus the newest notes that fit Whop's limits), in the browser, and in full in Vercel Blob when connected (`BLOB_READ_WRITE_TOKEN`). Failed saves retry. The Whop API key needs the `member:manage` permission.
 
 ## Editing the courses
 

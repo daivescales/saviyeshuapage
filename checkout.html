@@ -347,7 +347,10 @@ window.saviCheckoutComplete = (planId, receiptId) => {
   const q = new URLSearchParams({ course: slug });
   if (receiptId) q.set('receipt_id', receiptId);
   if (planId) q.set('plan_id', planId);
-  const dest = S.signInUrl(`/learn/${slug}?welcome=1`);
+  // Straight into the course they just bought. Already signed in → no second Whop sign in.
+  const course = `/learn/${slug}?welcome=1`;
+  let dest = S.signInUrl(course);
+  fetch('/api/me', { credentials: 'same-origin', cache: 'no-store' }).then(r => r.json()).then(d => { if (d && d.user) { dest = course; document.getElementById('okl').href = dest; } }).catch(() => {});
   document.getElementById('okl').href = dest;
   const r = document.getElementById('pn').getBoundingClientRect();
   ok.style.setProperty('--cx', `${r.left + r.width / 2}px`); ok.style.setProperty('--cy', `${r.top + r.height / 2}px`);
@@ -355,16 +358,17 @@ window.saviCheckoutComplete = (planId, receiptId) => {
   const m = document.getElementById('okm');
   setTimeout(() => m.style.transform = 'translateY(-26px)', 2300);
   setTimeout(() => m.style.transform = 'translateY(-52px)', 3700);
-  setTimeout(() => location.assign(dest), RM ? 600 : 4900);
+  setTimeout(() => location.assign(dest), RM ? 900 : 4900);
   setTimeout(() => document.getElementById('okf').classList.add('on'), 8000);
 };
 
 // Back from an off-site payment step (3D Secure, bank page): Whop adds ?payment=…&status=…
 {
   const q = new URLSearchParams(location.search), st = q.get('status');
-  if (q.has('paid') && st) {
+  if (q.has('paid')) {
     history.replaceState(null, '', location.pathname);
-    if (st === 'succeeded') window.saviCheckoutComplete(C.plan, q.get('payment'));
+    // Whop's own redirect after payment may come back with no status at all: that's a success too.
+    if (!st || st === 'succeeded' || st === 'success') window.saviCheckoutComplete(C.plan, q.get('payment') || q.get('payment_id') || q.get('receipt_id'));
     else { err.textContent = st === 'canceled' ? 'Payment was canceled. You can try again below.' : 'Payment did not go through. Try again or use another card.'; err.classList.add('on'); }
   }
 }
