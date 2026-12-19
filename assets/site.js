@@ -12,7 +12,7 @@ window.SAVI = {
       tag: 'The Read · live video breakdowns',
       line: 'Real approaches with live text showing every move as it happens. Read the room. Calibrate. Move with intention.',
       img: '/assets/course-social', alt: 'Social Confidence Masterclass: Talk, Connect, Dominate',
-      inc: ['10 real approaches broken down live, move by move', 'The Savi Effect: 8 episodes in his own words', 'The mistakes to avoid, called out on every clip', 'Progress that saves to your account', 'Lifetime access through Whop'],
+      inc: ['10 real approaches broken down live, move by move', 'The Savi Effect: 8 episodes in his own words', 'What to notice, and the mistakes to avoid, on every clip', 'Progress that saves to your account', 'Lifetime access through Whop'],
       stats: [['10', 'live breakdowns'], ['8', 'episodes'], ['18', 'lessons']]
     },
     'personal-growth': {

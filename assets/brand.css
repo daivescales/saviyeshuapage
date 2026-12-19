@@ -1,0 +1,50 @@
+/* Savi Yeshua: shared brand touches on every page.
+   Ankh mark beside the name, launch bar + code chip, floating hearts, toast. Red / black / white, pink only for hearts. */
+
+/* ankh beside the name in the nav and footer */
+.wm .ak{flex:none;width:12px;height:22px;margin-left:-3px;fill:var(--red,#d9101c);stroke:none;filter:drop-shadow(0 0 5px rgba(217,16,28,.45));transform-origin:50% 60%;animation:akg 4.2s ease-in-out infinite;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.wm:hover .ak{transform:scale(1.15) rotate(-6deg)}
+@keyframes akg{0%,100%{filter:drop-shadow(0 0 3px rgba(217,16,28,.3))}50%{filter:drop-shadow(0 0 9px rgba(217,16,28,.85))}}
+
+/* launch bar */
+.lbar{position:fixed;top:0;left:0;right:0;z-index:160;display:flex;align-items:center;justify-content:center;gap:12px;height:38px;padding:0 14px;background:#d9101c;color:#fff;font:500 13.5px/1 'Instrument Sans',system-ui,sans-serif;letter-spacing:.01em;white-space:nowrap;overflow:hidden}
+.lbar::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);transform:translateX(-100%);animation:lbsh 5.5s cubic-bezier(.65,0,.35,1) 1.2s infinite}
+@keyframes lbsh{0%{transform:translateX(-100%)}35%,100%{transform:translateX(100%)}}
+.lbar b{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+.lbar .lb-d{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:lbp 1.8s infinite}
+@keyframes lbp{70%{box-shadow:0 0 0 8px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.lbar .lb-cd{font-variant-numeric:tabular-nums;color:rgba(255,255,255,.85)}
+.lbar .lb-cd [data-cd]{color:#fff;font-weight:600}
+.lbar a{position:relative;z-index:1;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.5)}
+.lbar a:hover{text-decoration-color:#fff}
+html.lb-on .nav{top:50px}
+html.lb-on .mm{padding-top:146px}
+.lbar .lb-m{display:none}
+@media(max-width:760px){.lbar b,.lbar .lb-t,.lbar .lb-x{display:none}.lbar .lb-m{display:inline;font-weight:600}.lbar{gap:9px;font-size:12.5px}}
+@media(max-width:430px){.lbar a{display:none}}
+
+/* copyable code chip */
+.code{position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;padding:5px 10px 5px 11px;border:1.5px dashed rgba(255,255,255,.75);border-radius:8px;background:rgba(255,255,255,.12);color:#fff;font:700 12.5px/1 'Instrument Sans',system-ui,sans-serif;letter-spacing:.14em;cursor:pointer;transition:background-color .2s,border-color .2s,transform .2s}
+.code:hover{background:#fff;color:#d9101c;border-style:solid;border-color:#fff}
+.code:active{transform:scale(.96)}
+.code svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.code.lt{border-color:rgba(12,11,10,.35);background:#fff;color:#0c0b0a}
+.code.lt:hover{background:#0c0b0a;color:#fff;border-color:#0c0b0a}
+
+/* floating hearts */
+.hearts{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.hearts i{position:absolute;left:var(--x);bottom:-28px;width:var(--s);height:var(--s);color:var(--c);opacity:0;animation:hfl var(--d) linear var(--dl) infinite;will-change:transform,opacity}
+.hearts i svg{display:block;width:100%;height:100%;fill:currentColor;animation:hsw calc(var(--d)/3) ease-in-out infinite alternate}
+@keyframes hfl{0%{transform:translateY(0) rotate(var(--r));opacity:0}12%{opacity:var(--o)}80%{opacity:var(--o)}100%{transform:translateY(calc(var(--bh,800px)*-1)) rotate(calc(var(--r)*-1));opacity:0}}
+@keyframes hsw{from{transform:translateX(calc(var(--sw)*-1))}to{transform:translateX(var(--sw))}}
+[data-hearts]>*:not(.hearts){position:relative;z-index:1}
+
+/* heart burst + toast */
+.hb{position:fixed;z-index:400;width:14px;height:14px;margin:-7px 0 0 -7px;pointer-events:none;color:#ff4f86;animation:hb .9s cubic-bezier(.16,1,.3,1) forwards}
+.hb svg{width:100%;height:100%;fill:currentColor}
+@keyframes hb{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(1);opacity:0}}
+.svt{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:400;display:flex;align-items:center;gap:10px;padding:13px 18px;border-radius:99px;background:#0c0b0a;color:#fff;font:500 14.5px/1 'Instrument Sans',system-ui,sans-serif;box-shadow:0 20px 40px -18px rgba(0,0,0,.6);transform:translate(-50%,140%);opacity:0;transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .3s;pointer-events:none}
+.svt.on{transform:translate(-50%,0);opacity:1}
+.svt svg{width:16px;height:16px;fill:#ff4f86}
+
+@media (prefers-reduced-motion:reduce){.wm .ak,.lbar::after,.lbar .lb-d,.hearts i,.hearts i svg{animation:none!important}.hearts{display:none}}

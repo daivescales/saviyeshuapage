@@ -6,14 +6,14 @@
 <title>Checkout · Savi Yeshua</title>
 <meta name="description" content="Secure checkout. Instant, lifetime access.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#140f16">
+<meta name="theme-color" content="#0c0b0a">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Savi Yeshua"><meta property="og:title" content="Savi Yeshua"><meta property="og:image" content="https://saviyeshuapage.vercel.app/assets/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://saviyeshuapage.vercel.app/assets/og.jpg">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.whop.com"><link rel="preconnect" href="https://whop.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
 .wrap{position:relative;z-index:4;max-width:1180px;margin:0 auto;padding:clamp(108px,13vh,132px) clamp(18px,4vw,40px) 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(28px,4.5vw,64px);align-items:start}
@@ -62,7 +62,7 @@
 .qt p small{display:block;margin-top:4px;font-size:13px;color:rgba(255,255,255,.55)}
 
 /* right: the panel */
-.pn{position:sticky;top:96px;border-radius:30px;background:var(--card);box-shadow:0 0 0 1px var(--ln),0 30px 60px -44px rgba(20,15,22,.4);overflow:hidden}
+.pn{position:sticky;top:96px;border-radius:30px;background:var(--card);box-shadow:0 0 0 1px var(--ln),0 30px 60px -44px rgba(12,11,10,.4);overflow:hidden}
 @media(max-width:940px){.pn{position:relative;top:0}}
 .pn .hd{position:relative;padding:22px 24px 20px;background:var(--ink);color:#fff}
 .pn .hd .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
@@ -127,7 +127,7 @@
 .alt{margin-top:16px;text-align:center;font-size:13.5px;color:var(--mut)}
 .alt a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .alt a:hover{color:var(--red)}
-.err{display:none;margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(229,48,107,.08);color:var(--red2);font-size:14px;font-weight:500}
+.err{display:none;margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(217,16,28,.08);color:var(--red2);font-size:14px;font-weight:500}
 .err.on{display:block}
 
 /* switcher (other course) */
@@ -170,15 +170,23 @@
 .ok .fb{margin-top:26px;font-size:13.5px;color:rgba(255,255,255,.5);opacity:0;transition:opacity .6s}
 .ok .fb.on{opacity:1}
 .ok .fb a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.lnc{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px;padding:14px 16px;border-radius:16px;background:#fff3f4;box-shadow:inset 0 0 0 1.5px rgba(217,16,28,.28)}
+.lnc b{display:block;font:700 13px/1.2 var(--s);letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.lnc span{display:block;margin-top:5px;font-size:14px;line-height:1.45;color:var(--mut)}
+.lnc strong{color:var(--ink)}
+.lnc small{display:block;margin-top:6px;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.lnc small span{display:inline;margin:0;color:var(--ink);font-weight:600}
+.code.rd{flex:none;border:0;background:var(--red);color:#fff;padding:10px 13px}.code.rd:hover{background:var(--ink);color:#fff}
+.lpn{display:block;font-style:normal;font-weight:600;color:var(--red)}
+html.lb-on .wrap{padding-top:calc(clamp(108px,13vh,132px) + 36px)}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 <script type="module" src="/assets/ankh3d.js"></script>
-<link rel="stylesheet" href="/assets/fx.css">
-<script src="/assets/fx.js" defer></script>
+<link rel="stylesheet" href="/assets/brand.css">
 </head>
-<body>
+<body data-launch>
 <header class="nav">
-<a class="wm" href="/"><span class="mk" aria-hidden="true"><i></i></span><span class="nm">Savi <em>Yeshua</em></span></a>
+<a class="wm" href="/"><img src="/assets/savi-sm.jpg" alt=""><span>Savi Yeshua</span><svg class="ak" viewBox="0 0 100 180" aria-hidden="true"><path fill-rule="evenodd" d="M44.5 77C31 64 22 49 22 34 22 16 34.5 4 50 4s28 12 28 30c0 15-9 30-22.5 43C67 76 79 73 90 67.5 87.5 78 87.5 87 90 100.5 79 95 67 92 56 91.5 56.5 122 59.5 152 68 176H32C40.5 152 43.5 122 44 91.5 33 92 21 95 10 100.5 12.5 87 12.5 78 10 67.5 21 73 33 76 44.5 77ZM50 15.5C41.5 15.5 35 22.5 35 34.5 35 46.5 41.5 58 50 68.5 58.5 58 65 46.5 65 34.5 65 22.5 58.5 15.5 50 15.5Z"/></svg></a>
 <div class="r"><a class="lk hide" href="/#access">Courses</a><a class="btn" href="/signin">Sign in</a></div>
 </header>
 
@@ -196,6 +204,7 @@
 </div>
 </div>
 
+<script src="/assets/brand.js"></script>
 <script src="/assets/site.js"></script>
 <script src="/assets/ankh.js" defer></script>
 <script>
@@ -207,6 +216,7 @@ const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const parts = location.pathname.replace(/\/+$/, '').split('/');
 const slug = new URLSearchParams(location.search).get('c') || (parts[1] === 'checkout' ? parts[2] : '') || '';
 const C = S.COURSES[slug];
+const LA = window.SAVI_LAUNCH || { active: false };
 const app = document.getElementById('app');
 const ankh = `<svg viewBox="0 0 100 180" aria-hidden="true">${window.SAVI_ANKH || ''}</svg>`;
 const ck = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
@@ -233,7 +243,7 @@ app.innerHTML = `
   <h1 class="h1"><span class="ln"><span>${C.title.split(' ')[0]}</span></span><span class="ln"><span><em>${C.title.split(' ').slice(1).join(' ')}.</em></span></span></h1>
   <p class="line rv">${C.line}</p>
   <div class="th rv" id="th">${C.badge ? `<span class="bd">${C.badge}</span>` : ''}${pic(C)}</div>
-  <div class="pr rv"><b><sup>$</sup><span id="pv">0</span></b><span><strong>One-time payment</strong>Lifetime access. No subscription.</span></div>
+  <div class="pr rv"><b><sup>$</sup><span id="pv">0</span></b><span><strong>One-time payment</strong>${LA.active ? `<em class="lpn">$${LA.price(C.price)} with code ${LA.code}</em>` : 'Lifetime access. No subscription.'}</span></div>
 </section>
 <section class="cb">
   <ul class="inc" id="inc">${C.inc.map(t => `<li><i>${ck}</i><span>${t}</span></li>`).join('')}</ul>
@@ -248,6 +258,7 @@ app.innerHTML = `
     <ol class="stp" id="stp"><li class="on"><i>1</i>Agree</li><li><i>2</i>Pay</li><li><i>3</i>Unlock</li></ol>
   </div>
   <div class="bd2">
+    ${LA.active ? `<div class="lnc"><div><b>Launch offer · ${LA.pct}% off</b><span>Pay <strong>$${LA.price(C.price)}</strong> instead of $${C.price}. Copy the code and enter it in the promo code field of the checkout below.</span><small>Ends in <span data-cd></span></small></div><button class="code rd" type="button" data-code></button></div>` : ''}
     <label class="cs" id="cs">
       <input type="checkbox" id="agree">
       <span class="box">${ck}</span>
