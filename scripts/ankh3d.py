@@ -1,9 +1,7 @@
-"""Builds the 3D silver ankh for the landing page in Blender and exports assets/ankh.glb
-(plus a rendered still, assets/ankh-3d.webp, used before WebGL loads or when it can't).
+"""Builds the 3D silver ankh in Blender and exports assets/ankh.glb (the small ankhs floating in the
+background of every page, drawn by assets/ankh3d.js).
 
 Run:  /Applications/Blender.app/Contents/MacOS/Blender -b -P scripts/ankh3d.py
-Then crop the still to WebP:
-      python3 -c "from PIL import Image as I;i=I.open('assets/ankh-3d.png');b=i.getbbox();i.crop((b[0]-8,b[1]-8,b[2]+8,b[3]+8)).save('assets/ankh-3d.webp',quality=88,method=6)" && rm assets/ankh-3d.png
 
 Shape: drawn as a 2D outline in a 100 x 180 box (y down, like the SVG mark), then extruded with a
 rounded bevel so the edges catch light. Tweak the outline or the THICK / ROUND values and re-run.
@@ -12,7 +10,6 @@ import bpy, math, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_GLB = os.path.join(ROOT, 'assets', 'ankh.glb')
-OUT_PNG = os.path.join(ROOT, 'assets', 'ankh-3d.png')
 
 THICK = 0.06   # half the body thickness before the bevel (scene units; the ankh is 1.8 tall)
 ROUND = 0.045   # bevel radius: how rounded the edges are
@@ -127,40 +124,3 @@ bpy.ops.export_scene.gltf(filepath=OUT_GLB, export_format='GLB', use_selection=F
                           export_draco_mesh_compression_enable=True, export_draco_mesh_compression_level=10,
                           export_draco_position_quantization=14, export_draco_normal_quantization=12)
 print('wrote', OUT_GLB, os.path.getsize(OUT_GLB), 'bytes')
-
-# --- still render (fallback + check)
-if '--no-render' not in sys.argv:
-    ob.rotation_euler = (math.radians(-90), math.radians(-28), 0)  # back to the render's frame, turned a little
-    cam_d = bpy.data.cameras.new('Cam'); cam_d.lens = 85
-    cam = bpy.data.objects.new('Cam', cam_d); scene.collection.objects.link(cam)
-    cam.location = (0, 0.0, 4.9); scene.camera = cam
-    # studio lighting: big soft key, rim lights, gradient world for reflections
-    def area(name, loc, rot, size, power):
-        l = bpy.data.lights.new(name, 'AREA'); l.size = size; l.energy = power
-        o = bpy.data.objects.new(name, l); o.location = loc; o.rotation_euler = rot
-        scene.collection.objects.link(o)
-    area('Key', (2.5, 2.5, 4), (math.radians(-35), math.radians(30), 0), 4, 900)
-    area('RimL', (-3.5, 1, -1.5), (0, math.radians(-115), 0), 3, 700)
-    area('RimR', (3.5, -1, -1), (0, math.radians(115), 0), 2, 500)
-    area('Top', (0, 4, 1), (math.radians(-80), 0, 0), 3, 300)
-    w = bpy.data.worlds.new('W'); scene.world = w; w.use_nodes = True
-    nt = w.node_tree; bg = nt.nodes['Background']
-    grad = nt.nodes.new('ShaderNodeTexGradient'); tc = nt.nodes.new('ShaderNodeTexCoord')
-    sep = nt.nodes.new('ShaderNodeSeparateXYZ'); ramp = nt.nodes.new('ShaderNodeValToRGB')
-    nt.links.new(tc.outputs['Generated'], sep.inputs[0])
-    nt.links.new(sep.outputs['Z'], ramp.inputs['Fac'])
-    ramp.color_ramp.elements[0].color = (0.05, 0.05, 0.055, 1)
-    ramp.color_ramp.elements[1].color = (0.95, 0.95, 0.97, 1)
-    nt.links.new(ramp.outputs['Color'], bg.inputs['Color'])
-    bg.inputs['Strength'].default_value = 0.8
-    scene.render.engine = 'CYCLES'
-    scene.cycles.samples = 96
-    scene.cycles.use_denoising = True
-    scene.render.film_transparent = True
-    scene.render.resolution_x, scene.render.resolution_y = 520, 860
-    scene.render.image_settings.file_format = 'PNG'
-    scene.render.image_settings.color_mode = 'RGBA'
-    scene.view_settings.view_transform = 'AgX' if 'AgX' in [v.identifier for v in scene.view_settings.bl_rna.properties['view_transform'].enum_items] else 'Filmic'
-    scene.render.filepath = OUT_PNG
-    bpy.ops.render.render(write_still=True)
-    print('wrote', OUT_PNG)

@@ -13,7 +13,7 @@ Savi Yeshua's site. Static pages on Vercel, no build step.
 | `/terms`, `/privacy`, `/refunds` | `terms.html`, `privacy.html`, `refunds.html` | Legal pages (all sales final). Styles in `assets/legal.css`. |
 
 Whop plan ids, the course app URL and the refund consent text live in `assets/site.js` (`window.SAVI`).
-The ankh mark and the Discord mark live in the sprite in `assets/ankh.js`, which also draws a few faint ankhs in the page margins (add `data-ankh="off"` on `<body>` to turn those off for a page). The free Discord link is `SAVI.DISCORD` in `assets/site.js`; any link with `data-discord` picks it up.
+The ankh mark and the Discord mark live in the sprite in `assets/ankh.js`, while a few small, faint 3D silver ankhs float in the background of every page (`assets/ankh3d.js`, model `assets/ankh.glb` from `scripts/ankh3d.py`; each page needs the three.js importmap in its head; add `data-ankh="off"` on `<body>` to turn them off for a page). The free Discord link is `SAVI.DISCORD` in `assets/site.js`; any link with `data-discord` picks it up.
 
 Hero shows reel 1 (muted loop) instead of a big portrait; nav/avatar photo is `assets/savi-sm.jpg`. The "Who is Savi" section (`#about`) is the dedicated bio and credentials block. No smooth-scroll library and no cursor effects; motion is limited to the intro, a one-time fade-in per block and the marquee. The intro plays once per tab session; add `?intro` to the URL to replay it.
 

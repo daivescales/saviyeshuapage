@@ -1,9 +1,9 @@
 /* Savi Yeshua — ankh brand layer.
-   Adds the <symbol id="ankh"> sprite and a few very faint ankhs that drift in the page margins.
+   Adds the <symbol id="ankh"> sprite (the flat mark used in the UI).
+   The floating background ankhs are 3D: see assets/ankh3d.js.
    The ankh is a solid mark (flared arms, tapered stem, open loop). pathLength=1 so callers can
    draw it with stroke-dasharray:1 / stroke-dashoffset:1 and then fade the fill in.
-   Include on every page: <script src="/assets/ankh.js" defer></script>
-   Opt out of the floating ankhs on a page with <body data-ankh="off">. */
+   Include on every page: <script src="/assets/ankh.js" defer></script> */
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
   const PATHS =
@@ -20,29 +20,4 @@
     document.body.prepend(sp);
   }
 
-  if (document.body.dataset.ankh === 'off') return;
-  const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const small = innerWidth < 700;
-
-  const css = document.createElement('style');
-  css.textContent = `
-.ankf{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict}
-.ankf svg{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:calc(var(--s)*1.8);fill:var(--c);opacity:0;
-  transform:rotate(var(--r));animation:ankIn 2s cubic-bezier(.16,1,.3,1) var(--d) forwards,ankDrift var(--t) ease-in-out var(--d) infinite alternate}
-@keyframes ankIn{to{opacity:var(--o)}}
-@keyframes ankDrift{to{transform:translate3d(0,-18px,0) rotate(calc(var(--r) + 5deg))}}
-@media (prefers-reduced-motion:reduce){.ankf svg{animation:ankIn .01s forwards}}
-@media print{.ankf{display:none}}`;
-  document.head.appendChild(css);
-
-  // A handful, kept to the outer edges so they never sit behind text.
-  const SPOTS = small
-    ? [[86, 18, 26, 1, 10], [5, 78, 28, 0, -8]]
-    : [[3, 16, 44, 0, -12], [92, 30, 38, 1, 10], [5, 76, 40, 1, 8]];
-  const layer = document.createElement('div');
-  layer.className = 'ankf';
-  layer.setAttribute('aria-hidden', 'true');
-  layer.innerHTML = SPOTS.map(([x, y, s, red, r], i) =>
-    `<svg viewBox="0 0 100 180" style="--x:${x}%;--y:${y}%;--s:${s}px;--c:${red ? '#d9101c' : '#0b0b0b'};--o:${red ? .09 : .06};--r:${r}deg;--t:${16 + i * 3}s;--d:${RM ? 0 : .3 + i * .25}s"><use href="#ankh"/></svg>`).join('');
-  document.body.appendChild(layer);
 })();
