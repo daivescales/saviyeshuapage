@@ -80,8 +80,10 @@
 
     /* a few floating hearts: <section data-hearts="8"> (brand detail, used sparingly; the number is a maximum).
        Hearts only rise in the empty vertical lanes of a section: every line of text, image, button and card is
-       measured, and a heart goes only where nothing sits anywhere above or below it. No room (phones) = no hearts. */
-    if (!RM) document.querySelectorAll('[data-hearts]').forEach(function (box) {
+       measured, and a heart goes only where nothing sits anywhere above or below it. No room (phones) = no hearts.
+       Each section also reserves one lane spot for a faint 3D ankh (box.saviAnkh, drawn by assets/ankh3d.js, which
+       listens for 'savi:lanes'); hearts keep out of that spot. */
+    document.querySelectorAll('[data-hearts]').forEach(function (box, bi) {
       var max = +box.getAttribute('data-hearts') || 6, layer = document.createElement('div'), r = function (a, b) { return a + Math.random() * (b - a); };
       var cols = (box.getAttribute('data-hearts-c') || '#ff5c8a,#ff8fb1,#e8344f').split(',');
       var PAD = 30, MIN = 34, hearts = [];
@@ -117,9 +119,30 @@
 
       var place = function () {
         layer.style.setProperty('--bh', (box.offsetHeight + 60) + 'px');
-        var free = lanes(), total = free.reduce(function (t, f) { return t + f[1] - f[0]; }, 0);
+        var free = lanes(), W = box.offsetWidth;
+        // the ankh: alternate sides from section to section, in the widest lane on that side
+        var side = bi % 2 ? free.filter(function (f) { return f[0] + f[1] > W; }) : free.filter(function (f) { return f[0] + f[1] <= W; });
+        var lane = (side.length ? side : free).reduce(function (a, f) { return !a || f[1] - f[0] > a[1] - a[0] ? f : a; }, null);
+        box.saviAnkh = null;
+        if (lane) {
+          var lw = lane[1] - lane[0], px = Math.min(58, (lw - 24) / .7);
+          if (px >= 30) {
+            var cx = side.length && !(bi % 2) ? lane[0] + Math.min(lw / 2, 24 + px * .35) : side.length ? lane[1] - Math.min(lw / 2, 24 + px * .35) : (lane[0] + lane[1]) / 2;
+            box.saviAnkh = { x: cx, y: [.32, .62, .42, .7][bi % 4], px: px };
+            var half = px * .35 + 16, cut = [];
+            free.forEach(function (f) {
+              if (f !== lane) { cut.push(f); return; }
+              if (cx - half - f[0] >= MIN) cut.push([f[0], cx - half]);
+              if (f[1] - cx - half >= MIN) cut.push([cx + half, f[1]]);
+            });
+            free = cut;
+          }
+        }
+        document.dispatchEvent(new CustomEvent('savi:lanes'));
+        if (RM) return;
+        var total = free.reduce(function (t, f) { return t + f[1] - f[0]; }, 0);
         // roughly one heart per 90px of open lane, never more than the section asks for
-        var n = Math.min(max, Math.floor(total / 90) + (total >= MIN ? 1 : 0));
+        var n = total ? Math.min(max, Math.floor(total / 90) + 1) : 0;
         while (hearts.length < n) {
           var h = document.createElement('i'), d = r(18, 30), i = hearts.length;
           h.style.cssText = '--s:' + r(11, 16).toFixed(0) + 'px;--d:' + d.toFixed(1) + 's;--dl:-' + r(0, d).toFixed(1) + 's;--o:' + r(.22, .38).toFixed(2) + ';--sw:' + r(4, 9).toFixed(0) + 'px;--r:' + r(-10, 10).toFixed(0) + 'deg;--c:' + cols[i % cols.length];

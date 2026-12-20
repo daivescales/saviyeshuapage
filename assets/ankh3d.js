@@ -1,7 +1,7 @@
 /* Savi Yeshua — small 3D silver ankhs floating faintly in the background of every page.
    Model: assets/ankh.glb, built in Blender by scripts/ankh3d.py (Draco compressed).
-   One fixed, click-through canvas. A few small ankhs sit mostly toward the page edges, spin slowly,
-   bob, and drift at different speeds as you scroll (so they feel spread across the whole page).
+   One fixed, click-through canvas. One small ankh per <section data-hearts>, in an empty lane beside the copy
+   (brand.js measures the lanes), spinning slowly and bobbing a little; it scrolls with its section.
    three.js loads from jsDelivr after the page has finished loading, so it never slows the page.
    Needs the three.js importmap in the page head. Skipped with <body data-ankh="off">, without
    WebGL, and when printing. Reduced motion: drawn once, still. */
@@ -29,7 +29,7 @@
   const css = document.createElement('style');
   css.textContent = `
 .ak3bg{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0;transition:opacity 2.4s ease}
-.ak3bg.on{opacity:.4}
+.ak3bg.on{opacity:.5}
 @media print{.ak3bg{display:none}}`;
   document.head.appendChild(css);
   const cv = document.createElement('canvas');
@@ -87,22 +87,29 @@
   model.position.sub(mid3);
   const unit = new THREE.Group(); unit.add(model); unit.scale.setScalar(1 / size.y);
 
-  // [x across the screen 0..1, y down the page 0..1, height in px, scroll drift, spin speed]
-  // Kept mostly to the edges so they never sit right behind the copy.
-  const narrow = innerWidth < 700;
-  const SPOTS = narrow ? [
-    [0.10, 0.14, 30, 0.10, 0.5], [0.90, 0.40, 26, 0.16, -0.6], [0.08, 0.70, 24, 0.07, 0.4], [0.88, 0.92, 32, 0.12, -0.45]
-  ] : [
-    [0.05, 0.18, 54, 0.10, 0.45], [0.95, 0.30, 42, 0.16, -0.55], [0.17, 0.58, 28, 0.06, 0.6],
-    [0.93, 0.70, 50, 0.12, -0.4], [0.04, 0.90, 36, 0.18, 0.5], [0.80, 0.06, 26, 0.08, -0.65]
-  ];
-  const items = SPOTS.map(([x, y, px, drift, spin], i) => {
+  // Where they go: each <section data-hearts> reserves one empty lane spot (box.saviAnkh, worked out in
+  // assets/brand.js from the real text, images and cards), so an ankh never sits over or behind any copy.
+  // No room beside the copy (phones) = no ankh in that section.
+  const pool = [];
+  const meshFor = i => {
+    if (pool[i]) return pool[i];
     const tilt = new THREE.Group(), spinG = new THREE.Group();
     spinG.add(unit.clone()); tilt.add(spinG); scene.add(tilt);
     spinG.rotation.y = i * 1.7;
-    tilt.rotation.z = (i % 2 ? 1 : -1) * (0.12 + (i % 3) * 0.06);
-    return { x, y, px, drift, spin, tilt, spinG, ph: i * 1.3 };
-  });
+    tilt.rotation.z = (i % 2 ? 1 : -1) * 0.14;
+    return (pool[i] = { tilt, spinG, spin: (i % 2 ? -1 : 1) * (0.42 + (i % 3) * 0.08), ph: i * 1.3 });
+  };
+  let items = [];
+  const collect = () => {
+    items = [];
+    document.querySelectorAll('[data-hearts]').forEach(box => {
+      const a = box.saviAnkh; if (!a) return;
+      const r = box.getBoundingClientRect();
+      items.push(Object.assign(meshFor(items.length), {
+        dx: r.left + scrollX + a.x, dy: r.top + scrollY + a.y * r.height, px: a.px }));
+    });
+    pool.forEach((m, i) => { m.tilt.visible = i < items.length; });
+  };
 
   let W = 0, H = 0, vh = 1;
   const fit = () => {
@@ -110,18 +117,14 @@
     renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix();
     vh = 2 * cam.position.z * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)); // world units across the screen height
   };
-  addEventListener('resize', () => { fit(); if (RM) draw(0); }, { passive: true });
-  fit();
+  fit(); collect();
+  document.addEventListener('savi:lanes', () => { collect(); if (RM) draw(0); });
+  addEventListener('resize', () => { fit(); collect(); if (RM) draw(0); }, { passive: true });
 
-  let mx = 0, tx = 0;
-  if (!RM) addEventListener('pointermove', e => { tx = e.clientX / innerWidth - 0.5; }, { passive: true });
-
-  const span = 1.3; // ankhs wrap around a band a little taller than the screen
   const place = (it, t) => {
     const u = vh / H; // world units per css px
-    let yy = (it.y - (scrollY * it.drift) / H + (RM ? 0 : Math.sin(t * 0.5 + it.ph) * 0.012)) % span;
-    if (yy < -0.15) yy += span;
-    it.tilt.position.set((it.x - 0.5) * vh * cam.aspect + mx * it.px * u * 0.4, -(yy - 0.5) * vh, 0);
+    const sx = it.dx - scrollX, sy = it.dy - scrollY + (RM ? 0 : Math.sin(t * 0.5 + it.ph) * 8);
+    it.tilt.position.set((sx / W - 0.5) * vh * cam.aspect, -(sy / H - 0.5) * vh, 0);
     it.tilt.scale.setScalar(it.px * u);
   };
   const draw = t => {
@@ -135,7 +138,6 @@
   const loop = now => {
     raf = 0;
     const dt = Math.min((now - last) / 1000, 0.05); last = now; t += dt;
-    mx += (tx - mx) * Math.min(1, dt * 2);
     for (const it of items) {
       it.spinG.rotation.y += dt * it.spin;
       it.tilt.rotation.x = Math.sin(t * 0.4 + it.ph) * 0.12;
