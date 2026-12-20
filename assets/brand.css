@@ -75,3 +75,9 @@ html.lb-on .nav.pill{top:46px}
 .btn:hover .ar{transform:translateX(4px)}
 
 @media (prefers-reduced-motion:reduce){.nav.pill{animation:none}.btn.sh::before{display:none}}
+
+/* touch screens: give small text links and the code chip a finger-sized tap area (nothing moves visually) */
+@media (pointer:coarse){
+  .code,.mini a,footer nav a,.back,.crumb,.pcl,.pcm button,.nav .lg{position:relative}
+  .code::after,.mini a::after,footer nav a::after,.back::after,.crumb::after,.pcl::after,.pcm button::after,.nav .lg::after{content:'';position:absolute;inset:-9px -6px}
+}

@@ -73,7 +73,7 @@ html.js .rv[data-split]{opacity:1;transform:none}
 .prog{position:fixed;top:0;left:0;right:0;z-index:170;height:3px;background:linear-gradient(90deg,var(--red),var(--pk));transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
 
 /* nav (pill styles live in brand.css) */
-.mb{display:none;position:relative;width:42px;height:42px;border:0;border-radius:99px;background:rgba(255,255,255,.08);cursor:pointer}
+.mb{display:none;position:relative;flex:none;width:42px;height:42px;border:0;border-radius:99px;background:rgba(255,255,255,.08);cursor:pointer}
 .mb i{position:absolute;left:12px;right:12px;height:1.8px;border-radius:2px;transition:transform .35s var(--e),top .35s var(--e)}
 .mb i:first-child{top:16px}.mb i+i{top:24px}
 .mo .mb i:first-child{top:20px;transform:rotate(45deg)}.mo .mb i+i{top:20px;transform:rotate(-45deg)}
@@ -116,6 +116,8 @@ html.lb-on .hero{padding-top:calc(var(--nh) + 36px + clamp(40px,7vh,84px))}
 .whp{flex:none;width:18px;height:18px;border-radius:5px;box-shadow:0 2px 6px -2px rgba(250,70,22,.55)}
 .wn{color:var(--ink);font-weight:600}
 .hv{position:relative;justify-self:center;width:min(100%,320px);perspective:1000px}
+/* laptops with short screens: keep the headline and the buttons above the fold */
+@media(min-width:901px){.h1{font-size:clamp(46px,min(6.8vw,10.4vh),94px);max-width:14ch}.hero{padding-top:calc(var(--nh) + clamp(28px,5vh,84px))}html.lb-on .hero{padding-top:calc(var(--nh) + 36px + clamp(28px,5vh,84px))}.q{margin:clamp(18px,3vh,28px) 0 clamp(22px,3.6vh,34px)}.hv{width:min(100%,320px,46vh)}}
 .hv .fl{animation:flt 6s ease-in-out infinite}
 @keyframes flt{50%{transform:translateY(-12px)}}
 .hv .fr{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;border:0;border-radius:22px;overflow:hidden;background:#1c1a18 center/cover;cursor:pointer;box-shadow:0 50px 90px -40px rgba(12,11,10,.7),0 0 0 6px #fff,0 0 0 7px var(--ln);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(2deg);transition:transform .6s var(--e)}

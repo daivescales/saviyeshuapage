@@ -335,6 +335,7 @@ a.cc:hover .im img{transform:scale(1.04)}
 
 /* the page */
 .bkw{grid-template-columns:270px minmax(0,1fr)}
+@media(max-width:1000px){.bkw{grid-template-columns:1fr}}
 .bkw .toc{background:var(--paper)}
 .bkw .toc a{font-family:var(--bs);font-size:15px}
 .bkw .toc a.on{background:var(--ink);background-image:linear-gradient(115deg,#1c1a18,#0c0b0a)}

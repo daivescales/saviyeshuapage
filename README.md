@@ -10,6 +10,7 @@ Savi Yeshua's site. Static pages on Vercel, no build step.
 | `/signin` | `signin.html` | "Continue with Whop" → `/api/auth/login` → Whop → `/api/auth/callback/whop` → `/learn` |
 | `/signout`, `/signout?done=1` | `signout.html` | `/api/auth/logout` clears the session, then shows the goodbye screen |
 | `/learn`, `/learn/<course>`, `/learn/<course>/<lesson>` | `learn.html` + `assets/learn.js/.css` | Members area: dashboard, course pages, a video player with moment-by-moment notes, a bottom bar on phones (Lessons · Back · Next), a short first-visit guide on each kind of page, and Personal Growth laid out as a book (cover, contents, page-turn reader) |
+| any missing URL | `404.html` | Branded "page not found" screen (Vercel serves it automatically) |
 | `/terms`, `/privacy`, `/refunds` | `terms.html`, `privacy.html`, `refunds.html` | Legal pages (all sales final). Styles in `assets/legal.css`. |
 
 Whop plan ids, the course app URL and the refund consent text live in `assets/site.js` (`window.SAVI`).
