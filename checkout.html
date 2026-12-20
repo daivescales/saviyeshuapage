@@ -4,229 +4,158 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Checkout · Savi Yeshua</title>
-<meta name="description" content="Secure checkout. Instant, lifetime access.">
+<meta name="description" content="Secure checkout. Instant access.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0c0b0a">
+<meta name="theme-color" content="#f5f0e7">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Savi Yeshua"><meta property="og:title" content="Savi Yeshua"><meta property="og:image" content="https://saviyeshuapage.vercel.app/assets/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://saviyeshuapage.vercel.app/assets/og.jpg">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.whop.com"><link rel="preconnect" href="https://whop.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/brand.css">
 <style>
-.wrap{position:relative;z-index:4;max-width:1180px;margin:0 auto;padding:clamp(108px,13vh,132px) clamp(18px,4vw,40px) 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(28px,4.5vw,64px);align-items:start}
-.wrap>.ca{grid-area:a}.wrap>.cb{grid-area:b}.wrap>.pn{grid-area:p}
-.wrap{grid-template-areas:'a p' 'b p';grid-template-rows:auto 1fr;row-gap:0}
-@media(max-width:940px){.wrap{grid-template-columns:1fr;grid-template-areas:'a' 'p' 'b';row-gap:34px}}
+.wrap{max-width:1120px;margin:0 auto;padding:calc(var(--nh) + clamp(28px,5vh,56px)) clamp(18px,4vw,40px) 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(28px,5vw,72px);align-items:start}
+html.lb-on .wrap{padding-top:calc(var(--nh) + 36px + clamp(28px,5vh,56px))}
+@media(max-width:920px){.wrap{grid-template-columns:1fr}}
 
 /* left: the course */
-.back{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--mut);margin-bottom:22px;transition:color .2s,gap .3s var(--e)}
-.back:hover{color:var(--ink);gap:12px}
-.h1{font:800 clamp(42px,5.4vw,76px)/.95 var(--d);letter-spacing:-.045em;margin-bottom:16px}
-.h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
-.h1 .ln span{display:block;transform:translateY(105%);transition:transform 1.1s var(--e)}
-.go .h1 .ln span{transform:none}
-.go .h1 .ln+.ln span{transition-delay:.1s}
-.h1 em{font-style:normal;color:var(--red)}
-.line{color:var(--mut);font-size:clamp(16.5px,1.4vw,18.5px);max-width:520px}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--mut);margin-bottom:20px}
+.back:hover{color:var(--ink)}
+.ca h1{font:800 clamp(36px,4.6vw,58px)/1 var(--d);letter-spacing:-.045em;margin-bottom:12px}
+.ca .line{color:var(--mut);font-size:17px;max-width:540px}
+.th{position:relative;margin:26px 0 30px;border-radius:16px;overflow:hidden;background:var(--ink);aspect-ratio:16/9}
+.th img{width:100%;height:100%;object-fit:cover}
+.th .bd{position:absolute;top:12px;left:12px;padding:7px 11px;border-radius:8px;background:#fff;font:600 13px/1 var(--s)}
+.sh{font:700 20px/1.2 var(--d);letter-spacing:-.02em;margin-bottom:6px}
+.qt{display:flex;gap:14px;align-items:flex-start;margin-top:30px;padding-top:24px;border-top:1px solid var(--ln)}
+.qt img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.qt p{font-size:15.5px;line-height:1.55;color:var(--ink2)}
+.qt p small{display:block;margin-top:6px;font-size:13.5px;color:var(--mut)}
+@media(max-width:920px){.ca .feats{display:none}.ca .qt{display:none}.th{margin-bottom:0}}
+.more{display:none;margin-top:6px}
+@media(max-width:920px){.more{display:block}.more summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:600;font-size:15px;border-top:1px solid var(--ln);display:flex;justify-content:space-between}.more summary::-webkit-details-marker{display:none}.more summary::after{content:'+';font-size:20px;line-height:1;color:var(--mut)}.more[open] summary::after{content:'–'}}
 
-.th{position:relative;margin:30px 0 26px;border-radius:24px;overflow:hidden;background:var(--ink);aspect-ratio:16/9;box-shadow:0 0 0 1px var(--ln)}
-.th img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.6s var(--e)}
-.go .th img{transform:scale(1)}
-.th .bd{position:absolute;z-index:2;top:14px;left:14px;padding:8px 12px;border-radius:99px;background:var(--ink);color:#fff;font:600 12px/1 var(--s);letter-spacing:.06em;text-transform:uppercase}
-
-.pr{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-.pr b{font:800 clamp(64px,7vw,96px)/.82 var(--d);letter-spacing:-.055em;font-variant-numeric:tabular-nums}
-.pr b sup{font-size:.4em;vertical-align:top;position:relative;top:.16em;margin-right:3px}
-.pr>span{padding-bottom:6px;color:var(--mut);font-size:14.5px;line-height:1.35}
-.pr>span strong{display:block;color:var(--ink);font-weight:600}
-
-.inc{margin-bottom:26px}
-.sh{font:800 clamp(26px,2.6vw,34px)/1 var(--d);letter-spacing:-.04em;margin:6px 0 16px}
-.sh em{font-style:normal;color:var(--red)}
-.inc li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--ln)}
-.inc li:last-child{border-bottom:1px solid var(--ln)}
-.inc i{flex:none;display:grid;place-items:center;width:24px;height:24px;margin-top:1px;border-radius:50%;background:var(--ink);transform:scale(0);transition:transform .6s var(--e)}
-.inc li.in i{transform:none}
-.inc i svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .5s var(--e) .25s}
-.inc li.in i svg{stroke-dashoffset:0}
-
-.sts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:26px}
-.sts div{padding:16px;border-radius:18px;background:var(--card);box-shadow:0 0 0 1px var(--ln)}
-.sts b{display:block;font:800 30px/1 var(--d);letter-spacing:-.04em}
-.sts span{font-size:13px;color:var(--mut)}
-
-.qt{display:flex;gap:14px;align-items:center;padding:18px 20px;border-radius:20px;background:var(--ink);color:#fff}
-.qt img{width:48px;height:48px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--red)}
-.qt p{font:500 16px/1.45 var(--s)}
-.qt p small{display:block;margin-top:4px;font-size:13px;color:rgba(255,255,255,.55)}
-
-/* right: the panel */
-.pn{position:sticky;top:96px;border-radius:30px;background:var(--card);box-shadow:0 0 0 1px var(--ln),0 30px 60px -44px rgba(12,11,10,.4);overflow:hidden}
-@media(max-width:940px){.pn{position:relative;top:0}}
-.pn .hd{position:relative;padding:22px 24px 20px;background:var(--ink);color:#fff}
-.pn .hd .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
-.pn .hd h2{font:700 22px/1 var(--d);letter-spacing:-.03em}
-.lock{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:rgba(255,255,255,.7)}
-.lock svg{width:13px;height:13px;fill:none;stroke:#3ddc84;stroke-width:2.4;stroke-linecap:round}
-/* steps */
-.stp{position:relative;display:grid;grid-template-columns:repeat(3,1fr)}
-.stp::before,.stp::after{content:'';position:absolute;left:16.6%;right:16.6%;top:15px;height:2px;background:rgba(255,255,255,.14);border-radius:2px}
-.stp::after{background:var(--red);right:auto;width:calc(66.8% * var(--p,0));transition:width .9s var(--e)}
-.stp li{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12.5px;color:rgba(255,255,255,.55);transition:color .4s}
-.stp li i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#2a2725;font:700 13px var(--s);font-style:normal;transition:background .4s,transform .5s var(--e),box-shadow .4s}
-.stp li.on{color:#fff}
-.stp li.on i{background:var(--red)}
-.stp li.dn i{background:#fff;color:var(--ink)}
-
-.bd2{padding:22px 24px 24px}
-.cs{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:18px;background:var(--bg);cursor:pointer;transition:box-shadow .3s,background .3s;user-select:none}
-.cs:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+/* right: the order panel */
+.pn{position:sticky;top:calc(var(--nh) + 20px);border-radius:18px;background:var(--card);box-shadow:0 0 0 1px var(--ln),0 30px 60px -48px rgba(12,11,10,.45)}
+html.lb-on .pn{top:calc(var(--nh) + 56px)}
+@media(max-width:920px){.pn{position:relative;top:0!important}}
+.pn>section{padding:20px 22px}
+.pn>section+section{border-top:1px solid var(--ln)}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:var(--bg)}
+.sw a{padding:9px 8px;border-radius:9px;text-align:center;font-size:14px;font-weight:600;color:var(--mut);transition:background .2s,color .2s}
+.sw a.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(12,11,10,.12)}
+.sw a:not(.on):hover{color:var(--ink)}
+.sum{margin-top:18px}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:15px;color:var(--ink2)}
+.sum div span:last-child{font-variant-numeric:tabular-nums}
+.sum .dc{color:#14864a}
+.sum .dc[hidden]{display:none}
+.sum .tot{margin-top:8px;padding-top:12px;border-top:1px dashed var(--ln);font:700 17px/1.3 var(--s);color:var(--ink)}
+.sum .tot span:last-child{font:800 26px/1 var(--d);letter-spacing:-.03em}
+.sum .nt{display:block;margin-top:2px;font-size:13px;color:var(--mut)}
+/* promo */
+.pcl{font-size:14.5px;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--ln);text-underline-offset:3px}
+.pcl:hover{text-decoration-color:var(--ink)}
+.pcf{display:flex;gap:6px}
+.pcf[hidden]{display:none}
+.pcf input{flex:1;min-width:0;height:46px;padding:0 14px;border:0;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ln);font:600 15.5px/1 var(--s);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);outline:0;transition:box-shadow .2s}
+.pcf input:focus{box-shadow:inset 0 0 0 2px var(--ink)}
+.pcf input::placeholder{font-weight:500;letter-spacing:0;text-transform:none;color:#9b9387}
+.pcf.bad input{box-shadow:inset 0 0 0 2px var(--red)}
+.pcf button{flex:none;height:46px;padding:0 18px;border-radius:10px;background:var(--ink);color:#fff;font-weight:600;font-size:14.5px;transition:background .2s}
+.pcf button:hover{background:#2a2622}
+.pcf button:disabled{opacity:.6;cursor:default}
+.pca{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 14px;border-radius:10px;background:#eef8f1;box-shadow:inset 0 0 0 1px rgba(20,134,74,.25);font-size:14.5px}
+.pca[hidden]{display:none}
+.pca b{letter-spacing:.06em}
+.pca svg{width:15px;height:15px;fill:none;stroke:#14864a;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin-right:6px}
+.pca button{font-size:13.5px;font-weight:600;color:var(--mut);padding:4px 6px;border-radius:6px}
+.pca button:hover{color:var(--ink);background:rgba(12,11,10,.05)}
+.pcm{margin-top:8px;font-size:13.5px;line-height:1.45;color:var(--mut)}
+.pcm:empty{display:none}
+.pcm.bad{color:var(--red2)}
+.pcm button{font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+/* agree + pay */
+.cs{display:flex;gap:12px;align-items:flex-start;cursor:pointer;user-select:none}
 .cs input{position:absolute;opacity:0;pointer-events:none}
-.cs .box{flex:none;position:relative;display:grid;place-items:center;width:26px;height:26px;margin-top:1px;border-radius:8px;box-shadow:inset 0 0 0 2px var(--ink);transition:background .3s,box-shadow .3s,transform .4s var(--e)}
-.cs .box svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .4s var(--e) .1s}
-.cs input:checked+.box{background:var(--red);box-shadow:none}
-.cs input:checked+.box svg{stroke-dashoffset:0}
-.cs input:checked~.ct{color:var(--ink)}
-.cs .ct{font-size:14.5px;line-height:1.45;color:var(--mut);transition:color .3s}
+.cs .box{flex:none;display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border-radius:6px;box-shadow:inset 0 0 0 1.5px rgba(12,11,10,.4);transition:background .2s,box-shadow .2s}
+.cs .box svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.cs input:checked+.box{background:var(--ink);box-shadow:none}
+.cs input:checked+.box svg{opacity:1}
+.cs .ct{font-size:14px;line-height:1.5;color:var(--ink2)}
 .cs .ct a{text-decoration:underline;text-underline-offset:3px}
-.cs.agreed{background:#f3eee6}
-
-/* checkout: hidden until the box is ticked, then slides open below it */
-.hint{display:flex;align-items:center;gap:10px;margin-top:14px;padding:14px 16px;border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--ln);color:var(--mut);font-size:14px;transition:opacity .4s var(--e),margin .6s var(--e),padding .6s var(--e),max-height .6s var(--e);max-height:80px;overflow:hidden}
-.hint svg{flex:none;width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.hint.off{opacity:0;max-height:0;margin-top:0;padding-top:0;padding-bottom:0}
-.cs.pulse{animation:csp .9s var(--e)}
-@keyframes csp{30%{box-shadow:inset 0 0 0 2px var(--red)}}
-.ck{display:grid;grid-template-rows:0fr;opacity:0;transform:translateY(-8px);transition:grid-template-rows .7s var(--e),opacity .5s var(--e),transform .7s var(--e)}
-.ck.open{grid-template-rows:1fr;opacity:1;transform:none}
-.ck>.ckin{min-height:0;overflow:hidden}
-.ck.open>.ckin{overflow:visible}
-.ckc{position:relative;margin-top:18px;padding:18px 16px 16px;border-radius:22px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--ln)}
-.ckh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 4px 14px}
-.ckh b{font:700 17px/1 var(--d);letter-spacing:-.02em}
-.ckh span{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:99px;background:var(--card);box-shadow:0 0 0 1px var(--ln);font-size:12.5px;font-weight:600}
-.ckh span svg{width:12px;height:12px;fill:none;stroke:#1aa35a;stroke-width:2.6;stroke-linecap:round}
-.ckf{position:relative;min-height:440px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px var(--ln);overflow:hidden}
-.sk{position:absolute;inset:0;padding:18px;display:grid;gap:12px;align-content:start;transition:opacity .5s}
-.sk div{height:50px;border-radius:12px;background:linear-gradient(90deg,#f1ece4 0%,#faf7f2 50%,#f1ece4 100%);background-size:200% 100%;animation:sh 1.3s linear infinite}
-.sk div:first-child{height:16px;width:40%;border-radius:6px}
-.sk div:nth-child(4){height:104px}.sk div:last-child{height:56px;border-radius:99px;margin-top:6px}
+.cs.nudge .box{box-shadow:inset 0 0 0 2px var(--red)}
+.payb{width:100%;margin-top:16px}
+.payb[hidden]{display:none}
+.ck{display:none;margin-top:16px}
+.ck.open{display:block}
+.ck{scroll-margin-top:calc(var(--nh) + 110px)}
+.ckf{position:relative;min-height:420px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--ln);overflow:hidden}
+.sk{position:absolute;inset:0;padding:18px;display:grid;gap:12px;align-content:start;transition:opacity .4s}
+.sk div{height:46px;border-radius:10px;background:linear-gradient(90deg,#f1ece4 0%,#faf7f2 50%,#f1ece4 100%);background-size:200% 100%;animation:sh 1.3s linear infinite}
+.sk div:first-child{height:14px;width:40%;border-radius:6px}
+.sk div:nth-child(4){height:100px}
 @keyframes sh{to{background-position:-200% 0}}
 .sk.off{opacity:0;pointer-events:none}
-#whopbox{position:relative;z-index:1;min-height:440px;padding:6px}
+#whopbox{position:relative;z-index:1;min-height:420px;padding:4px}
 .ckf.failed{min-height:0}.ckf.failed #whopbox{min-height:0;padding:0}
-.ckx{display:none;flex-direction:column;align-items:center;gap:14px;padding:34px 22px;text-align:center}
+.ckx{display:none;flex-direction:column;align-items:center;gap:12px;padding:30px 20px;text-align:center}
 .ckf.failed .ckx{display:flex}
 .ckx p{font-size:14.5px;color:var(--mut);max-width:300px}
-.ckx p strong{display:block;margin-bottom:4px;color:var(--ink);font:700 18px/1.2 var(--d);letter-spacing:-.02em}
-.ckx .btn{min-height:48px;padding:0 22px;font-size:14.5px}
-.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:18px;color:var(--mut);font-size:13px}
-.trust span{display:inline-flex;align-items:center;gap:7px}
-.trust span::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--red)}
-.alt{margin-top:16px;text-align:center;font-size:13.5px;color:var(--mut)}
-.alt a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.alt a:hover{color:var(--red)}
-.err{display:none;margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(217,16,28,.08);color:var(--red2);font-size:14px;font-weight:500}
+.ckx p strong{display:block;margin-bottom:4px;color:var(--ink);font:700 17px/1.2 var(--d)}
+.ckx .btn{min-height:46px;padding:0 20px;font-size:14.5px}
+.err{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:rgba(217,16,28,.08);color:var(--red2);font-size:14px;font-weight:500}
 .err.on{display:block}
-
-/* switcher (other course) */
-.sw{display:flex;gap:6px;padding:5px;margin-bottom:18px;border-radius:99px;background:rgba(255,255,255,.08)}
-.sw a{flex:1;text-align:center;padding:9px 8px;border-radius:99px;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.66);transition:background .3s,color .3s}
-.sw a.on{background:#fff;color:var(--ink)}
-@media(max-width:480px){.sw a{font-size:12.5px;padding:9px 4px}}
-.sw a:not(.on):hover{color:#fff}
+.trust{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;color:var(--mut);font-size:13px}
+.trust span{display:inline-flex;align-items:center;gap:6px}
+.trust svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.alt{padding:14px 22px 18px;font-size:14px;color:var(--mut);text-align:center}
+.alt a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
 /* picker when no course chosen */
 .pick{grid-column:1/-1;text-align:center}
-.pick .h1{margin:0 auto 14px;max-width:14ch}
-.pick .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px;text-align:left}
-.pick .g a{display:block;padding:10px;border-radius:26px;background:var(--card);box-shadow:0 0 0 1px var(--ln);transition:transform .5s var(--e),box-shadow .5s}
-.pick .g a:hover{transform:translateY(-4px);box-shadow:0 0 0 1.5px var(--ink)}
-.pick .g img{border-radius:18px;aspect-ratio:16/9;object-fit:cover;width:100%;height:auto}
-.pick .g div{display:flex;justify-content:space-between;align-items:center;padding:16px 10px 8px;font:700 22px var(--d);letter-spacing:-.03em}
-.pick .g b{color:var(--red)}
+.pick h1{font:800 clamp(38px,5vw,60px)/1 var(--d);letter-spacing:-.045em;margin-bottom:12px}
+.pick .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:36px;text-align:left}
+.pick .g a{display:block;padding:10px;border-radius:18px;background:var(--card);box-shadow:0 0 0 1px var(--ln);transition:box-shadow .2s}
+.pick .g a:hover{box-shadow:0 0 0 1.5px var(--ink)}
+.pick .g img{border-radius:12px;aspect-ratio:16/9;object-fit:cover;width:100%;height:auto}
+.pick .g div{display:flex;justify-content:space-between;align-items:center;padding:14px 8px 6px;font:700 20px var(--d);letter-spacing:-.02em}
+.pick .g small{display:block;font:500 14px var(--s);color:var(--mut);letter-spacing:0}
 @media(max-width:700px){.pick .g{grid-template-columns:1fr}}
 
-/* success takeover */
-.ok{position:fixed;inset:0;z-index:120;display:grid;place-items:center;background:var(--ink);color:#fff;clip-path:circle(0% at var(--cx,50%) var(--cy,50%));transition:clip-path 1.1s var(--e);visibility:hidden}
-.ok.on{clip-path:circle(150% at var(--cx,50%) var(--cy,50%));visibility:visible}
+/* paid */
+.ok{position:fixed;inset:0;z-index:120;display:grid;place-items:center;background:var(--ink);color:#fff;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.ok.on{opacity:1;visibility:visible;transition:opacity .5s}
 .ok .okin{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px}
-.ok .an{position:relative;width:50px;height:90px;margin-bottom:30px}
-.ok .an svg{width:100%;height:100%;fill:var(--red);fill-opacity:0;stroke:var(--red);stroke-width:1.6;stroke-linejoin:round;overflow:visible}
-.ok .an path{stroke-dasharray:1;stroke-dashoffset:1}
-.ok.on .an path{animation:draw 1.4s var(--e) .5s forwards,akfill .7s ease 1.34s forwards}
-.ok.on .an path:nth-child(2){animation-delay:.65s}
-@keyframes draw{to{stroke-dashoffset:0}}@keyframes akfill{to{fill-opacity:1}}
-.ok h2{font:800 clamp(38px,5vw,64px)/.95 var(--d);letter-spacing:-.045em;margin-bottom:14px;opacity:0;transform:translateY(20px);transition:all .9s var(--e) 1.1s}
-.ok.on h2{opacity:1;transform:none}
-.ok h2 em{font-style:normal;color:var(--red)}
-.ok .msg{height:26px;overflow:hidden;color:rgba(255,255,255,.7);font-size:16px}
-.ok .msg ul{transition:transform .7s var(--e)}
-.ok .msg li{height:26px}
-.ok .bar{width:220px;height:3px;margin-top:22px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
-.ok .bar i{display:block;height:100%;width:0;background:var(--red);transition:width 3.6s cubic-bezier(.4,0,.2,1) 1.2s}
+.ok .an{width:30px;height:54px;margin-bottom:26px;fill:var(--red)}
+.ok h2{font:800 clamp(36px,5vw,58px)/1 var(--d);letter-spacing:-.045em;margin-bottom:12px}
+.ok p{color:rgba(255,255,255,.65);font-size:16px}
+.ok .bar{width:200px;height:3px;margin-top:24px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+.ok .bar i{display:block;height:100%;width:0;background:var(--red);transition:width 3.4s cubic-bezier(.4,0,.2,1) .3s}
 .ok.on .bar i{width:100%}
-.ok .fb{margin-top:26px;font-size:13.5px;color:rgba(255,255,255,.5);opacity:0;transition:opacity .6s}
+.ok .fb{margin-top:24px;font-size:13.5px;color:rgba(255,255,255,.5);opacity:0;transition:opacity .6s}
 .ok .fb.on{opacity:1}
 .ok .fb a{color:#fff;text-decoration:underline;text-underline-offset:3px}
-.lnc{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px;padding:14px 16px;border-radius:16px;background:#fff3f4;box-shadow:inset 0 0 0 1.5px rgba(217,16,28,.28)}
-.lnc b{display:block;font:700 13px/1.2 var(--s);letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
-.lnc span{display:block;margin-top:5px;font-size:14px;line-height:1.45;color:var(--mut)}
-.lnc strong{color:var(--ink)}
-.lnc small{display:block;margin-top:6px;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
-.lnc small span{display:inline;margin:0;color:var(--ink);font-weight:600}
-.code.rd{flex:none;border:0;background:var(--red);color:#fff;padding:10px 13px}.code.rd:hover{background:var(--ink);color:#fff}
-.lpn{display:block;font-style:normal;font-weight:600;color:var(--red)}
-.pr b s{display:block;margin-bottom:6px;font:600 20px/1 var(--s);letter-spacing:0;color:var(--mut);text-decoration-thickness:2px;text-decoration-color:var(--red)}
-.pr b s[hidden]{display:none}
-/* promo code box */
-.pcb{margin-bottom:16px;padding:14px 14px 12px;border-radius:18px;background:#fff3f4;box-shadow:inset 0 0 0 1.5px rgba(217,16,28,.25)}
-.pch{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 2px 10px}
-.pch label{white-space:nowrap;font:700 12.5px/1 var(--s);letter-spacing:.09em;text-transform:uppercase;color:var(--red)}
-.pch small{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
-.pch small span{color:var(--ink);font-weight:600}
-.pcr{display:flex;align-items:center;gap:6px;padding:5px 5px 5px 12px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--ln);transition:box-shadow .25s}
-.pcr:focus-within{box-shadow:inset 0 0 0 2px var(--ink)}
-.pcr.on{box-shadow:inset 0 0 0 2px #1aa35a}
-.pcr>svg{flex:none;width:17px;height:17px;fill:none;stroke:var(--mut);stroke-width:2;stroke-linejoin:round}
-.pcr.on>svg{stroke:#1aa35a}
-.pcr input{flex:1;min-width:0;height:40px;border:0;outline:0;background:none;font:700 16px/1 var(--s);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
-.pcr input::placeholder{font-weight:500;letter-spacing:0;text-transform:none;color:var(--mut)}
-.pcr button[type=submit]{flex:none;height:40px;padding:0 16px;border:0;border-radius:10px;background:var(--ink);color:#fff;font:600 14px/1 var(--s);cursor:pointer;transition:background .2s}
-.pcr button[type=submit]:hover{background:var(--red)}
-.pcx{flex:none;display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:10px;background:none;cursor:pointer;color:var(--mut)}
-.pcx:hover{background:var(--bg);color:var(--ink)}
-.pcx svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
-.pcx[hidden]{display:none}
-.pcs{margin:9px 2px 0;font-size:13.5px;line-height:1.45;color:var(--mut)}
-.pcs.good b{color:#14864a}
-.pcs strong{color:var(--ink)}
-.pcs s{margin-left:4px}
-.pcu{border:0;padding:1px 7px;border-radius:6px;background:var(--red);color:#fff;font:700 12.5px/1.5 var(--s);letter-spacing:.05em;cursor:pointer}
-html.lb-on .wrap{padding-top:calc(clamp(108px,13vh,132px) + 36px)}
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
-<script type="module" src="/assets/ankh3d.js"></script>
-<link rel="stylesheet" href="/assets/brand.css">
 </head>
 <body data-launch>
 <header class="nav">
 <a class="wm" href="/"><img src="/assets/savi-sm.jpg" alt=""><span>Savi Yeshua</span><svg class="ak" viewBox="0 0 100 180" aria-hidden="true"><path fill-rule="evenodd" d="M44.5 77C31 64 22 49 22 34 22 16 34.5 4 50 4s28 12 28 30c0 15-9 30-22.5 43C67 76 79 73 90 67.5 87.5 78 87.5 87 90 100.5 79 95 67 92 56 91.5 56.5 122 59.5 152 68 176H32C40.5 152 43.5 122 44 91.5 33 92 21 95 10 100.5 12.5 87 12.5 78 10 67.5 21 73 33 76 44.5 77ZM50 15.5C41.5 15.5 35 22.5 35 34.5 35 46.5 41.5 58 50 68.5 58.5 58 65 46.5 65 34.5 65 22.5 58.5 15.5 50 15.5Z"/></svg></a>
-<div class="r"><a class="lk hide" href="/#access">Courses</a><a class="btn" href="/signin">Sign in</a></div>
+<div class="r"><a class="lk hide" href="/#courses">Courses</a><a class="lk" href="/signin">Sign in</a></div>
 </header>
 
 <main class="wrap" id="app"></main>
 
-<footer class="mini"><span>© 2026 Savi Yeshua</span><a href="/">Home</a><a href="/signin">Sign in</a><a href="/terms" target="_blank" rel="noopener">Terms</a><a href="/refunds" target="_blank" rel="noopener">Refunds</a><a data-discord href="#">Free Discord</a></footer>
+<footer class="mini"><span>© 2026 Savi Yeshua</span><a href="/">Home</a><a href="/terms" target="_blank" rel="noopener">Terms</a><a href="/refunds" target="_blank" rel="noopener">Refunds</a><a href="/privacy" target="_blank" rel="noopener">Privacy</a><a data-discord href="#">Free Discord</a></footer>
 
 <div class="ok" id="ok" role="status" aria-live="polite">
 <div class="okin">
-<div class="an"><svg viewBox="0 0 100 180" aria-hidden="true"><path pathLength="1" fill-rule="evenodd" d="M44.5 77C31 64 22 49 22 34 22 16 34.5 4 50 4s28 12 28 30c0 15-9 30-22.5 43C67 76 79 73 90 67.5 87.5 78 87.5 87 90 100.5 79 95 67 92 56 91.5 56.5 122 59.5 152 68 176H32C40.5 152 43.5 122 44 91.5 33 92 21 95 10 100.5 12.5 87 12.5 78 10 67.5 21 73 33 76 44.5 77ZM50 15.5C41.5 15.5 35 22.5 35 34.5 35 46.5 41.5 58 50 68.5 58.5 58 65 46.5 65 34.5 65 22.5 58.5 15.5 50 15.5Z"/></svg></div>
-<h2>You’re <em>in.</em></h2>
-<div class="msg"><ul id="okm"><li>Payment confirmed.</li><li>Setting up your access.</li><li>Opening the course.</li></ul></div>
+<svg class="an" viewBox="0 0 100 180" aria-hidden="true"><path fill-rule="evenodd" d="M44.5 77C31 64 22 49 22 34 22 16 34.5 4 50 4s28 12 28 30c0 15-9 30-22.5 43C67 76 79 73 90 67.5 87.5 78 87.5 87 90 100.5 79 95 67 92 56 91.5 56.5 122 59.5 152 68 176H32C40.5 152 43.5 122 44 91.5 33 92 21 95 10 100.5 12.5 87 12.5 78 10 67.5 21 73 33 76 44.5 77ZM50 15.5C41.5 15.5 35 22.5 35 34.5 35 46.5 41.5 58 50 68.5 58.5 58 65 46.5 65 34.5 65 22.5 58.5 15.5 50 15.5Z"/></svg>
+<h2>You’re in.</h2>
+<p id="okm">Payment confirmed. Opening your course…</p>
 <div class="bar"><i></i></div>
 <p class="fb" id="okf">Not moving? <a id="okl" href="#">Open the course</a></p>
 </div>
@@ -239,114 +168,125 @@ html.lb-on .wrap{padding-top:calc(clamp(108px,13vh,132px) + 36px)}
 (() => {
 const S = window.SAVI;
 const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $ = id => document.getElementById(id);
 
 // /checkout/<slug>  (or checkout.html?c=<slug> when opened locally)
 const parts = location.pathname.replace(/\/+$/, '').split('/');
 const slug = new URLSearchParams(location.search).get('c') || (parts[1] === 'checkout' ? parts[2] : '') || '';
 const C = S.COURSES[slug];
 const LA = window.SAVI_LAUNCH || { active: false };
-const app = document.getElementById('app');
-const ankh = `<svg viewBox="0 0 100 180" aria-hidden="true">${window.SAVI_ANKH || ''}</svg>`;
+const PROMO = window.SAVI_PROMO;
+const app = $('app');
 const ck = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
-const pic = (c, cls = '') => `<picture><source type="image/webp" srcset="${c.img}-800.webp 800w, ${c.img}-1600.webp 1600w" sizes="(min-width:940px) 540px, 100vw"><img class="${cls}" src="${c.img}-800.jpg" srcset="${c.img}-800.jpg 800w, ${c.img}-1600.jpg 1600w" sizes="(min-width:940px) 540px, 100vw" alt="${c.alt}" width="1600" height="900" decoding="async"></picture>`;
+const lockIc = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const money = n => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
+const pic = c => `<picture><source type="image/webp" srcset="${c.img}-800.webp 800w, ${c.img}-1600.webp 1600w" sizes="(min-width:920px) 560px, 100vw"><img src="${c.img}-800.jpg" srcset="${c.img}-800.jpg 800w, ${c.img}-1600.jpg 1600w" sizes="(min-width:920px) 560px, 100vw" alt="${c.alt}" width="1600" height="900" decoding="async"></picture>`;
 
 if (!C) {
-  document.title = 'Pick your course · Savi Yeshua';
+  document.title = 'Choose a course · Savi Yeshua';
   app.innerHTML = `<section class="pick">
-    <span class="lb rv">Pick a course</span>
-    <h1 class="h1"><span class="ln"><span>Two courses.</span></span><span class="ln"><span><em>One system.</em></span></span></h1>
-    <p class="line rv" style="margin:0 auto">Both check out securely through Whop. Instant, lifetime access.</p>
-    <div class="g">${Object.entries(S.COURSES).map(([k, c]) => `<a class="rv" href="/checkout/${k}">${pic(c)}<div><span>${c.title}</span><b>$${c.price}</b></div></a>`).join('')}</div>
+    <h1>Choose a course</h1>
+    <p style="color:var(--mut)">Personal Growth includes everything in Social Confidence.</p>
+    <div class="g">${Object.entries(S.COURSES).map(([k, c]) => `<a href="/checkout/${k}">${pic(c)}<div><span>${c.title}<small>${c.tag}</small></span><span>$${c.price}</span></div></a>`).join('')}</div>
   </section>`;
   return;
 }
 
 document.title = `${C.title} · Checkout`;
-const other = Object.keys(S.COURSES).find(k => k !== slug);
 
 app.innerHTML = `
 <section class="ca">
-  <a class="back rv" href="/#access">← All courses</a><br>
-  <span class="lb rv">Checkout</span>
-  <h1 class="h1"><span class="ln"><span>${C.title.split(' ')[0]}</span></span><span class="ln"><span><em>${C.title.split(' ').slice(1).join(' ')}.</em></span></span></h1>
-  <p class="line rv">${C.line}</p>
-  <div class="th rv" id="th">${C.badge ? `<span class="bd">${C.badge}</span>` : ''}${pic(C)}<div data-live="${slug}"></div></div>
-  <div class="pr rv" id="prw"><b><s id="pold" hidden>$${C.price}</s><sup>$</sup><span id="pv">0</span></b><span><strong>One-time payment</strong><em class="lpn" id="pnote">${LA.active ? `$${LA.price(C.price)} with code ${LA.code}` : 'Lifetime access. No subscription.'}</em></span></div>
-</section>
-<section class="cb">
-  <h2 class="sh rv">What’s <em>inside.</em></h2>
-  <div class="rv" data-feats="${slug}" style="margin-bottom:30px"></div>
-  <h2 class="sh rv">Everything <em>included.</em></h2>
-  <ul class="inc" id="inc">${C.inc.map(t => `<li><i>${ck}</i><span>${t}</span></li>`).join('')}</ul>
-  <div class="sts rv">${C.stats.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
-  <div class="qt rv"><img src="/assets/savi-sm.jpg" alt=""><p>“Read the room. Read the algorithm. Same skill. I’ll show you both.”<small>Savi Yeshua</small></p></div>
+  <a class="back" href="/#courses">← Back</a>
+  <h1>${C.title}</h1>
+  <p class="line">${C.line}</p>
+  <div class="th">${C.badge ? `<span class="bd">${C.badge}</span>` : ''}${pic(C)}</div>
+  <div class="feats"><h2 class="sh">What you get</h2><ul data-feats="${slug}"></ul></div>
+  <details class="more"><summary>What you get</summary><ul data-feats="${slug}"></ul></details>
+  <div class="qt"><img src="/assets/savi-sm.jpg" alt=""><p>“Everything in here is stuff I actually did on camera. If you put it into practice, you’ll feel the difference quickly.”<small>Savi Yeshua</small></p></div>
 </section>
 
-<aside class="pn rv" id="pn">
-  <div class="hd">
-    <nav class="sw" aria-label="Choose course">${Object.entries(S.COURSES).map(([k, c]) => `<a href="/checkout/${k}" class="${k === slug ? 'on' : ''}">${c.title} · $${c.price}</a>`).join('')}</nav>
-    <div class="top"><h2>Checkout</h2><span class="lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secured by Whop</span></div>
-    <ol class="stp" id="stp"><li class="on"><i>1</i>Agree</li><li><i>2</i>Pay</li><li><i>3</i>Unlock</li></ol>
-  </div>
-  <div class="bd2">
-    <form class="pcb" id="pcb" novalidate>
-      <div class="pch"><label for="pc">Promo code</label>${LA.active ? `<small>Launch ends in <span data-cd></span></small>` : ''}</div>
-      <div class="pcr" id="pcr">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1.6"/></svg>
-        <input id="pc" name="promo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="Enter a code" value="${LA.active ? LA.code : ''}">
-        <button type="submit" id="pca">Apply</button>
-        <button type="button" id="pcx" class="pcx" aria-label="Remove code" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      </div>
-      <p class="pcs" id="pcs" role="status" aria-live="polite"></p>
+<aside class="pn" id="pn" aria-label="Your order">
+  <section>
+    <nav class="sw" aria-label="Choose course">${Object.entries(S.COURSES).map(([k, c]) => `<a href="/checkout/${k}" class="${k === slug ? 'on' : ''}">${c.title}</a>`).join('')}</nav>
+    <div class="sum">
+      <div><span>${C.title}</span><span>$${C.price}.00</span></div>
+      <div class="dc" id="dcl" hidden><span id="dcn"></span><span id="dcv"></span></div>
+      <div class="tot"><span>Total<small class="nt">One payment · yours to keep</small></span><span id="tot">$${C.price}</span></div>
+    </div>
+  </section>
+  <section>
+    <button type="button" class="pcl" id="pco">Have a promo code?</button>
+    <form class="pcf" id="pcf" novalidate hidden>
+      <label class="sr" for="pc">Promo code</label>
+      <input id="pc" name="promo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="Promo code">
+      <button type="submit" id="pca">Apply</button>
     </form>
+    <div class="pca" id="pcd" hidden><span>${ck}<b id="pcn"></b> applied</span><button type="button" id="pcx">Remove</button></div>
+    <p class="pcm" id="pcm" role="status" aria-live="polite"></p>
+  </section>
+  <section>
     <label class="cs" id="cs">
       <input type="checkbox" id="agree">
       <span class="box">${ck}</span>
-      <span class="ct">I have read the <a href="/terms" target="_blank" rel="noopener">terms</a> and understand this is a digital product with instant access, so all sales are final and there are no refunds.</span>
+      <span class="ct">I understand this is a digital course with instant access, so all sales are final. I’ve read the <a href="/terms" target="_blank" rel="noopener">terms</a>.</span>
     </label>
-    <p class="hint" id="hint"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Tick the box and the secure checkout opens right here.</p>
-    <div class="ck" id="ckw" aria-hidden="true">
-      <div class="ckin">
-        <div class="ckc">
-          <div class="ckh"><b>Payment</b><span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure checkout</span></div>
-          <div class="ckf" id="ckf">
-            <div class="sk" id="sk"><div></div><div></div><div></div><div></div><div></div><div></div></div>
-            <div id="whopbox"></div>
-            <div class="ckx"><p><strong>Checkout didn’t load.</strong>Check your connection and try again. Nothing was charged.</p><button type="button" class="btn dk" id="retry">Try again</button></div>
-          </div>
-        </div>
+    <button type="button" class="btn payb" id="go">Continue to payment</button>
+    <div class="ck" id="ckw">
+      <div class="ckf" id="ckf">
+        <div class="sk" id="sk"><div></div><div></div><div></div><div></div><div></div></div>
+        <div id="whopbox"></div>
+        <div class="ckx"><p><strong>The payment form didn’t load.</strong>Check your connection and try again. Nothing was charged.</p><button type="button" class="btn dk" id="retry">Try again</button></div>
       </div>
     </div>
     <p class="err" id="err" role="alert"></p>
-    <div class="trust"><span>Instant access</span><span>Secure through Whop</span><span>Lifetime access</span></div>
-    <p class="alt">Already bought it? <a href="/signin">Sign in with Whop</a></p>
-  </div>
+    <div class="trust"><span>${lockIc}Secure checkout by Whop</span><span><svg viewBox="0 0 24 24"><path d="M13 3 4 14h7l-1 7 9-11h-7z"/></svg>Instant access</span></div>
+  </section>
+  <p class="alt">Already bought it? <a href="/signin">Sign in</a></p>
 </aside>`;
 
-saviReveal(app);
 window.saviFeats && window.saviFeats(app);
 
-// price count-up
-const pv = document.getElementById('pv');
-// counts up to what they'll pay (the launch price while LAUNCH is in the code box)
-const paidNow = () => (LA.active && promo === LA.code) ? LA.price(C.price) : C.price;
-const count = () => { const end = () => { pvDone = true; pv.textContent = fmt$(paidNow()); };
-  if (RM) { end(); return; } const t0 = performance.now(), D = 1400;
-  const f = t => { const p = Math.min((t - t0) / D, 1); pv.textContent = Math.round(paidNow() * (1 - Math.pow(1 - p, 4))); if (p < 1) requestAnimationFrame(f); else end(); }; requestAnimationFrame(f); };
+/* ---------- promo code ----------
+   The code lives in sessionStorage (this tab only). Applying it updates the total here and rebuilds Whop's
+   payment form with promoCode, because Whop only takes a code when the form is created. */
+const pco = $('pco'), pcf = $('pcf'), pc = $('pc'), pcd = $('pcd'), pcn = $('pcn'), pcm = $('pcm');
+const norm = v => String(v || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+let promo = norm(PROMO.get());
+const known = () => LA.active && promo === LA.code;
+const total = () => known() ? LA.price(C.price) : C.price;
 
-// staggered includes
-const incEl = document.getElementById('inc');
-new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect();
-  incEl.querySelectorAll('li').forEach((li, i) => setTimeout(() => li.classList.add('in'), (RM ? 0 : 500) + i * 140)); }, { threshold: .2 }).observe(incEl);
+const paint = () => {
+  const has = !!promo;
+  pco.hidden = has || !pcf.hidden;
+  pcd.hidden = !has; pcn.textContent = promo;
+  if (has) pcf.hidden = true;
+  $('dcl').hidden = !known();
+  if (known()) { $('dcn').textContent = `${LA.code} (${LA.pct}% off)`; $('dcv').textContent = `−${money(C.price - total())}`; }
+  $('tot').textContent = money(total());
+  $('go').textContent = `Continue to payment · ${money(total())}`;
+  if (has && !known()) pcm.textContent = 'Whop checks this code and shows your new total at the top of the payment form.';
+  else if (!has && LA.active) pcm.innerHTML = `Launch week: <button type="button" id="pcu">use ${LA.code}</button> for ${LA.pct}% off.`;
+  else pcm.textContent = '';
+  pcm.className = 'pcm';
+};
+const apply = v => {
+  v = norm(v);
+  if (!v) { pcf.classList.add('bad'); pcm.className = 'pcm bad'; pcm.textContent = 'Type a code first.'; pc.focus(); return; }
+  pcf.classList.remove('bad');
+  if (v === promo) { paint(); return; }
+  promo = v; PROMO.set(v); paint(); rebuild();
+  saviToast(known() ? `${LA.code} applied. You pay ${money(total())}.` : `${v} added. Whop will confirm the discount.`);
+};
+pco.onclick = () => { pcf.hidden = false; pco.hidden = true; pc.focus(); };
+pcf.addEventListener('submit', e => { e.preventDefault(); apply(pc.value); });
+pc.addEventListener('input', () => { pcf.classList.remove('bad'); });
+$('pcx').onclick = () => { promo = ''; PROMO.set(''); pc.value = ''; paint(); rebuild(); };
+pcm.addEventListener('click', e => { if (e.target.id === 'pcu') apply(LA.code); });
+document.addEventListener('savi:promo', e => apply(e.detail)); // code chip in the launch bar
 
-// steps
-const stp = document.getElementById('stp'), lis = stp.children;
-const step = n => { [...lis].forEach((li, i) => { li.classList.toggle('on', i === n); li.classList.toggle('dn', i < n); }); stp.style.setProperty('--p', n / 2); };
-
-// consent gate -> checkout slides open below the box, Whop's embedded checkout mounts inside it
-const agree = document.getElementById('agree'), cs = document.getElementById('cs'), hint = document.getElementById('hint'), err = document.getElementById('err'), sk = document.getElementById('sk');
-const ckw = document.getElementById('ckw'), ckf = document.getElementById('ckf');
-// Whop Elements, mounted from a checkout configuration made by /api/checkout (Whop refuses bare plan ids).
+/* ---------- consent, then Whop's embedded checkout (Whop Elements) ----------
+   The form is made from a checkout configuration created by /api/checkout (Whop refuses bare plan ids). */
+const agree = $('agree'), cs = $('cs'), go = $('go'), ckw = $('ckw'), ckf = $('ckf'), sk = $('sk'), err = $('err');
 const loadElements = () => window.WhopElements ? Promise.resolve() : new Promise((res, rej) => {
   const s = document.createElement('script');
   s.src = 'https://cdn.whop.com/elements/amber/elements.js'; s.async = true; s.setAttribute('data-whop-elements', '');
@@ -355,114 +295,79 @@ const loadElements = () => window.WhopElements ? Promise.resolve() : new Promise
 const getCfg = () => fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ course: slug }) })
   .then(r => r.ok ? r.json() : Promise.reject(new Error('api ' + r.status)))
   .then(c => (c && c.id) ? c : Promise.reject(new Error('no checkout id')));
-// Warm up while they read, so the form is ready the moment they tick the box.
-let prep = Promise.all([getCfg(), loadElements()]); prep.catch(() => {});
-let mounted = false, mounting = false, handle = null, whop = null, cfgUsed = false, want = false;
-const fail = e => { console.warn('[checkout] embedded checkout failed to load', e); mounting = false; sk.classList.add('off'); ckf.classList.add('failed'); };
+// warm up while they read so the form appears fast; a warmed configuration is used once
+let warm = Promise.all([getCfg(), loadElements()]).then(r => r[0]); warm.catch(() => {});
+let open = false, gen = 0, handle = null, whop = null;
 
-// ---- promo code: our own field, passed straight into Whop's checkout (Whop checks the code and shows the new total)
-const pcb = document.getElementById('pcb'), pc = document.getElementById('pc'), pcs = document.getElementById('pcs'), pcx = document.getElementById('pcx'), pcr = document.getElementById('pcr');
-const pold = document.getElementById('pold'), pnote = document.getElementById('pnote');
-const fmt$ = n => Number.isInteger(n) ? String(n) : n.toFixed(2);
-const norm = v => String(v || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
-let promo = LA.active ? LA.code : '';
-const showPromo = () => {
-  const known = LA.active && promo === LA.code;
-  const paid = known ? LA.price(C.price) : C.price;
-  pcx.hidden = !promo; pcr.classList.toggle('on', !!promo);
-  pcs.className = 'pcs' + (promo ? ' good' : '');
-  if (!promo) pcs.innerHTML = LA.active ? `Launch offer: code <button type="button" class="pcu">${LA.code}</button> takes ${LA.pct}% off.` : 'Have a code? Enter it above.';
-  else if (known) pcs.innerHTML = `<b>${LA.code} applied · ${LA.pct}% off.</b> You pay <strong>$${fmt$(paid)}</strong> <s>$${C.price}</s>`;
-  else pcs.innerHTML = `<b>${promo} added.</b> If it’s valid, Whop shows the new total at the top of the payment form.`;
-  pold.hidden = !known; pnote.textContent = known ? `${LA.code} applied · ${LA.pct}% off` : (LA.active ? `$${fmt$(LA.price(C.price))} with code ${LA.code}` : 'Lifetime access. No subscription.');
-  if (pvDone) pv.textContent = fmt$(paid);
-};
-let pvDone = false;
-pcb.addEventListener('submit', e => { e.preventDefault(); const v = norm(pc.value); pc.value = v; if (v === promo) { showPromo(); return; } promo = v; showPromo(); remount(); if (v) window.saviBurst && window.saviBurst(document.getElementById('pca')); });
-pcx.addEventListener('click', () => { pc.value = ''; promo = ''; showPromo(); remount(); pc.focus(); });
-pcs.addEventListener('click', e => { if (e.target.closest('.pcu')) { pc.value = LA.code; pcb.requestSubmit ? pcb.requestSubmit() : pcb.dispatchEvent(new Event('submit')); } });
-
-const mount = async () => {
-  if (mounted || mounting) return; mounting = true; want = true;
+const teardown = () => { try { handle && handle.destroy && handle.destroy(); } catch (e) {} handle = null; $('whopbox').innerHTML = ''; };
+async function mount() {
+  const my = ++gen;
+  teardown();
   ckf.classList.remove('failed'); sk.classList.remove('off');
   try {
-    // the warmed-up configuration is used once; any reload (new code, retry) gets a fresh one
-    const cfg = cfgUsed ? await getCfg() : (await prep)[0];
-    await loadElements(); cfgUsed = true;
+    const cfg = warm ? await warm : await getCfg();
+    warm = null;
+    await loadElements();
+    if (my !== gen) return; // a newer mount (new code) took over
     if (!window.WhopElements) throw new Error('elements missing');
     whop = whop || window.WhopElements({ appearance: { theme: { appearance: 'light', accentColor: 'red', grayColor: 'sand' } } });
+    const code = promo; let saw = false;
     handle = whop.checkout.create({
       checkoutConfiguration: cfg.id,
-      ...(promo ? { promoCode: promo } : {}),
+      ...(code ? { promoCode: code } : {}),
       returnUrl: `${location.origin}/checkout/${slug}?paid=1`,
-      metadata: { course: slug, consent: S.CONSENT_V, ...(promo ? { promo } : {}) },
-      onLoadingChange: loading => { if (!loading) sk.classList.add('off'); },
+      metadata: { course: slug, consent: S.CONSENT_V, ...(code ? { promo: code } : {}) },
+      onLoadingChange: loading => { if (loading) saw = true; else if (saw && my === gen) sk.classList.add('off'); },
       onComplete: p => { if (p && p.result === 'payment') window.saviCheckoutComplete(C.plan, p.paymentId); }
     });
     handle.create('checkout', {}).mount('#whopbox');
-    mounted = true; mounting = false;
-    setTimeout(() => sk.classList.add('off'), 6000);
-  } catch (e) { fail(e); }
-};
-// new code → tear the form down and mount it again with the code applied
-const remount = () => {
-  if (!want) return; // checkout not opened yet: the code is used when it opens
-  if (mounting) { setTimeout(remount, 300); return; }
-  try { handle && handle.destroy && handle.destroy(); } catch (e) { /* already gone */ }
-  handle = null; mounted = false;
-  document.getElementById('whopbox').innerHTML = '';
-  mount();
-};
-showPromo();
-count();
-document.getElementById('retry').addEventListener('click', () => { cfgUsed = true; want = true; remount(); });
-agree.addEventListener('change', () => {
-  const on = agree.checked;
-  cs.classList.toggle('agreed', on);
-  hint.classList.toggle('off', on);
-  ckw.classList.toggle('open', on);
-  ckw.setAttribute('aria-hidden', on ? 'false' : 'true');
-  step(on ? 1 : 0);
-  if (!on) return;
-  mount();
-  setTimeout(() => ckw.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' }), RM ? 0 : 380);
-  try { fetch(`/api/consent`, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ receiptId: null, wordingVersion: S.CONSENT_V, wordingText: S.CONSENT }) }).catch(() => {}); } catch (e) {}
-});
+    setTimeout(() => { if (my === gen) sk.classList.add('off'); }, 4500);
+  } catch (e) {
+    if (my !== gen) return;
+    console.warn('[checkout] payment form failed to load', e);
+    warm = null; sk.classList.add('off'); ckf.classList.add('failed');
+  }
+}
+// a new or removed code: rebuild the form so Whop charges the right amount
+const rebuild = () => { if (open) mount(); };
 
-// payment done -> record consent -> takeover -> sign in with Whop -> course opens
-const ok = document.getElementById('ok');
+go.addEventListener('click', () => {
+  if (!agree.checked) { cs.classList.remove('nudge'); void cs.offsetWidth; cs.classList.add('nudge'); err.textContent = 'Tick the box above to continue.'; err.classList.add('on'); return; }
+  err.classList.remove('on');
+  open = true; go.hidden = true; ckw.classList.add('open');
+  mount();
+  try { fetch('/api/consent', { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ receiptId: null, wordingVersion: S.CONSENT_V, wordingText: S.CONSENT }) }).catch(() => {}); } catch (e) {}
+  setTimeout(() => ckw.scrollIntoView({ block: 'start', behavior: RM ? 'auto' : 'smooth' }), 60);
+});
+agree.addEventListener('change', () => { cs.classList.remove('nudge'); if (agree.checked) err.classList.remove('on'); });
+$('retry').addEventListener('click', mount);
+
+paint();
+
+/* ---------- paid → record consent → sign in with Whop → the course opens ---------- */
+const ok = $('ok');
 window.saviCheckoutComplete = (planId, receiptId) => {
-  step(2);
   try {
-    fetch(`/api/consent`, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' },
+    fetch('/api/consent', { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' },
       body: JSON.stringify({ receiptId: receiptId || null, wordingVersion: S.CONSENT_V, wordingText: S.CONSENT }) }).catch(() => {});
-  } catch (e) { /* non-fatal */ }
-  const q = new URLSearchParams({ course: slug });
-  if (receiptId) q.set('receipt_id', receiptId);
-  if (planId) q.set('plan_id', planId);
-  // Straight into the course they just bought. Already signed in → no second Whop sign in.
+  } catch (e) {}
+  PROMO.set(''); // used
   const course = `/learn/${slug}?welcome=1`;
   let dest = S.signInUrl(course);
-  fetch('/api/me', { credentials: 'same-origin', cache: 'no-store' }).then(r => r.json()).then(d => { if (d && d.user) { dest = course; document.getElementById('okl').href = dest; } }).catch(() => {});
-  document.getElementById('okl').href = dest;
-  const r = document.getElementById('pn').getBoundingClientRect();
-  ok.style.setProperty('--cx', `${r.left + r.width / 2}px`); ok.style.setProperty('--cy', `${r.top + r.height / 2}px`);
+  fetch('/api/me', { credentials: 'same-origin', cache: 'no-store' }).then(r => r.json()).then(d => { if (d && d.user) { dest = course; $('okl').href = dest; } }).catch(() => {});
+  $('okl').href = dest;
   ok.classList.add('on'); document.title = 'You’re in · Savi Yeshua';
-  const m = document.getElementById('okm');
-  setTimeout(() => m.style.transform = 'translateY(-26px)', 2300);
-  setTimeout(() => m.style.transform = 'translateY(-52px)', 3700);
-  setTimeout(() => location.assign(dest), RM ? 900 : 4900);
-  setTimeout(() => document.getElementById('okf').classList.add('on'), 8000);
+  setTimeout(() => location.assign(dest), RM ? 900 : 3800);
+  setTimeout(() => $('okf').classList.add('on'), 7000);
 };
 
-// Back from an off-site payment step (3D Secure, bank page): Whop adds ?payment=…&status=…
+// back from an off-site payment step (3D Secure, bank page): Whop adds ?payment=…&status=…
 {
   const q = new URLSearchParams(location.search), st = q.get('status');
   if (q.has('paid')) {
     history.replaceState(null, '', location.pathname);
-    // Whop's own redirect after payment may come back with no status at all: that's a success too.
     if (!st || st === 'succeeded' || st === 'success') window.saviCheckoutComplete(C.plan, q.get('payment') || q.get('payment_id') || q.get('receipt_id'));
-    else { err.textContent = st === 'canceled' ? 'Payment was canceled. You can try again below.' : 'Payment did not go through. Try again or use another card.'; err.classList.add('on'); }
+    else { err.textContent = st === 'canceled' ? 'Payment was canceled. You can try again.' : 'Payment didn’t go through. Try again or use another card.'; err.classList.add('on'); }
   }
 }
 })();

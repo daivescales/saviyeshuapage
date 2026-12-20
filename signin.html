@@ -5,132 +5,130 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sign in · Savi Yeshua</title>
 <meta name="description" content="Sign in with Whop to open your Savi Yeshua courses.">
-<meta name="theme-color" content="#0c0b0a">
+<meta name="theme-color" content="#f5f0e7">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Savi Yeshua"><meta property="og:title" content="Savi Yeshua"><meta property="og:image" content="https://saviyeshuapage.vercel.app/assets/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://saviyeshuapage.vercel.app/assets/og.jpg">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/brand.css">
 <style>
-.au{position:relative;z-index:4;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.au{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 @media(max-width:900px){.au{grid-template-columns:1fr}}
 
-/* left: black stage with the ankh */
-.stage{position:relative;overflow:hidden;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(100px,14vh,140px) clamp(24px,5vw,64px) clamp(36px,6vh,56px);isolation:isolate}
-@media(max-width:900px){.stage{min-height:56svh}.big{left:80%;top:32%;width:80px}}
-.stage::before{content:'';position:absolute;inset:0;z-index:-2;background:radial-gradient(50% 45% at 66% 38%,rgba(217,16,28,.18),transparent 70%)}
-.big{position:absolute;z-index:-1;left:66%;top:40%;width:clamp(120px,12vw,170px);aspect-ratio:100/180;transform:translate(-50%,-50%)}
-.big svg{width:100%;height:100%;fill:#fff;fill-opacity:0;stroke:#fff;stroke-width:1;stroke-linejoin:round;overflow:visible;opacity:.9}
-.big svg path{stroke-dasharray:1;stroke-dashoffset:1}
-.go .big svg path{animation:draw 2.2s var(--e) .5s forwards,akfill .7s ease 1.82s forwards}
-.go .big svg path:nth-child(2){animation-delay:.75s}
-.big .fl{position:absolute;inset:0}
-@keyframes draw{to{stroke-dashoffset:0}}@keyframes akfill{to{fill-opacity:1}}
-.stage .ttl{position:relative;font:800 clamp(46px,6.4vw,96px)/.9 var(--d);letter-spacing:-.05em;max-width:9ch}
-.stage .ttl .ln{display:block;overflow:hidden;padding-bottom:.05em}
-.stage .ttl .ln span{display:block;transform:translateY(105%);transition:transform 1.2s var(--e) .25s}
-.stage .ttl .ln+.ln span{transition-delay:.38s}
-.go .stage .ttl .ln span{transform:none}
-.stage .ttl em{font:700 1.12em/.9 var(--hw);font-style:normal;color:var(--red)}
-.stage .sub{margin-top:18px;max-width:420px;color:rgba(255,255,255,.66);font-size:clamp(15.5px,1.3vw,17.5px)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
-.chips span{padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font-size:13px;color:rgba(255,255,255,.8)}
+/* left: the reel */
+.pic{position:sticky;top:0;height:100svh;overflow:hidden;background:#0c0b0a;color:#fff}
+.pic>video,.pic>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,11,10,.15) 0%,rgba(12,11,10,0) 40%,rgba(12,11,10,.85) 100%)}
+.pic .cap{position:absolute;z-index:1;left:clamp(24px,4vw,48px);right:clamp(24px,4vw,48px);bottom:clamp(28px,5vh,48px)}
+.pic .cap p{font:700 clamp(26px,2.6vw,36px)/1.15 var(--d);letter-spacing:-.03em;max-width:18ch}
+.pic .cap p .hw{color:#ff4b55;font-size:1.12em}
+.pic .cap small{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:14px;color:rgba(255,255,255,.7)}
+.pic .cap small img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+@media(max-width:900px){.pic{display:none}}
 
-/* right: the card */
-.side{display:grid;place-items:center;padding:clamp(40px,8vh,110px) clamp(18px,4vw,48px)}
-.card{position:relative;width:min(440px,100%);padding:clamp(28px,4vw,40px);border-radius:28px;background:var(--card);box-shadow:0 0 0 1px var(--ln),0 30px 60px -44px rgba(12,11,10,.4)}
-.who{display:flex;align-items:center;gap:14px;margin-bottom:26px}
-.who .pf{position:relative;width:60px;height:60px}
-.who img{width:100%;height:100%;border-radius:50%;object-fit:cover}
-.who b{display:block;font:700 17px/1.2 var(--d);letter-spacing:-.02em}
-.who span{font-size:13.5px;color:var(--mut)}
-.card h1{font:800 clamp(32px,3.2vw,40px)/1 var(--d);letter-spacing:-.04em;margin-bottom:8px}
-.card .hwl{display:block;font-size:15px;color:var(--mut);margin-bottom:24px}
-.go-w{width:100%;min-height:58px;font-size:16px}
-.go-w .wl{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#fff;color:var(--ink);font:800 13px/1 var(--d);letter-spacing:-.04em}
-.go-w.ld{pointer-events:none}
-.go-w .sp{display:none;width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;animation:sp .8s linear infinite}
-.go-w.ld .sp{display:block}.go-w.ld .wl,.go-w.ld .ar{display:none}
-@keyframes sp{to{transform:rotate(360deg)}}
-.or{display:flex;align-items:center;gap:12px;margin:22px 0;color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.12em}
-.or::before,.or::after{content:'';flex:1;height:1px;background:var(--ln)}
-.new{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.new a{display:block;padding:14px;border-radius:18px;background:var(--bg);transition:transform .4s var(--e),box-shadow .4s}
-.new a:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.new b{display:block;font:700 15.5px/1.15 var(--d);letter-spacing:-.02em}
-.new span{font-size:13px;color:var(--red);font-weight:600}
-.how{margin-top:24px;padding-top:20px;border-top:1px solid var(--ln)}
-.how li{display:flex;gap:12px;align-items:baseline;padding:5px 0;font-size:14px;color:var(--mut)}
-.how li i{flex:none;width:16px;font:600 13px/1 var(--s);font-style:normal;color:var(--red)}
-.free{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;padding:12px;border-radius:16px;font-size:14px;color:var(--mut);transition:background .3s,color .3s}
-.free b{color:var(--ink);font-weight:600}
-.free:hover{background:var(--bg);color:var(--ink)}
-.note{margin-top:18px;font-size:12.5px;color:var(--mut);text-align:center}
-.al{display:none;margin-bottom:18px;padding:12px 14px;border-radius:14px;background:rgba(217,16,28,.08);color:var(--red2);font-size:14px;font-weight:500}
+/* right: the form */
+.side{display:flex;flex-direction:column;justify-content:center;padding:calc(var(--nh) + 40px) clamp(20px,6vw,88px) 40px}
+.box{width:min(420px,100%);margin:0 auto}
+.box h1{font:800 clamp(34px,4vw,48px)/1 var(--d);letter-spacing:-.045em}
+.box .sub{margin:12px 0 28px;color:var(--mut);font-size:16.5px}
+.al{display:none;margin-bottom:18px;padding:12px 14px;border-radius:10px;background:rgba(217,16,28,.08);color:var(--red2);font-size:14.5px;font-weight:500}
 .al.on{display:block}
-.al.good{background:rgba(43,212,107,.12);color:#11753b}
+.al.good{background:#eef8f1;color:#14864a}
+.gw{width:100%;min-height:56px;font-size:16px;gap:12px}
+.gw .wl{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#fff;color:var(--ink);font:800 13px/1 var(--d);letter-spacing:-.04em}
+.gw .sp{display:none;width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;animation:sp .8s linear infinite}
+.gw.ld{pointer-events:none;opacity:.85}.gw.ld .sp{display:block}.gw.ld .wl{display:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.how{margin-top:20px;font-size:14px;color:var(--mut);line-height:1.55}
+.how b{color:var(--ink);font-weight:600}
+.help{margin-top:26px;border-top:1px solid var(--ln)}
+.help details{border-bottom:1px solid var(--ln)}
+.help summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 0;font-weight:600;font-size:15px}
+.help summary::-webkit-details-marker{display:none}
+.help summary::after{content:'+';font-size:20px;line-height:1;color:var(--mut)}
+.help details[open] summary::after{content:'–'}
+.help details p,.help details ul{padding:0 0 16px;font-size:14.5px;color:var(--mut)}
+.help details li{padding:3px 0 3px 16px;position:relative}
+.help details li::before{content:'';position:absolute;left:0;top:12px;width:5px;height:5px;border-radius:50%;background:var(--mut)}
+.help a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.new{margin-top:34px;padding:18px;border-radius:14px;background:var(--card);box-shadow:0 0 0 1px var(--ln)}
+.new b{display:block;font:700 17px/1.2 var(--d);letter-spacing:-.02em}
+.new p{margin:4px 0 14px;font-size:14.5px;color:var(--mut)}
+.new .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.new .row a{display:flex;flex-direction:column;gap:2px;padding:11px 12px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--ln);font-size:14.5px;font-weight:600;transition:box-shadow .2s}
+.new .row a span{font-weight:500;font-size:13px;color:var(--mut)}
+.new .row a:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.note{margin-top:20px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.note svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
-<script type="module" src="/assets/ankh3d.js"></script>
-<link rel="stylesheet" href="/assets/brand.css">
-<script src="/assets/brand.js" defer></script>
 </head>
 <body>
 <header class="nav">
 <a class="wm" href="/"><img src="/assets/savi-sm.jpg" alt=""><span>Savi Yeshua</span><svg class="ak" viewBox="0 0 100 180" aria-hidden="true"><path fill-rule="evenodd" d="M44.5 77C31 64 22 49 22 34 22 16 34.5 4 50 4s28 12 28 30c0 15-9 30-22.5 43C67 76 79 73 90 67.5 87.5 78 87.5 87 90 100.5 79 95 67 92 56 91.5 56.5 122 59.5 152 68 176H32C40.5 152 43.5 122 44 91.5 33 92 21 95 10 100.5 12.5 87 12.5 78 10 67.5 21 73 33 76 44.5 77ZM50 15.5C41.5 15.5 35 22.5 35 34.5 35 46.5 41.5 58 50 68.5 58.5 58 65 46.5 65 34.5 65 22.5 58.5 15.5 50 15.5Z"/></svg></a>
-<div class="r"><a class="lk hide" href="/">Home</a><a class="btn" href="/checkout">Get access</a></div>
+<div class="r"><a class="lk hide" href="/">Home</a><a class="lk" href="/#courses">Courses</a></div>
 </header>
 
 <main class="au">
-<section class="stage">
-  <div class="big" aria-hidden="true"><div class="fl"><svg viewBox="0 0 100 180"><path pathLength="1" fill-rule="evenodd" d="M44.5 77C31 64 22 49 22 34 22 16 34.5 4 50 4s28 12 28 30c0 15-9 30-22.5 43C67 76 79 73 90 67.5 87.5 78 87.5 87 90 100.5 79 95 67 92 56 91.5 56.5 122 59.5 152 68 176H32C40.5 152 43.5 122 44 91.5 33 92 21 95 10 100.5 12.5 87 12.5 78 10 67.5 21 73 33 76 44.5 77ZM50 15.5C41.5 15.5 35 22.5 35 34.5 35 46.5 41.5 58 50 68.5 58.5 58 65 46.5 65 34.5 65 22.5 58.5 15.5 50 15.5Z"/></svg></div></div>
-  <h2 class="ttl"><span class="ln"><span>Welcome</span></span><span class="ln"><span><em>back.</em></span></span></h2>
-  <p class="sub rv">Your lessons and progress are right where you left them.</p>
-  
+<section class="pic" aria-hidden="true">
+  <img src="/assets/reel-1.jpg" alt="">
+  <video id="pv" muted loop playsinline preload="none" poster="/assets/reel-1.jpg" data-src="/assets/videos/reel-1-loop.mp4"></video>
+  <div class="cap"><p>Your lessons and progress are where you left them. <span class="hw">Let’s go.</span></p><small><img src="/assets/savi-sm.jpg" alt="">Savi Yeshua · members area</small></div>
 </section>
 
 <section class="side">
-  <div class="card rv">
-    <div class="who"><div class="pf"><img src="/assets/savi-sm.jpg" alt=""></div><div><b>Savi Yeshua</b><span>Members area</span></div></div>
+  <div class="box">
     <p class="al" id="al" role="alert"></p>
-    <h1>Sign in</h1>
-    <span class="hwl">Use the Whop account you bought with.</span>
-    <a class="btn dk go-w" id="go" href="#"><span class="wl">W</span>Continue with Whop<span class="ar"><b>→</b><b>→</b></span><span class="sp" aria-hidden="true"></span></a>
-    <div class="or">new here?</div>
-    <div class="new">
-      <a href="/checkout/social-confidence"><b>Social Confidence</b><span>$250 →</span></a>
-      <a href="/checkout/personal-growth"><b>Personal Growth</b><span>$450 →</span></a>
+    <h1 id="ttl">Sign in</h1>
+    <p class="sub">Use the Whop account you paid with. That’s where your courses are.</p>
+    <a class="btn dk gw" id="go" href="#"><span class="wl">W</span><span class="tx">Continue with Whop</span><span class="sp" aria-hidden="true"></span></a>
+    <p class="how">Whop opens, you confirm once, and you land back here in your courses. <b>No separate password for this site.</b></p>
+
+    <div class="help">
+      <details><summary>I paid but can’t see my course</summary><ul><li>Make sure you sign in with the <b>same Whop account</b> you checked out with. Check your email for the Whop receipt to see which one.</li><li>Just paid? It can take a minute to come through. Inside, open your account menu and tap <b>Refresh my access</b>.</li><li>Still stuck? Post in the <a data-discord href="#">Discord</a> and it gets sorted.</li></ul></details>
+      <details><summary>I don’t have a Whop account</summary><p>Whop is where the courses are sold and kept. You get an account automatically when you check out. If you haven’t bought a course yet, pick one below.</p></details>
+      <details><summary>Signed in with the wrong account?</summary><p>Go to <a href="/signout">sign out</a>, then sign in again and choose the right account on Whop.</p></details>
     </div>
-    <a class="free" data-discord href="#"><span class="dsc"><svg viewBox="0 0 24 24"><use href="#dsc"/></svg></span><span>Just looking? <b>Join the free Discord</b></span></a>
-    <ol class="how">
-      <li><i>1</i>Use the same Whop account you bought with.</li>
-      <li><i>2</i>Whop asks once to confirm. Then you’re straight in.</li>
-      <li><i>3</i>Your courses open on the members site.</li>
-    </ol>
-    <p class="note">Secure sign in through Whop. We never see your password.</p>
+
+    <div class="new">
+      <b>New here?</b>
+      <p>Buy a course and you’re in a minute later.</p>
+      <div class="row">
+        <a href="/checkout/social-confidence">Social Confidence<span id="p1">$250</span></a>
+        <a href="/checkout/personal-growth">Personal Growth<span id="p2">$450</span></a>
+      </div>
+    </div>
+    <p class="note"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Sign in is handled by Whop. This site never sees your password.</p>
   </div>
 </section>
 </main>
 
+<script src="/assets/brand.js"></script>
 <script src="/assets/site.js"></script>
 <script src="/assets/ankh.js" defer></script>
 <script>
 (() => {
   const q = new URLSearchParams(location.search);
   const next = q.get('next');
-  const go = document.getElementById('go');
-  go.href = SAVI.signInUrl(next && next.startsWith('/learn') ? next : '/learn');
+  const safeNext = next && next.startsWith('/learn') ? next : '/learn';
+  const go = document.getElementById('go'), tx = go.querySelector('.tx');
+  go.href = SAVI.signInUrl(safeNext);
   // already signed in? skip straight to the courses
-  fetch('/api/me', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null).then(d => { if (d && d.user && !q.get('error') && q.get('out') !== '1') location.replace(next && next.startsWith('/learn') ? next : '/learn'); }).catch(() => {});
-  go.addEventListener('click', () => { go.classList.add('ld'); go.childNodes[1].textContent = 'Opening Whop…'; });
-  // back/forward cache: reset the button
-  addEventListener('pageshow', e => { if (e.persisted) { go.classList.remove('ld'); go.childNodes[1].textContent = 'Continue with Whop'; } });
-  const al = document.getElementById('al');
-  const err = q.get('error');
-  if (err) { al.textContent = err === 'config' ? 'Sign in is being set up. Try again in a minute.' : 'That sign in did not go through. Try again.'; al.classList.add('on'); }
+  fetch('/api/me', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null).then(d => { if (d && d.user && !q.get('error') && q.get('out') !== '1') location.replace(safeNext); }).catch(() => {});
+  go.addEventListener('click', () => { go.classList.add('ld'); tx.textContent = 'Opening Whop…'; });
+  addEventListener('pageshow', e => { if (e.persisted) { go.classList.remove('ld'); tx.textContent = 'Continue with Whop'; } });
+  const al = document.getElementById('al'), err = q.get('error');
+  if (err) { al.textContent = err === 'config' ? 'Sign in is being set up. Try again in a minute.' : 'That sign in didn’t go through. Try again.'; al.classList.add('on'); }
   if (q.get('out') === '1') { al.textContent = 'You’re signed out.'; al.classList.add('on', 'good'); }
+  if (next && next.startsWith('/learn/')) document.getElementById('ttl').textContent = 'Sign in to continue';
+  // launch prices on the "new here" links
+  const LA = window.SAVI_LAUNCH;
+  if (LA && LA.active) { document.getElementById('p1').textContent = '$' + LA.price(250) + ' this week'; document.getElementById('p2').textContent = '$' + LA.price(450) + ' this week'; }
+  // the reel plays quietly behind (not with reduced motion, not on phones where it's hidden)
+  const v = document.getElementById('pv');
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches && matchMedia('(min-width:901px)').matches) { v.src = v.dataset.src; v.play().catch(() => {}); }
 })();
 </script>
 </body>

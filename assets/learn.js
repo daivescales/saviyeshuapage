@@ -42,7 +42,7 @@
 
   /* ---------------- progress store ---------------- */
   const P = {
-    key: '', state: { done: {}, notes: {}, last: {} }, sync: false, timer: 0, retry: 0, fails: 0, dirty: false,
+    key: '', state: { done: {}, notes: {}, last: {} }, sync: false, pulled: false, timer: 0, retry: 0, fails: 0, dirty: false,
     init(uid) {
       this.key = `savi:p:${uid}`;
       try { const s = JSON.parse(localStorage.getItem(this.key) || 'null'); if (s) this.state = norm(s); } catch (e) {}
@@ -56,11 +56,12 @@
     pull(tries = 0) {
       fetch('/api/progress', { credentials: 'same-origin', cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
         // No membership yet (a purchase still landing at Whop): ask again shortly.
+        this.pulled = true;
         if (!d || !d.sync) { if (tries < 6) setTimeout(() => this.pull(tries + 1), Math.min(30000, 4000 * 2 ** tries)); return; }
         this.sync = true;
         if (d.state) { this.state = merge(this.state, d.state); this.saveLocal(); document.dispatchEvent(new Event('savi:progress')); }
         this.push();
-      }).catch(e => { if (e !== 401 && tries < 6) setTimeout(() => this.pull(tries + 1), Math.min(30000, 2000 * 2 ** tries)); });
+      }).catch(e => { this.pulled = true; if (e !== 401 && tries < 6) setTimeout(() => this.pull(tries + 1), Math.min(30000, 2000 * 2 ** tries)); });
     },
     // Save to the server. A failed save stays dirty and is retried with back-off, so nothing is lost.
     push() {
@@ -141,6 +142,7 @@
     document.addEventListener('click', e => { if (!me.contains(e.target)) { me.classList.remove('on'); b.setAttribute('aria-expanded', 'false'); } });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') me.classList.remove('on'); });
     document.getElementById('refresh').onclick = refreshAccess;
+    document.getElementById('tourb').onclick = () => { me.classList.remove('on'); if (PAGE) Tour.run(PAGE); else toast('Open a course to see the guide.'); };
   }
   async function refreshAccess() {
     toast('Checking your Whop memberships…');
@@ -154,7 +156,9 @@
   }
 
   /* ---------------- dashboard ---------------- */
+  let PAGE = '';
   async function dashboard() {
+    PAGE = ORDER.some(owns) ? 'dash' : '';
     document.title = 'Your courses · Savi Yeshua';
     const owned = ORDER.filter(owns);
     const courses = {};
@@ -181,10 +185,10 @@
 
     app.innerHTML = `<div class="wrap">
       <section class="hi"><div><span class="tg">Members area</span><h1 class="h1" style="margin-top:12px">${name ? `Welcome back,<br><em>${esc(name)}.</em>` : `Your <em>courses.</em>`}</h1>
-      <p>${owned.length ? 'Everything you own is here. Your progress saves as you go.' : 'You’re signed in with Whop, but no course is unlocked on this account yet.'}</p></div></section>
+      <p>${owned.length ? 'Pick up where you left off, or open a course below. Progress saves on its own.' : 'You’re signed in with Whop, but there’s no course on this account yet.'}</p></div></section>
       ${!owned.length ? `<div class="empty"><h2 class="h2">Just bought it?</h2><p>Access can take a minute to come through from Whop. Make sure you signed in with the same Whop account you paid with, then refresh.</p>
         <div class="row"><button class="btn sm" type="button" id="rf">Refresh my access</button><a class="btn o sm" href="/checkout">See the courses</a><a class="btn o sm" href="/signout">Use a different Whop account</a></div></div>` : ''}
-      ${cont ? `<a class="cont" href="/learn/${cont.course}/${cont.id}"><span class="pl">${I.play}</span><span><small>Continue · ${esc(courses[cont.course].title)}</small><b>${esc(courses[cont.course].lessons[cont.id].title)}</b></span><span class="go">Pick up where you left off →</span></a>` : ''}
+      ${cont ? `<a class="cont" href="/learn/${cont.course}/${cont.id}"><span class="pl">${I.play}</span><span><small>Continue · ${esc(courses[cont.course].title)}</small><b>${esc(courses[cont.course].lessons[cont.id].title)}</b></span><span class="go">Resume →</span></a>` : ''}
       <div class="cards">${ORDER.map(card).join('')}</div>
       <div class="side-links"><a data-discord href="#"><span class="dsc"><svg viewBox="0 0 24 24"><use href="#dsc"/></svg></span>Free Discord</a><a href="/">Main site</a><a href="/terms">Terms</a></div>
     </div>`;
@@ -208,14 +212,15 @@
     };
     const parts = c.parts.map(pt => {
       const ids = pt.modules.flatMap(m => m.lessons), dn = ids.filter(x => P.isDone(x)).length;
-      return `<section class="part"><header><span class="tg">${esc(pt.label || '')}</span><h2>${esc(pt.title)}</h2><span class="pc">${dn}/${ids.length} done</span></header>
+      return `<section class="part" data-part><header><span class="tg">${esc(pt.label || '')}</span><h2>${esc(pt.title)}</h2><span class="pc">${dn}/${ids.length} done</span></header>
         <p>${esc(pt.summary || '')}</p>
         ${pt.modules.map(m => `<div class="mod">${m.title ? `<h3>${esc(m.title)}</h3>` : ''}${m.lessons.map(row).join('')}</div>`).join('')}</section>`;
     }).join('');
     const st = c.stats;
     const perks = c.perks ? `<div class="perks">${c.perks.map(k => `<div class="perk rv"><i>${I[k.icon] || I.playc}</i><div><b>${esc(k.title)}</b><span>${esc(k.text)}</span></div></div>`).join('')}</div>
-      <a class="cont dsc-c rv" data-discord href="#"><span class="pl">${I.discord}</span><span><small>Your Discord perks</small><b>Join Savi’s Discord for your role and 1:1 access</b></span><span class="go">Open Discord →</span></a>` : '';
+      <a class="cont dsc-c rv" id="dscc" data-discord href="#"><span class="pl">${I.discord}</span><span><small>Your Discord perks</small><b>Join Savi’s Discord to get your role and book 1:1 time</b></span><span class="go">Open Discord →</span></a>` : '';
     const incl = id === 'personal-growth' ? `<a class="cont" href="/learn/social-confidence"><span class="pl">${I.play}</span><span><small>Included with your membership</small><b>Social Confidence · live video breakdowns</b></span><span class="go">Open it →</span></a>` : '';
+    PAGE = id === 'personal-growth' ? 'book-home' : 'course';
     if (id === 'personal-growth') return bookHome(c, id, p, nx, started, perks, incl);
     app.innerHTML = `<div class="wrap">
       <a class="crumb" href="/learn">← All courses</a>
@@ -223,8 +228,8 @@
         <div class="st"><span class="pill">${st.lessons} lessons</span>${st.clips ? `<span class="pill">${st.clips} live breakdowns</span>` : ''}${id === 'personal-growth' ? `<span class="pill">Book format</span>` : ''}<span class="pill">~${Math.round(st.minutes / 60 * 10) / 10} hours</span></div></div>
         <div class="pcard"><div class="top"><div><small>Your progress</small><b>${p}%</b></div><div class="ring" style="--p:${p}"><b>${c.order.filter(x => P.isDone(x)).length}/${c.order.length}</b></div></div>
           <div class="bar"><i style="width:${p}%"></i></div>
-          <a class="btn" href="/learn/${id}/${nx}">${started ? 'Continue' : 'Start the course'} <span class="ar"><b>→</b><b>→</b></span></a>
-          <p class="nx">Next: ${esc(c.lessons[nx].title)}</p></div></section>
+          <a class="btn" id="startb" href="/learn/${id}/${nx}">${started ? 'Continue' : 'Start lesson 1'} <span class="ar"><b>→</b></span></a>
+          <p class="nx">${started ? 'Up next' : 'First up'}: ${esc(c.lessons[nx].title)}</p></div></section>
       ${perks}${incl}
       ${parts}
     </div>`;
@@ -236,7 +241,7 @@
     let n = 0;
     const contents = c.parts.map(pt => {
       const ids = pt.modules.flatMap(m => m.lessons), dn = ids.filter(x => P.isDone(x)).length;
-      return `<section class="bc-part rv"><header><span class="bc-pl">${esc(pt.label || '')}</span><h2>${esc(pt.title)}</h2><span class="bc-pc">${dn}/${ids.length} read</span></header>${pt.summary ? `<p class="bc-sum">${esc(pt.summary)}</p>` : ''}
+      return `<section class="bc-part rv" data-part><header><span class="bc-pl">${esc(pt.label || '')}</span><h2>${esc(pt.title)}</h2><span class="bc-pc">${dn}/${ids.length} read</span></header>${pt.summary ? `<p class="bc-sum">${esc(pt.summary)}</p>` : ''}
         ${pt.modules.map(m => `${m.title ? `<h3>${esc(m.title)}</h3>` : ''}<ol>${m.lessons.map(lid => {
           const l = c.lessons[lid]; n++;
           return `<li><a class="bc-ch${P.isDone(lid) ? ' dn' : ''}" href="/learn/${id}/${lid}"><span class="no">${String(n).padStart(2, '0')}</span><span class="tt"><b>${esc(l.title)}</b><small>${esc(l.summary)}</small></span><span class="dots" aria-hidden="true"></span><span class="pg">${P.isDone(lid) ? 'Read ✓' : l.minutes + ' min'}</span></a></li>`;
@@ -250,9 +255,9 @@
           <div class="bk-pages"></div><div class="bk-spine"></div>
         </div><div class="bk-shadow"></div></div>
         <div class="cv-tx"><span class="tg">${esc(c.kicker || '')} · the book</span><h1 class="h1" style="margin-top:12px">Personal <em>Growth.</em></h1><p>${esc(c.tagline)}</p>
-          <div class="st"><span class="pill">${c.stats.lessons} chapters</span><span class="pill">~${Math.round(c.stats.minutes / 60 * 10) / 10} hours of reading</span><span class="pill">Text only</span></div>
+          <div class="st"><span class="pill">${c.stats.lessons} chapters</span><span class="pill">~${Math.round(c.stats.minutes / 60 * 10) / 10} hours of reading</span></div>
           <div class="cv-pr"><div class="ring" style="--p:${p}"><b>${p}%</b></div><div><small>${started ? 'Your bookmark' : 'Start at chapter one'}</small><b>${esc(c.lessons[nx].title)}</b></div></div>
-          <a class="btn" href="/learn/${id}/${nx}">${started ? 'Continue reading' : 'Open the book'} <span class="ar"><b>→</b><b>→</b></span></a></div>
+          <a class="btn" id="startb" href="/learn/${id}/${nx}">${started ? 'Continue reading' : 'Open the book'} <span class="ar"><b>→</b></span></a></div>
       </section>
       ${perks}${incl}
       <div class="bc"><div class="bc-h rv"><span class="tg">Inside the book</span><h2 class="h2" style="margin-top:10px">Contents</h2></div>${contents}</div>
@@ -260,6 +265,7 @@
   }
 
   function locked(id) {
+    PAGE = '';
     const i = INFO[id];
     if (!i) return notFound();
     document.title = `${i.title} · Savi Yeshua`;
@@ -284,6 +290,7 @@
     const ix = c.order.indexOf(lid), prev = c.order[ix - 1], next = c.order[ix + 1];
     const part = c.parts.find(p => p.modules.some(m => m.lessons.includes(lid)));
     P.setLast(cid, lid);
+    PAGE = l.type === 'clip' ? 'clip' : 'page';
     const book = cid === 'personal-growth' && l.type !== 'clip';
     const chap = ix + 1;
     const dir = book ? (lastPage && lastPage.cid === cid ? (ix > lastPage.ix ? 'next' : ix < lastPage.ix ? 'prev' : 'open') : 'open') : '';
@@ -293,8 +300,8 @@
       c.parts.map(pt => `<h4>${esc(pt.title)}</h4>` + pt.modules.map(m => (m.title ? `<h5>${esc(m.title)}</h5>` : '') +
         m.lessons.map(x => `<a href="/learn/${cid}/${x}" class="${x === lid ? 'on ' : ''}${P.isDone(x) ? 'dn' : ''}" data-l="${x}"><span class="d"></span>${esc(c.lessons[x].title)}</a>`).join('')).join('')).join('');
 
-    const head = book ? `<div class="lh bkh"><div class="row"><a class="crumb" style="margin:0" href="/learn/${cid}">← Contents</a><button type="button" class="pill tocb" id="tocb">☰ Chapters</button></div></div>` : `<div class="lh"><div class="row"><a class="crumb" style="margin:0" href="/learn/${cid}">← ${esc(c.title)}</a><button type="button" class="pill tocb" id="tocb">☰ Contents</button></div>
-      <span class="tg">${esc(part?.title || '')} · ${l.type === 'clip' ? 'Live breakdown' : l.minutes + ' min read'}</span>
+    const head = book ? `<div class="lh bkh"><div class="row"><a class="crumb" style="margin:0" href="/learn/${cid}">← Contents</a><button type="button" class="pill tocb" id="tocb">All chapters</button></div></div>` : `<div class="lh"><div class="row"><a class="crumb" style="margin:0" href="/learn/${cid}">← ${esc(c.title)}</a><button type="button" class="pill tocb" id="tocb">All lessons</button></div>
+      <span class="tg">Lesson ${chap} of ${c.order.length} · ${esc(part?.title || '')} · ${l.type === 'clip' ? fmt(l.duration) + ' video' : l.minutes + ' min read'}</span>
       <h1>${esc(l.title)}</h1>${l.summary ? `<p>${esc(l.summary)}</p>` : ''}</div>`;
 
     const foot = `<div class="lf${book ? ' bkf' : ''}"><button type="button" class="btn done-btn" id="dn"></button>
@@ -309,20 +316,25 @@
         <div class="pg-end" aria-hidden="true"><span></span></div>
         <div class="pg-ft"><span>Savi Yeshua</span><span>${chap} / ${c.order.length}</span></div>
       </article>` : `<article class="rd" id="rd">${l.html}</article>`;
-    app.innerHTML = `<div class="wrap lw${book ? ' bkw' : ''}"><nav class="toc" id="toc" aria-label="Course contents">${toc}</nav><div>${head}${body}${foot}</div></div>`;
+    const dock = `<div class="dock" id="dock"><button type="button" id="dk-l" aria-label="All lessons"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Lessons</span></button>
+      ${prev ? `<a href="/learn/${cid}/${prev}" aria-label="Previous lesson"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></a>` : `<span class="off"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></span>`}
+      <span class="pos">${chap}/${c.order.length}</span>
+      ${next ? `<a class="nx" href="/learn/${cid}/${next}" aria-label="Next lesson"><span>Next</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>` : `<a class="nx" href="/learn/${cid}"><span>Finish</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></a>`}</div>`;
+    app.innerHTML = `<div class="wrap lw${book ? ' bkw' : ''}"><nav class="toc" id="toc" aria-label="Course contents">${toc}</nav><div>${head}${body}${foot}</div></div>${dock}`;
     scrollTo(0, 0);
 
     // done button
     const dn = document.getElementById('dn');
-    const paint = () => { const d = P.isDone(lid); dn.classList.toggle('is', d); dn.innerHTML = d ? (book ? 'Read ✓' : 'Completed ✓') : `${book ? 'Mark as read' : 'Mark as complete'} <span class="ar"><b>→</b><b>→</b></span>`; const t = $(`.toc a[data-l="${lid}"]`); if (t) t.classList.toggle('dn', d); };
+    const paint = () => { const d = P.isDone(lid); dn.classList.toggle('is', d); dn.innerHTML = d ? (book ? 'Read ✓' : 'Done ✓') : `${book ? 'Mark as read' : 'Mark as done'}${next ? ' and continue' : ''} <span class="ar"><b>→</b></span>`; const t = $(`.toc a[data-l="${lid}"]`); if (t) t.classList.toggle('dn', d); };
     paint();
     dn.onclick = () => {
       const d = !P.isDone(lid); P.setDone(lid, d); paint();
-      if (d) { toast(next ? 'Nice. On to the next one.' : 'Course finished. Proud of you.'); if (next) setTimeout(() => go(`/learn/${cid}/${next}`), 700); }
+      if (d) { toast(next ? 'Saved. Next lesson…' : 'That’s the last one. Course finished.'); if (next) setTimeout(() => go(`/learn/${cid}/${next}`), 650); }
     };
     // contents drawer (mobile)
     const tocEl = document.getElementById('toc'), tb = document.getElementById('tocb');
     tb.onclick = e => { e.stopPropagation(); tocEl.classList.add('on'); };
+    document.getElementById('dk-l').onclick = e => { e.stopPropagation(); tocEl.classList.add('on'); };
     const closeToc = e => { if (tocEl.classList.contains('on') && (!tocEl.contains(e.target) || e.target.closest('a'))) tocEl.classList.remove('on'); };
     document.addEventListener('click', closeToc);
     const on = tocEl.querySelector('a.on'); if (on) on.scrollIntoView({ block: 'center' });
@@ -345,39 +357,37 @@
     }
 
     let player = null;
-    if (l.type === 'clip') player = clipPlayer(l, cid, lid, () => { if (!P.isDone(lid)) { P.setDone(lid, true); paint(); toast('Breakdown complete ✓'); } });
+    if (l.type === 'clip') player = clipPlayer(l, cid, lid, () => { if (!P.isDone(lid)) { P.setDone(lid, true); paint(); toast('Video watched. Marked as done.'); } });
     cleanup = () => { document.removeEventListener('click', closeToc); if (player) player.destroy(); if (pio) pio.disconnect(); if (bookKey) document.removeEventListener('keydown', bookKey); };
   }
 
   /* ---------------- clip player ---------------- */
   function clipHTML(l) {
-    const tags = [...new Set(l.beats.map(b => b.tag))];
     return `<section class="cp">
       <div class="stage" id="stg">
         <video id="vid" playsinline preload="metadata" poster="${esc(l.poster)}" src="${esc(l.video)}"></video>
         <button class="big" type="button" id="bigp" aria-label="Play"><span>${I.play}</span></button>
-        <div class="live" aria-hidden="true"><div class="bx" id="lbx"><div class="hd"><i class="dot"></i><small>Live</small><span class="chip" id="lchip"></span></div><div class="tx" id="ltx"></div></div></div>
+        <div class="live" aria-hidden="true"><div class="bx" id="lbx"><div class="hd"><span class="chip" id="lchip"></span></div><div class="tx" id="ltx"></div></div></div>
         <div class="ctl" id="ctl">
           <div class="sk" id="sk" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="${Math.round(l.duration)}" aria-valuenow="0">
             <div class="tr"><div class="bf" id="bf"></div><div class="fl" id="fl"></div>${l.beats.map((b, i) => `<span class="mk" data-i="${i}" style="left:${Math.min(100, b.at / l.duration * 100)}%"></span>`).join('')}</div><span class="kn" id="kn"></span>
           </div>
           <div class="cb"><button type="button" id="pp" aria-label="Play">${I.play}</button><button type="button" id="rw" aria-label="Back 5 seconds">${I.back}</button>
             <button type="button" id="mu" aria-label="Mute">${I.vol}</button><span class="tm" id="tm">0:00 / ${fmt(l.duration)}</span>
-            <span class="sp"></span><button type="button" id="spd" aria-label="Playback speed">1×</button><button type="button" id="lt" class="on" aria-label="Live text on video" title="Live text on video">Aa</button><button type="button" id="fs" aria-label="Fullscreen">${I.full}</button></div>
+            <span class="sp"></span><button type="button" id="spd" aria-label="Playback speed">1×</button><button type="button" id="lt" class="on" aria-label="Notes on the video" title="Notes on the video">Notes</button><button type="button" id="fs" aria-label="Fullscreen">${I.full}</button></div>
         </div>
       </div>
-      <div class="feed">
-        <div class="fh"><b><i class="dot"></i>Live breakdown</b><small>Tap any moment to jump to it</small></div>
-        <div class="now" id="now"><div class="hd"><span class="chip READ">READY</span></div><h3>Press play. Each move pops up the second it happens.</h3><p>Sit back and watch. The breakdown explains every move as it happens.</p></div>
-        <ol class="bts" id="bts">${l.beats.map((b, i) => `<li class="bt fu" data-i="${i}"><button type="button"><time>${fmt(b.at)}</time><span class="chip ${esc(b.tag)}">${esc(b.tag)}</span><span>${esc(b.live)}</span></button></li>`).join('')}</ol>
-        <div class="legend">${tags.map(t => `<span class="chip ${esc(t)}">${esc(t)}</span>`).join('')}</div>
+      <div class="feed" id="feed">
+        <div class="fh"><b>Moment by moment</b><small>Tap one to jump to it</small></div>
+        <div class="now" id="now"><h3>Press play.</h3><p>A note shows up on the video at each moment that matters, and the reason it works shows here.</p></div>
+        <ol class="bts" id="bts">${l.beats.map((b, i) => `<li class="bt fu" data-i="${i}"><button type="button"><time>${fmt(b.at)}</time><span class="chip">${esc(b.tag)}</span><span>${esc(b.live)}</span></button></li>`).join('')}</ol>
       </div>
     </section>
     <section class="cx">
-      <div class="bx rp"><span class="tg">What to notice</span><p>${esc(l.summary)}</p><p class="mut" style="font-size:14.5px;margin:0">Watch it through once, then rewatch and tap each moment in the breakdown to see exactly why it works.</p></div>
-      ${l.mistakes?.length ? `<div class="bx"><span class="tg">Don’t do this</span><ul>${l.mistakes.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>` : ''}
-    </section>
-    ${l.both ? `<section class="bth"><span class="tg">Relationship lessons from this clip</span><div class="bth-g"><div class="bth-c him"><b>For him</b><p>${esc(l.both.him)}</p></div><div class="bth-c her"><b>For her</b><p>${esc(l.both.her)}</p></div></div></section>` : ''}${l.html ? `<article class="rd" style="margin-top:28px">${l.html}</article>` : ''}`;
+      <div class="nt"><h3>What to notice</h3><p>${esc(l.summary)}</p><p class="mut">Watch it once straight through. Then tap through the moments and rewatch the ones you’d get wrong.</p></div>
+      ${l.mistakes?.length ? `<div class="nt"><h3>Don’t do this</h3><ul>${l.mistakes.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>` : ''}
+      ${l.both ? `<div class="nt"><h3>For him</h3><p>${esc(l.both.him)}</p></div><div class="nt"><h3>For her</h3><p>${esc(l.both.her)}</p></div>` : ''}
+    </section>${l.html ? `<article class="rd" style="margin-top:28px">${l.html}</article>` : ''}`;
   }
 
   function clipPlayer(l, cid, lid, onDone) {
@@ -419,21 +429,16 @@
     sk.addEventListener('keydown', e => { if (e.key === 'ArrowRight') v.currentTime += 5; if (e.key === 'ArrowLeft') v.currentTime -= 5; });
     bts.forEach(li => li.querySelector('button').onclick = () => { const b = B[+li.dataset.i]; v.currentTime = Math.max(0, b.at - 0.15); if (v.paused) v.play().catch(() => {}); if (innerWidth < 900) stg.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); });
 
-    const type = text => {
-      clearInterval(typeT);
-      if (RM) { ltx.textContent = text; return; }
-      let i = 0; ltx.innerHTML = '<span class="c"></span>';
-      typeT = setInterval(() => { i += 2; ltx.innerHTML = esc(text.slice(0, i)) + (i < text.length ? '<span class="c"></span>' : ''); if (i >= text.length) clearInterval(typeT); }, 18);
-    };
+    const type = text => { ltx.textContent = text; };
     const show = i => {
       if (i === cur) return; cur = i;
       bts.forEach((li, k) => { li.classList.toggle('cur', k === i); li.classList.toggle('fu', k > i); });
       marks.forEach((m, k) => m.classList.toggle('ps', k <= i));
       if (i < 0) { lbx.classList.remove('on'); return; }
       const b = B[i];
-      lchip.className = `chip ${b.tag}`; lchip.textContent = b.tag;
+      lchip.textContent = b.tag;
       lbx.classList.remove('on'); void lbx.offsetWidth; lbx.classList.add('on'); type(b.live);
-      now.innerHTML = `<div class="hd"><span class="chip ${esc(b.tag)}">${esc(b.tag)}</span><time>${fmt(b.at)}</time></div><h3>${esc(b.live)}</h3><p><b>Why it works:</b> ${esc(b.why)}</p>`;
+      now.innerHTML = `<div class="hd"><span class="chip">${esc(b.tag)}</span><time>${fmt(b.at)}</time></div><h3>${esc(b.live)}</h3><p><b>Why it works:</b> ${esc(b.why)}</p>`;
       const el = bts[i]; const box = $('#bts');
       if (el && box) box.scrollTo({ top: box.scrollTop + el.getBoundingClientRect().top - box.getBoundingClientRect().top - 8, behavior: RM ? 'auto' : 'smooth' });
     };
@@ -468,6 +473,107 @@
     return { destroy() { document.removeEventListener('keydown', key); cancelAnimationFrame(raf); clearInterval(typeT); clearTimeout(idleT); try { if (!v.paused) P.setLast(cid, lid, Math.floor(v.currentTime)); v.pause(); } catch (e) {} } };
   }
 
+
+  /* ---------------- first-visit guide ----------------
+     A short walkthrough the first time someone sees each kind of page (dashboard, course, video lesson, book page).
+     Seen-flags are kept in this browser and in their saved progress, so it doesn't come back on another device.
+     "Show me around" in the account menu replays it. */
+  const TOURS = {
+    dash: [
+      ['.cards .cc', 'Your courses', 'Everything you own is here. Tap a course to open it. Personal Growth members get Social Confidence too.'],
+      ['.cont', 'Pick up where you left off', 'This always takes you back to the last lesson you had open.'],
+      ['#avb', 'Your account', 'Just bought something and don’t see it? Tap here and choose “Refresh my access”. You can also replay this guide from here.']
+    ],
+    course: [
+      ['#startb', 'Start here', 'This button always takes you to your next lesson, so you never have to work out where you were.'],
+      ['[data-part] .mod', 'Every lesson, in order', 'Lessons are short. A tick means you’ve finished it. You can open any of them at any time.'],
+      ['#dscc', 'Your Discord perks', 'Join the Discord with your Whop account to get your member role and set up 1:1 time with Savi.'],
+      ['#avb', 'Your account', 'Refresh your access, sign out, or replay this guide from here.']
+    ],
+    'book-home': [
+      ['#startb', 'Open the book', 'This opens the next chapter you haven’t read. Your place is saved like a bookmark.'],
+      ['[data-part] ol', 'Contents', 'All 35 chapters. Read them in order or jump to the one you need.'],
+      ['#dscc', 'Your 1:1 time', 'Join the Discord with your Whop account to get your role and book coaching calls with Savi.'],
+      ['#avb', 'Your account', 'Refresh your access, sign out, or replay this guide from here.']
+    ],
+    clip: [
+      ['#stg', 'Watch the video', 'Press play. A note pops up on the video at each moment that matters. “Notes” in the player turns them off.'],
+      ['#feed', 'Every moment, listed', 'Tap any moment to jump straight to it. The reason it works shows at the top.'],
+      ['#dn', 'Done? Keep going', 'Watch most of the video and it’s marked done for you. This button marks it and opens the next lesson.'],
+      ['#dock', 'Get around', 'Open the full lesson list, or go back and forward from here.'],
+      ['#toc', 'All lessons', 'The full list is always here. Ticks show what you’ve finished.']
+    ],
+    page: [
+      ['#rd', 'Read it like a book', 'Scroll to read. On a keyboard, the ← and → keys turn the page.'],
+      ['#dn', 'Mark it read', 'This saves your place and opens the next chapter.'],
+      ['#dock', 'Get around', 'Open the chapter list, or go back and forward from here.'],
+      ['#toc', 'Chapters', 'Every chapter is listed here, with a tick on the ones you’ve read.']
+    ]
+  };
+  const Tour = (() => {
+    let box = null, hole = null, card = null, steps = [], i = 0, name = '', onKey = null, onMove = null, lastFocus = null;
+    const flag = n => `savi:tour:${ME && ME.user ? ME.user.id : ''}:${n}`;
+    const seen = n => { try { if (localStorage.getItem(flag(n))) return true; } catch (e) {} return !!P.note('_tour_' + n); };
+    const mark = n => { try { localStorage.setItem(flag(n), '1'); } catch (e) {} P.setNote('_tour_' + n, '1'); };
+    const vis = sel => { const e = document.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden' && r.right > 0 && r.left < innerWidth ? e : null; };
+    function place() {
+      if (!box) return;
+      const t = document.querySelector(steps[i][0]); if (!t) return;
+      const r = t.getBoundingClientRect(), pad = 8;
+      const top = Math.max(r.top - pad, 4), bottom = Math.min(r.bottom + pad, innerHeight - 4);
+      Object.assign(hole.style, { left: (r.left - pad) + 'px', top: top + 'px', width: (r.width + pad * 2) + 'px', height: Math.max(bottom - top, 20) + 'px' });
+      const cw = Math.min(340, innerWidth - 24); card.style.width = cw + 'px'; const ch = card.offsetHeight;
+      let y = bottom + 12;
+      if (y + ch > innerHeight - 12) y = top - ch - 12;
+      if (y < 12) y = innerHeight - ch - 12;
+      const x = Math.min(Math.max(r.left, 12), innerWidth - cw - 12);
+      Object.assign(card.style, { left: x + 'px', top: Math.max(12, y) + 'px' });
+    }
+    function show(k) {
+      i = k;
+      const [sel, title, text] = steps[i];
+      const t = document.querySelector(sel);
+      const r = t.getBoundingClientRect();
+      if (r.top < 70 || r.bottom > innerHeight - 20) t.scrollIntoView({ block: r.height > innerHeight * .7 ? 'start' : 'center', behavior: 'auto' });
+      card.innerHTML = `<small>${i + 1} of ${steps.length}</small><h3 id="tour-t">${title}</h3><p>${text}</p>
+        <div class="tour-b"><button type="button" data-t="skip">${i === steps.length - 1 ? '' : 'Skip'}</button><span>${i ? '<button type="button" data-t="back">Back</button>' : ''}<button type="button" class="btn sm" data-t="next">${i === steps.length - 1 ? 'Got it' : 'Next'}</button></span></div>`;
+      requestAnimationFrame(() => { place(); card.querySelector('[data-t="next"]').focus({ preventScroll: true }); });
+    }
+    function end(keep) {
+      if (!box) return;
+      if (keep !== false) mark(name);
+      removeEventListener('resize', onMove); removeEventListener('scroll', onMove, true); document.removeEventListener('keydown', onKey, true);
+      box.remove(); box = null;
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+    function run(n) {
+      end(false);
+      steps = (TOURS[n] || []).filter(st => vis(st[0]));
+      if (!steps.length) return;
+      name = n; lastFocus = document.activeElement;
+      box = document.createElement('div'); box.className = 'tour'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'tour-t');
+      box.innerHTML = '<div class="tour-hole"></div><div class="tour-card"></div>';
+      document.body.appendChild(box);
+      hole = box.firstChild; card = box.lastChild;
+      card.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; const a = b.dataset.t; if (a === 'skip') end(); else if (a === 'back') show(i - 1); else if (i < steps.length - 1) show(i + 1); else end(); });
+      box.addEventListener('click', e => { if (e.target === box || e.target === hole) { if (i < steps.length - 1) show(i + 1); else end(); } });
+      let q = 0; onMove = () => { if (!q) q = requestAnimationFrame(() => { q = 0; place(); }); };
+      onKey = e => { if (e.key === 'Escape') { e.preventDefault(); end(); } else if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); if (i < steps.length - 1) show(i + 1); else end(); } else if (e.key === 'ArrowLeft' && i) { e.preventDefault(); e.stopPropagation(); show(i - 1); } };
+      addEventListener('resize', onMove); addEventListener('scroll', onMove, true); document.addEventListener('keydown', onKey, true);
+      show(0);
+    }
+    // first visit only: wait for saved progress to load so a returning member on a new device isn't shown it again
+    async function auto(n, my) {
+      if (!n || !TOURS[n]) return;
+      const t0 = Date.now();
+      while (!P.pulled && Date.now() - t0 < 2500) await new Promise(r => setTimeout(r, 150));
+      await new Promise(r => setTimeout(r, 500));
+      if (my !== seq || seen(n) || box) return;
+      run(n);
+    }
+    return { auto, run, end, active: () => !!box };
+  })();
+
   function discordLinks() { $$('[data-discord]').forEach(a => { a.href = S.DISCORD || '#'; a.target = '_blank'; a.rel = 'noopener'; }); }
 
   /* ---------------- router ---------------- */
@@ -475,6 +581,7 @@
   async function route() {
     const my = ++seq;
     if (cleanup) { try { cleanup(); } catch (e) {} cleanup = null; }
+    Tour.end(false); PAGE = '';
     const parts = location.pathname.replace(/\/+$/, '').split('/').filter(Boolean); // ['learn', course?, lesson?]
     const [, cid, lid] = parts;
     try {
@@ -489,6 +596,7 @@
     }
     discordLinks();
     if (window.saviReveal) saviReveal(app);
+    if (my === seq) Tour.auto(PAGE, my);
   }
   document.addEventListener('savi:progress', () => { if (!/\/learn\/[^/]+\/[^/]+/.test(location.pathname)) route(); });
 

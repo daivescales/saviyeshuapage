@@ -9,19 +9,15 @@ window.SAVI = {
   COURSES: {
     'social-confidence': {
       plan: 'plan_wwWrpag0EX5Uj', title: 'Social Confidence', price: 250,
-      tag: 'The Read · real-time video breakdowns',
-      line: 'Real approaches with live text breaking down every move as it happens, relationship lessons for men and women, plus exclusive Discord roles and 1:1 chats and calls with Savi.',
-      img: '/assets/course-social', alt: 'Social Confidence Masterclass: Talk, Connect, Dominate',
-      inc: ['10 real approaches with real-time video breakdowns, move by move', 'Exclusive Discord server roles', '1:1 chats and calls with Savi', 'Relationship lessons for men and women on every clip', 'The Savi Effect: 8 episodes in his own words', 'Lifetime access through Whop'],
-      stats: [['10', 'live breakdowns'], ['1:1', 'chats & calls with Savi'], ['18', 'lessons']]
+      tag: 'Video course',
+      line: 'Ten of my real approaches, broken down second by second, with lessons for him and for her on every clip.',
+      img: '/assets/course-social', alt: 'Social Confidence course cover'
     },
     'personal-growth': {
-      plan: 'plan_K19MY3wApGY0C', title: 'Personal Growth', price: 450, badge: 'Social Confidence included',
-      tag: 'Personal brand course + 1:1 with Savi',
-      line: '1:1 coaching calls and 1:1 chats with Savi inside Discord, exclusive server roles, the full personal brand course, and FULL ACCESS to the $250 Social Confidence course.',
-      img: '/assets/course-brand', alt: 'Personal Brand Blueprint: Build, Grow, Monetize',
-      inc: ['1:1 coaching calls with Savi inside Discord', '1:1 chats with Savi himself in Discord', 'Exclusive Discord server roles', 'FULL ACCESS to the $250 Social Confidence course', 'The Viral Code + The Brand Blueprint: 35 chapters, laid out like a book', 'A 90-day roadmap, week by week', 'Lifetime access through Whop'],
-      stats: [['1:1', 'coaching calls'], ['35', 'chapters'], ['$250', 'course included']]
+      plan: 'plan_K19MY3wApGY0C', title: 'Personal Growth', price: 450, badge: 'Includes Social Confidence',
+      tag: 'Book + 1:1 coaching',
+      line: 'How I grew my pages, written as a 35-chapter book, plus 1:1 coaching calls with me. Social Confidence comes with it.',
+      img: '/assets/course-brand', alt: 'Personal Growth course cover'
     }
   },
   // Consent wording logged by /api/consent when someone ticks the box and pays.
@@ -50,16 +46,5 @@ window.SAVI = {
     io.observe(el);
   });
   saviReveal();
-
-  // tab title calls them back when they tab away (not inside the members area)
-  if (document.body.dataset.app !== 'learn') {
-  const base = document.title, away = ['👀 come back…', 'you were about to get it', 'it’s not luck. come back.', 'savi’s still talking…'];
-  let k = 0, tm = 0, bt = 0;
-  document.addEventListener('visibilitychange', () => {
-    clearInterval(tm); clearTimeout(bt);
-    if (document.hidden) { k = 0; document.title = away[0]; tm = setInterval(() => { k = (k + 1) % away.length; document.title = away[k]; }, 1800); }
-    else { document.title = 'welcome back 👋'; bt = setTimeout(() => document.title = base, 1400); }
-  });
-  }
 
 })();
