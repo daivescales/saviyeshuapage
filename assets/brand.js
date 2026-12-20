@@ -78,22 +78,72 @@
       tick(); setInterval(tick, 1000);
     }
 
-    /* a few floating hearts: <section data-hearts="8"> (brand detail, used sparingly) */
+    /* a few floating hearts: <section data-hearts="8"> (brand detail, used sparingly; the number is a maximum).
+       Hearts only rise in the empty vertical lanes of a section: every line of text, image, button and card is
+       measured, and a heart goes only where nothing sits anywhere above or below it. No room (phones) = no hearts. */
     if (!RM) document.querySelectorAll('[data-hearts]').forEach(function (box) {
-      var n = +box.getAttribute('data-hearts') || 6, layer = document.createElement('div'), r = function (a, b) { return a + Math.random() * (b - a); };
-      var cols = (box.getAttribute('data-hearts-c') || '#ff5c8a,#ff8fb1,#d9101c').split(',');
+      var max = +box.getAttribute('data-hearts') || 6, layer = document.createElement('div'), r = function (a, b) { return a + Math.random() * (b - a); };
+      var cols = (box.getAttribute('data-hearts-c') || '#ff5c8a,#ff8fb1,#e8344f').split(',');
+      var PAD = 30, MIN = 34, hearts = [];
       layer.className = 'hearts'; layer.setAttribute('aria-hidden', 'true');
-      for (var i = 0; i < n; i++) {
-        var h = document.createElement('i'), d = r(14, 26);
-        h.style.cssText = '--x:' + r(2, 96).toFixed(1) + '%;--s:' + r(9, 17).toFixed(0) + 'px;--d:' + d.toFixed(1) + 's;--dl:-' + r(0, d).toFixed(1) + 's;--o:' + r(.18, .42).toFixed(2) + ';--sw:' + r(6, 18).toFixed(0) + 'px;--r:' + r(-18, 18).toFixed(0) + 'deg;--c:' + cols[i % cols.length];
-        h.innerHTML = HEART;
-        layer.appendChild(h);
-      }
       if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
       box.insertBefore(layer, box.firstChild);
-      var size = function () { layer.style.setProperty('--bh', (box.offsetHeight + 60) + 'px'); };
-      size();
-      if (window.ResizeObserver) new ResizeObserver(size).observe(box);
+
+      var MEDIA = /^(IMG|SVG|VIDEO|CANVAS|BUTTON|INPUT|TEXTAREA|SELECT|IFRAME|PICTURE|FIGURE)$/;
+      var lanes = function () {
+        var bx = box.getBoundingClientRect(), W = bx.width, spans = [], range = document.createRange();
+        var add = function (rc) { if (rc.width && rc.height) spans.push([rc.left - bx.left - PAD, rc.right - bx.left + PAD]); };
+        var walk = function (el) {
+          for (var c = el.firstChild; c; c = c.nextSibling) {
+            if (c.nodeType === 3) {
+              if (/\S/.test(c.nodeValue)) { range.selectNodeContents(c); Array.prototype.forEach.call(range.getClientRects(), add); }
+            } else if (c.nodeType === 1 && c !== layer && !c.classList.contains('blob')) {
+              var cs = getComputedStyle(c);
+              if (cs.display === 'none') continue;
+              // media, controls and anything drawn as a card or pill count as a whole block
+              if (MEDIA.test(c.tagName.toUpperCase()) || (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent') ||
+                  cs.backgroundImage !== 'none' || parseFloat(cs.borderTopWidth) > 0 || cs.boxShadow !== 'none') add(c.getBoundingClientRect());
+              if (!MEDIA.test(c.tagName.toUpperCase())) walk(c);
+            }
+          }
+        };
+        walk(box);
+        spans.sort(function (a, b) { return a[0] - b[0]; });
+        var free = [], x = 6;
+        spans.forEach(function (s) { if (s[0] > x) free.push([x, s[0]]); x = Math.max(x, s[1]); });
+        if (W - 6 > x) free.push([x, W - 6]);
+        return free.filter(function (f) { return f[1] - f[0] >= MIN; });
+      };
+
+      var place = function () {
+        layer.style.setProperty('--bh', (box.offsetHeight + 60) + 'px');
+        var free = lanes(), total = free.reduce(function (t, f) { return t + f[1] - f[0]; }, 0);
+        // roughly one heart per 90px of open lane, never more than the section asks for
+        var n = Math.min(max, Math.floor(total / 90) + (total >= MIN ? 1 : 0));
+        while (hearts.length < n) {
+          var h = document.createElement('i'), d = r(18, 30), i = hearts.length;
+          h.style.cssText = '--s:' + r(11, 16).toFixed(0) + 'px;--d:' + d.toFixed(1) + 's;--dl:-' + r(0, d).toFixed(1) + 's;--o:' + r(.22, .38).toFixed(2) + ';--sw:' + r(4, 9).toFixed(0) + 'px;--r:' + r(-10, 10).toFixed(0) + 'deg;--c:' + cols[i % cols.length];
+          h.innerHTML = HEART; layer.appendChild(h); hearts.push(h);
+        }
+        hearts.forEach(function (h, i) {
+          if (i >= n) { h.hidden = true; return; }
+          h.hidden = false;
+          // spread hearts over the lanes by width, then a random spot inside the lane (heart + sway must fit)
+          var pick = (i + .5) / n * total, k = 0;
+          while (k < free.length - 1 && pick > free[k][1] - free[k][0]) { pick -= free[k][1] - free[k][0]; k++; }
+          var f = free[k], m = parseFloat(h.style.getPropertyValue('--s')) / 2 + parseFloat(h.style.getPropertyValue('--sw')) + 2;
+          var lo = f[0] + m, hi = f[1] - m;
+          h.style.left = (hi > lo ? r(lo, hi) : (f[0] + f[1]) / 2) - parseFloat(h.style.getPropertyValue('--s')) / 2 + 'px';
+        });
+      };
+
+      var t, later = function () { clearTimeout(t); t = setTimeout(place, 180); };
+      place();
+      // measure again once fonts, images and the reveal animations have settled
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
+      addEventListener('load', later); setTimeout(later, 1600);
+      var lastW = innerWidth;
+      if (window.ResizeObserver) new ResizeObserver(function () { if (innerWidth !== lastW) { lastW = innerWidth; later(); } else layer.style.setProperty('--bh', (box.offsetHeight + 60) + 'px'); }).observe(box);
     });
   });
 

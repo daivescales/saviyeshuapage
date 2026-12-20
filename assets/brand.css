@@ -20,11 +20,12 @@ html.lb-on .mm{padding-top:140px}
 .code.lt{border-color:rgba(12,11,10,.35);color:#0c0b0a}
 .code.lt:hover{background:#0c0b0a;color:#fff;border-color:#0c0b0a}
 
-/* floating hearts (sparingly) */
+/* floating hearts (sparingly; brand.js keeps them in the empty lanes, never over or behind text) */
 .hearts{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.hearts i{position:absolute;left:var(--x);bottom:-28px;width:var(--s);height:var(--s);color:var(--c);opacity:0;animation:hfl var(--d) linear var(--dl) infinite;will-change:transform,opacity}
+.hearts i{position:absolute;left:0;bottom:-28px;width:var(--s);height:var(--s);color:var(--c);opacity:0;animation:hfl var(--d) linear var(--dl) infinite;will-change:transform,opacity}
+.hearts i[hidden]{display:none}
 .hearts i svg{display:block;width:100%;height:100%;fill:currentColor;animation:hsw calc(var(--d)/3) ease-in-out infinite alternate}
-@keyframes hfl{0%{transform:translateY(0) rotate(var(--r));opacity:0}12%{opacity:var(--o)}80%{opacity:var(--o)}100%{transform:translateY(calc(var(--bh,800px)*-1)) rotate(calc(var(--r)*-1));opacity:0}}
+@keyframes hfl{0%{transform:translateY(0) rotate(var(--r)) scale(.8);opacity:0}15%{opacity:var(--o)}75%{opacity:var(--o)}100%{transform:translateY(calc(var(--bh,800px)*-1)) rotate(calc(var(--r)*-1)) scale(1);opacity:0}}
 @keyframes hsw{from{transform:translateX(calc(var(--sw)*-1))}to{transform:translateX(var(--sw))}}
 [data-hearts]>*:not(.hearts){position:relative;z-index:1}
 
