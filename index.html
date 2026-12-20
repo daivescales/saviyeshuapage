@@ -100,12 +100,7 @@ html.lb-on .hero{padding-top:calc(var(--nh) + 36px + clamp(40px,7vh,84px))}
 @keyframes dr1{to{transform:translate(-110px,90px) scale(1.18)}}
 @keyframes dr2{to{transform:translate(120px,-60px) scale(1.1)}}
 .hg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(40px,6vw,88px);align-items:center}
-.who{display:inline-flex;align-items:center;gap:12px;margin-bottom:26px;padding:6px 16px 6px 6px;border-radius:99px;background:var(--card);box-shadow:0 0 0 1px var(--ln),0 10px 24px -16px rgba(12,11,10,.4);font-size:14.5px;color:var(--mut)}
-.who .av{position:relative;flex:none}
-.who img{width:32px;height:32px;border-radius:50%;object-fit:cover}
-.who .av::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--red);animation:ring 2.4s var(--e) infinite}
 @keyframes ring{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.5);opacity:0}}
-.who b{font-weight:600;color:var(--ink)}
 .h1{font:800 clamp(46px,6.8vw,94px)/.96 var(--d);letter-spacing:-.05em;max-width:13ch;text-wrap:balance}
 .h1 .hw{position:relative;display:inline-block;font-size:1.08em;color:var(--red);transform:rotate(-2deg);margin-top:.06em}
 .uw{position:absolute;left:0;right:0;bottom:-.08em;width:100%;height:.28em;overflow:visible}
@@ -118,6 +113,8 @@ html.lb-on .hero{padding-top:calc(var(--nh) + 36px + clamp(40px,7vh,84px))}
 .trust span{display:inline-flex;align-items:center;gap:7px}
 .trust svg{width:16px;height:16px;fill:none;stroke:var(--red);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .trust b{color:var(--ink);font-weight:600}
+.whp{flex:none;width:18px;height:18px;border-radius:5px;box-shadow:0 2px 6px -2px rgba(250,70,22,.55)}
+.wn{color:var(--ink);font-weight:600}
 .hv{position:relative;justify-self:center;width:min(100%,320px);perspective:1000px}
 .hv .fl{animation:flt 6s ease-in-out infinite}
 @keyframes flt{50%{transform:translateY(-12px)}}
@@ -286,12 +283,24 @@ html.js .cd.in li{opacity:1;transform:none}
 /* about */
 .ab{position:relative;overflow:hidden}
 .abg{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,6vw,90px);align-items:center}
-.pol{position:relative;justify-self:center;width:min(100%,400px)}
-.pol .fm{position:relative;padding:12px 12px 64px;border-radius:8px;background:#fff;box-shadow:0 50px 80px -40px rgba(12,11,10,.55),0 0 0 1px var(--ln);transform:rotate(-3deg);transition:transform .7s var(--e)}
-.pol:hover .fm{transform:rotate(0) scale(1.02)}
-.pol img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
-.pol .cp{position:absolute;left:0;right:0;bottom:16px;text-align:center;font:700 28px/1 var(--hw);color:var(--ink)}
-.pol .tape{position:absolute;top:-14px;left:50%;width:110px;height:30px;margin-left:-55px;background:rgba(217,16,28,.82);transform:rotate(-4deg);box-shadow:0 6px 12px -6px rgba(0,0,0,.4)}
+.pol{position:relative;justify-self:center;width:min(100%,420px);margin:26px 0 0}
+.pol .hang{position:relative;transform-origin:50% 0;animation:hang 7s ease-in-out infinite}
+@keyframes hang{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(-1.2deg)}}
+.pol .pf{position:relative;padding:16px 16px 76px;background:linear-gradient(160deg,#fffefb 0%,#fbf6ec 100%);border-radius:3px;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(12,11,10,.07),0 2px 4px rgba(12,11,10,.08),0 28px 40px -22px rgba(12,11,10,.45),0 70px 90px -50px rgba(12,11,10,.55);transition:transform .7s var(--e),box-shadow .7s var(--e)}
+.pol:hover .pf{transform:rotate(2.2deg) scale(1.025);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(12,11,10,.07),0 2px 4px rgba(12,11,10,.08),0 40px 60px -26px rgba(12,11,10,.5),0 90px 110px -50px rgba(12,11,10,.6)}
+.pol .ph{position:relative;overflow:hidden;aspect-ratio:1;border-radius:2px;background:#1a1714;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.pol .ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:contrast(1.04) saturate(1.06);transition:transform 1.2s var(--e)}
+.pol:hover .ph img{transform:scale(1.05)}
+.pol .ph::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 0 60px rgba(0,0,0,.28);background:linear-gradient(180deg,rgba(255,236,214,.08),rgba(0,0,0,0) 40%)}
+.pol .ph::after{content:'';position:absolute;top:0;bottom:0;left:-60%;z-index:2;width:45%;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.34) 50%,rgba(255,255,255,0));transform:skewX(-16deg);animation:glint 7s var(--e) 2s infinite}
+@keyframes glint{0%,70%{left:-60%}100%{left:130%}}
+.pol .cp{position:absolute;left:14px;right:14px;bottom:20px;display:flex;align-items:center;justify-content:center;gap:8px;font:700 31px/1 var(--hw);color:var(--ink);transform:rotate(-1.5deg)}
+.pol .cp svg{flex:none;width:20px;height:20px;fill:var(--red);animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,60%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(.96)}45%{transform:scale(1.12)}}
+.pol .tape{position:absolute;z-index:4;top:-17px;width:128px;height:38px;pointer-events:none;-webkit-clip-path:polygon(3% 0,97% 4%,100% 22%,96% 40%,100% 60%,97% 80%,99% 100%,2% 96%,0 78%,4% 58%,0 38%,3% 18%);clip-path:polygon(3% 0,97% 4%,100% 22%,96% 40%,100% 60%,97% 80%,99% 100%,2% 96%,0 78%,4% 58%,0 38%,3% 18%)}
+.pol .tape.t1{left:-38px;transform:rotate(-38deg);background:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 6px,rgba(255,255,255,0) 6px 12px),linear-gradient(180deg,rgba(232,30,42,.86),rgba(196,12,22,.86))}
+.pol .tape.t2{right:-38px;transform:rotate(36deg);background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 6px,rgba(255,255,255,0) 6px 12px),linear-gradient(180deg,rgba(244,233,214,.88),rgba(226,212,188,.88))}
+.pol .tape::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 45%,rgba(0,0,0,.06))}
 .pol .st{position:absolute;z-index:2;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:#fff;box-shadow:0 18px 30px -14px rgba(0,0,0,.6);animation:flt 5s ease-in-out infinite}
 .pol .st.s1{right:-26px;top:12%;width:104px;height:104px;text-align:center;font:800 24px/1 var(--d);letter-spacing:-.03em;background:var(--red);animation-delay:-2s}
 .pol .st.s1 small{display:block;margin-top:4px;font:600 11px/1.2 var(--s);letter-spacing:0}
@@ -394,11 +403,10 @@ footer a:hover{color:#fff}
 <main id="top">
 <section class="hero" id="hero" data-hearts="8"><span class="blob a"></span><span class="blob b"></span><div class="w hg">
 <div>
-<p class="who rv"><span class="av"><img src="/assets/savi-sm.jpg" alt=""></span><span><b>Savi Yeshua</b> · 27.8M views on one video</span></p>
 <h1 class="h1 rv" data-split>I walk up to strangers with the camera rolling. <span class="hw">Here’s how.<svg class="uw" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 13C48 5 120 3 197 10"/></svg></span></h1>
 <p class="q rv"><b>Social Confidence</b> breaks down ten of my real approaches, moment by moment. <b>Personal Growth</b> is how I grew the pages, with 1:1 coaching from me, and it includes Social Confidence.</p>
 <div class="ctas rv"><a class="btn big sh" href="#courses">Choose your course<span class="ar"><svg><use href="#arr"/></svg></span></a><a class="btn big o" href="#proof">Watch the videos</a></div>
-<p class="trust rv" id="hfine"><span><svg viewBox="0 0 24 24"><path d="M13 3 4 14h7l-1 7 9-11h-7z"/></svg>Instant access</span><span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure checkout by Whop</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>One payment, yours to keep</span></p>
+<p class="trust rv" id="hfine"><span><svg viewBox="0 0 24 24"><path d="M13 3 4 14h7l-1 7 9-11h-7z"/></svg>Instant access</span><span><img class="whp" src="/assets/whop.svg" alt="" width="18" height="18">Secure checkout by <b class="wn">Whop</b></span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>One payment, yours to keep</span></p>
 </div>
 <div class="hv rv zm" id="hvw">
 <div class="fl"><button class="fr" type="button" data-open="0" aria-label="Watch the first video with sound" style="background-image:url(/assets/reel-1.jpg)"><video id="hv" muted loop playsinline preload="none" poster="/assets/reel-1.jpg" data-src="/assets/videos/reel-1-loop.mp4"></video>
@@ -445,7 +453,7 @@ footer a:hover{color:#fff}
 </ul>
 <a class="btn big sh" href="/checkout/personal-growth">Get Personal Growth<span class="ar"><svg><use href="#arr"/></svg></span></a></div></article>
 </div>
-<p class="tr rv"><span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure checkout by Whop</span><span><svg viewBox="0 0 24 24"><path d="M13 3 4 14h7l-1 7 9-11h-7z"/></svg>Instant access</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Yours to keep, no subscription</span></p>
+<p class="tr rv"><span><img class="whp" src="/assets/whop.svg" alt="" width="18" height="18">Secure checkout by <b class="wn">Whop</b></span><span><svg viewBox="0 0 24 24"><path d="M13 3 4 14h7l-1 7 9-11h-7z"/></svg>Instant access</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Yours to keep, no subscription</span></p>
 </div></section>
 
 <section class="hw2 pad" id="inside"><div class="w hwg">
@@ -461,7 +469,7 @@ footer a:hover{color:#fff}
 </div></section>
 
 <section class="ab pad" id="about" data-hearts="6"><div class="w abg">
-<figure class="pol rv zm"><div class="fm"><span class="tape"></span><picture><source type="image/webp" srcset="/assets/savi-portrait.webp"><img src="/assets/savi-portrait.jpg" alt="Savi Yeshua" width="640" height="800" loading="lazy" decoding="async"></picture><figcaption class="cp">that’s me, Savi</figcaption></div>
+<figure class="pol rv zm"><div class="hang"><div class="pf"><span class="tape t1" aria-hidden="true"></span><span class="tape t2" aria-hidden="true"></span><div class="ph"><picture><source type="image/webp" srcset="/assets/savi-square.webp"><img src="/assets/savi.jpg" alt="Savi Yeshua" width="800" height="800" loading="lazy" decoding="async"></picture></div><p class="cp">that’s me, Savi<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#hrt"/></svg></p></div></div>
 <span class="st s1" aria-hidden="true"><span>27.8M<small>views, one video</small></span></span>
 <span class="st s2" aria-hidden="true"><svg viewBox="0 0 100 180"><use href="#ankh"/></svg></span></figure>
 <div class="abt"><div class="rv"><span class="lb">Who is Savi</span><h2 class="h2" data-split style="margin-bottom:22px">Why learn this <em>from me?</em></h2></div>

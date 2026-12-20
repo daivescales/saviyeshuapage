@@ -112,6 +112,8 @@ html.lb-on .pn{top:calc(var(--nh) + 56px)}
 .trust{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;color:var(--mut);font-size:13px}
 .trust span{display:inline-flex;align-items:center;gap:6px}
 .trust svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.trust .whp{flex:none;width:16px;height:16px;border-radius:4px}
+.trust b{color:var(--ink);font-weight:600}
 .alt{padding:14px 22px 18px;font-size:14px;color:var(--mut);text-align:center}
 .alt a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
@@ -178,7 +180,6 @@ const LA = window.SAVI_LAUNCH || { active: false };
 const PROMO = window.SAVI_PROMO;
 const app = $('app');
 const ck = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
-const lockIc = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const money = n => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
 const pic = c => `<picture><source type="image/webp" srcset="${c.img}-800.webp 800w, ${c.img}-1600.webp 1600w" sizes="(min-width:920px) 560px, 100vw"><img src="${c.img}-800.jpg" srcset="${c.img}-800.jpg 800w, ${c.img}-1600.jpg 1600w" sizes="(min-width:920px) 560px, 100vw" alt="${c.alt}" width="1600" height="900" decoding="async"></picture>`;
 
@@ -239,7 +240,7 @@ app.innerHTML = `
       </div>
     </div>
     <p class="err" id="err" role="alert"></p>
-    <div class="trust"><span>${lockIc}Secure checkout by Whop</span><span><svg viewBox="0 0 24 24"><path d="M13 3 4 14h7l-1 7 9-11h-7z"/></svg>Instant access</span></div>
+    <div class="trust"><span><img class="whp" src="/assets/whop.svg" alt="" width="16" height="16">Secure checkout by <b>Whop</b></span><span><svg viewBox="0 0 24 24"><path d="M13 3 4 14h7l-1 7 9-11h-7z"/></svg>Instant access</span></div>
   </section>
   <p class="alt">Already bought it? <a href="/signin">Sign in</a></p>
 </aside>`;
