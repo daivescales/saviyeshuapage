@@ -43,3 +43,35 @@ html.lb-on .mm{padding-top:140px}
 .fts p{margin:3px 0 0;font-size:14.5px;line-height:1.5;color:var(--mut,#6b645c)}
 
 @media (prefers-reduced-motion:reduce){.hearts{display:none}}
+
+/* floating pill nav (public pages: <header class="nav pill">) */
+.nav.pill{position:fixed;z-index:150;top:10px;left:50%;right:auto;width:min(1120px,calc(100% - 20px));height:58px;padding:0 8px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;border-radius:99px;background:rgba(12,11,10,.9);color:#fff;transform:translateX(-50%);box-shadow:0 18px 40px -22px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.07);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);transition:top .45s cubic-bezier(.16,1,.3,1),height .45s cubic-bezier(.16,1,.3,1),width .45s cubic-bezier(.16,1,.3,1),box-shadow .45s;animation:pillIn .9s cubic-bezier(.16,1,.3,1) both}
+html.lb-on .nav.pill{top:46px}
+.nav.pill.scd{height:52px;width:min(1040px,calc(100% - 20px));box-shadow:0 24px 50px -22px rgba(0,0,0,.75),inset 0 0 0 1px rgba(255,255,255,.1)}
+@keyframes pillIn{from{opacity:0;transform:translate(-50%,-24px) scale(.96)}}
+.nav.pill .wm{display:flex;align-items:center;gap:10px;color:#fff;padding-left:2px;font:700 18.5px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.nav.pill .wm img{width:34px;height:34px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #0c0b0a,0 0 0 3.5px #d9101c}
+.nav.pill .wm .ak{transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.nav.pill .wm:hover .ak{transform:rotate(360deg)}
+.nav.pill nav{display:flex;gap:2px}
+.nav.pill nav a,.nav.pill .lk,.nav.pill .lg{position:relative;padding:9px 14px;border-radius:99px;font:500 14.5px/1 'Instrument Sans',system-ui,sans-serif;color:rgba(255,255,255,.68);transition:color .2s,background-color .2s}
+.nav.pill nav a:hover,.nav.pill .lk:hover,.nav.pill .lg:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav.pill nav a::after{content:'';position:absolute;left:50%;bottom:2px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#d9101c;transform:scale(0);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.nav.pill nav a.on{color:#fff}.nav.pill nav a.on::after{transform:none}
+.nav.pill .r{display:flex;align-items:center;gap:6px}
+.nav.pill .btn{min-height:42px;padding:0 18px;border-radius:99px;font-size:14px}
+.nav.pill .btn:hover{background:#fff;color:#0c0b0a}
+.nav.pill .mb i{background:#fff}
+.nav.pill .wm img{flex:none}.nav.pill .btn{white-space:nowrap;flex:none}
+@media(max-width:900px){.nav.pill nav,.nav.pill .lg{display:none}}
+@media(max-width:420px){.nav.pill .wm{font-size:16.5px;gap:8px}.nav.pill .btn{padding:0 14px;font-size:13.5px}}
+
+/* shine sweep on main buttons */
+.btn.sh{overflow:hidden;isolation:isolate}
+.btn.sh::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);transform:translateX(-130%);animation:shine 4.2s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes shine{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+.btn .ar{display:inline-flex;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.btn .ar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.btn:hover .ar{transform:translateX(4px)}
+
+@media (prefers-reduced-motion:reduce){.nav.pill{animation:none}.btn.sh::before{display:none}}
