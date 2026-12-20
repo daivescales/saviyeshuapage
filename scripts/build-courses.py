@@ -10,6 +10,7 @@ Lesson markdown supports these blocks:
   :::principle ... :::        pull quote
   :::example ... :::          example box
   :::try ... :::              "In practice" box
+  :::assignment ... :::       "Your assignment" box (Savi's assignment from an episode)
   :::steps                    one item per line:   - item text   (a numbered roadmap, read only)
 There are no worksheets or checklists to fill in: the courses are for reading and watching.
 Frontmatter: title, minutes, summary, verbatim (a heading in the source book to print word for word).
@@ -98,6 +99,8 @@ def render_blocks(lid, body, words):
             out.append(f'<div class="ex"><span class="tg">Example</span>{md(text)}</div>')
         elif kind == 'try':
             out.append(f'<div class="try"><span class="tg">In practice</span>{md(text)}</div>')
+        elif kind == 'assignment':
+            out.append(f'<div class="try"><span class="tg">Your assignment</span>{md(text)}</div>')
         elif kind in ('steps', 'checklist'):
             items = [f'<li><span>{md(it.strip()[2:])[3:-4]}</span></li>' for it in inner if it.strip().startswith('- ')]
             out.append(f'<ol class="steps">{"".join(items)}</ol>')

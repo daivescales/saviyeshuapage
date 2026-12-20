@@ -20,7 +20,7 @@
         { "title": "Respect And Resistance", "lessons": ["sc-produce", "sc-cold"] }
       ] },
     { "id": "effect", "title": "The Savi Effect", "label": "Part II",
-      "summary": "Eight episodes in Savi's own words, each with the key takeaways pulled out for you.",
+      "summary": "Eight episodes in Savi's own words, on the mindset behind every approach. Each one has the key takeaways pulled out and his assignment to go do.",
       "lessons": ["ep-1", "ep-2", "ep-3", "ep-4", "ep-5", "ep-6", "ep-7", "ep-8"] }
   ]
 }

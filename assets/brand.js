@@ -107,7 +107,7 @@
       ['Jump to any moment', 'Every move is marked on the timeline. Tap one and the video skips straight to it.'],
       ['What not to do on every clip', 'The mistakes that would have killed each approach, so you don’t make them.'],
       ['Lessons for him and for her', 'Every clip ends with a takeaway for men and one for women: how to show interest, read it, and respect a no.'],
-      ['The Savi Effect, 8 episodes', 'Me talking through the mindset behind all of it.'],
+      ['The Savi Effect, 8 episodes', 'Me talking through the mindset behind all of it, from presence and the approach to becoming unforgettable. Each episode ends with an assignment to go do.'],
       ['My Discord: member role, plus 1:1 chats and calls with me', 'Message me directly and get on a call.']
     ],
     'personal-growth': [
