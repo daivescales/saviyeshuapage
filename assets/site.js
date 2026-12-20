@@ -9,19 +9,19 @@ window.SAVI = {
   COURSES: {
     'social-confidence': {
       plan: 'plan_wwWrpag0EX5Uj', title: 'Social Confidence', price: 250,
-      tag: 'The Read · live video breakdowns',
-      line: 'Real approaches with live text showing every move as it happens. Read the room. Calibrate. Move with intention.',
+      tag: 'The Read · real-time video breakdowns',
+      line: 'Real approaches with live text breaking down every move as it happens, relationship lessons for men and women, plus exclusive Discord roles and 1:1 chats and calls with Savi.',
       img: '/assets/course-social', alt: 'Social Confidence Masterclass: Talk, Connect, Dominate',
-      inc: ['10 real approaches broken down live, move by move', 'The Savi Effect: 8 episodes in his own words', 'What to notice, and the mistakes to avoid, on every clip', 'Progress that saves to your account', 'Lifetime access through Whop'],
-      stats: [['10', 'live breakdowns'], ['8', 'episodes'], ['18', 'lessons']]
+      inc: ['10 real approaches with real-time video breakdowns, move by move', 'Exclusive Discord server roles', '1:1 chats and calls with Savi', 'Relationship lessons for men and women on every clip', 'The Savi Effect: 8 episodes in his own words', 'Lifetime access through Whop'],
+      stats: [['10', 'live breakdowns'], ['1:1', 'chats & calls with Savi'], ['18', 'lessons']]
     },
     'personal-growth': {
       plan: 'plan_K19MY3wApGY0C', title: 'Personal Growth', price: 450, badge: 'Social Confidence included',
-      tag: 'Personal brand course + The Read',
-      line: 'The full personal brand course, plus Discord, one on one mentorship and personalised videos. Social Confidence is included.',
+      tag: 'Personal brand course + 1:1 with Savi',
+      line: '1:1 coaching calls and 1:1 chats with Savi inside Discord, exclusive server roles, the full personal brand course, and FULL ACCESS to the $250 Social Confidence course.',
       img: '/assets/course-brand', alt: 'Personal Brand Blueprint: Build, Grow, Monetize',
-      inc: ['The Viral Code + The Brand Blueprint: 35 chapters, laid out like a book', 'A 90-day roadmap, week by week', 'Discord community, one on one mentorship and personalised videos', 'The full Social Confidence course included', 'Lifetime access through Whop'],
-      stats: [['35', 'chapters'], ['90', 'day roadmap'], ['+18', 'Social Confidence']]
+      inc: ['1:1 coaching calls with Savi inside Discord', '1:1 chats with Savi himself in Discord', 'Exclusive Discord server roles', 'FULL ACCESS to the $250 Social Confidence course', 'The Viral Code + The Brand Blueprint: 35 chapters, laid out like a book', 'A 90-day roadmap, week by week', 'Lifetime access through Whop'],
+      stats: [['1:1', 'coaching calls'], ['35', 'chapters'], ['$250', 'course included']]
     }
   },
   // Consent wording logged by /api/consent when someone ticks the box and pays.

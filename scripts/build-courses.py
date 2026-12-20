@@ -132,7 +132,7 @@ def build(course):
                  'minutes': c.get('minutes', max(3, round(c.get('duration', 60) / 60 * 3))),
                  'video': c['video'], 'poster': c.get('poster', ''), 'duration': c.get('duration', 0),
                  'aspect': c.get('aspect', '9:16'), 'beats': c['beats'],
-                 'mistakes': c.get('mistakes', []), 'html': body_html}
+                 'mistakes': c.get('mistakes', []), 'both': c.get('both'), 'html': body_html}
         else:
             meta, body = frontmatter(open(os.path.join(src, f'{lid}.md'), encoding='utf-8').read())
             words = []

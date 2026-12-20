@@ -5,10 +5,10 @@
   "kicker": "Personal brand course",
   "source": "the-viral-code.source.md",
   "perks": [
-    { "icon": "discord", "title": "Private Discord", "text": "Members-only community through your Whop membership. Share your numbers, questions and wins." },
-    { "icon": "mentor", "title": "One on one mentorship", "text": "Bring your audit, your brand line and your analytics. Get direct feedback on your page." },
-    { "icon": "video", "title": "Personalised videos", "text": "Videos made for you and sent in Discord, answering your questions about your brand." },
-    { "icon": "play", "title": "Social Confidence included", "text": "Your membership also unlocks the full Social Confidence course with every breakdown." }
+    { "icon": "video", "title": "1:1 coaching calls with Savi", "text": "Private coaching calls with Savi inside Discord. Bring your page, your brand line and your numbers." },
+    { "icon": "mentor", "title": "1:1 chats with Savi himself", "text": "Message Savi directly in Discord. Not a team, not a bot." },
+    { "icon": "discord", "title": "Exclusive server roles", "text": "Your Personal Growth role in Savi's Discord, through your Whop membership." },
+    { "icon": "playc", "title": "FULL ACCESS to Social Confidence", "text": "The full $250 course is unlocked too: every real-time video breakdown and all 8 episodes." }
   ],
   "parts": [
     {

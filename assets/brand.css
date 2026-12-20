@@ -48,3 +48,53 @@ html.lb-on .mm{padding-top:146px}
 .svt svg{width:16px;height:16px;fill:#ff4f86}
 
 @media (prefers-reduced-motion:reduce){.wm .ak,.lbar::after,.lbar .lb-d,.hearts i,.hearts i svg{animation:none!important}.hearts{display:none}}
+
+/* what's inside: feature tiles (brand.js → [data-feats]) */
+.fts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ft{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:var(--card,#fff);box-shadow:0 0 0 1px var(--ln,rgba(12,11,10,.1));transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .3s}
+.ft:hover{transform:translateY(-2px);box-shadow:0 0 0 1.5px var(--ink,#0c0b0a)}
+.ft-i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--ink,#0c0b0a)}
+.ft-i svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ft b{display:block;font:700 15px/1.25 'Instrument Sans',system-ui,sans-serif;letter-spacing:-.005em;color:var(--ink,#0c0b0a)}
+.ft p{margin-top:4px;font-size:13.5px;line-height:1.45;color:var(--mut,#6b645c)}
+.ft-t{display:inline-block;margin-left:7px;padding:3px 7px;border-radius:99px;background:#5865f2;color:#fff;font:700 9.5px/1.2 'Instrument Sans',system-ui,sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;vertical-align:2px}
+.ft-t.s{background:#d9101c}
+.ft.vip .ft-i{background:#5865f2}
+.ft.star{box-shadow:0 0 0 1.5px rgba(217,16,28,.45);background:#fff6f6}
+.ft.star .ft-i{background:#d9101c}
+@media(max-width:560px){.fts{grid-template-columns:1fr}}
+/* compact version inside the dark/light course cards */
+.fts-c{grid-template-columns:1fr;gap:0;margin-bottom:32px;flex:1}
+.fts-c .ft{padding:12px 0;border-radius:0;background:none;box-shadow:none;border-top:1px solid var(--ln,rgba(12,11,10,.1));align-items:center}
+.fts-c .ft:hover{transform:none;box-shadow:none}
+.fts-c .ft-i{width:32px;height:32px;border-radius:10px}
+.fts-c .ft-i svg{width:16px;height:16px}
+.fts-c .ft b{font-weight:600;font-size:15.5px}
+.fts-c .ft.star{background:none}
+.cd.hot .fts-c .ft{border-color:rgba(255,255,255,.18)}
+.cd.hot .fts-c .ft b{color:#fff}
+.cd.hot .fts-c .ft-i{background:rgba(255,255,255,.12)}
+.cd.hot .fts-c .ft.vip .ft-i{background:#5865f2}
+.cd.hot .fts-c .ft.star .ft-i{background:#d9101c}
+
+/* animated preview card over a course image (brand.js → [data-live]) */
+.lv{position:absolute;z-index:3;right:12px;bottom:12px;width:min(300px,calc(100% - 24px));padding:12px 13px 10px;border-radius:16px;background:rgba(12,11,10,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-family:'Instrument Sans',system-ui,sans-serif;box-shadow:0 18px 40px -18px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.1);pointer-events:none;text-align:left}
+.lv-h{display:flex;align-items:center;gap:7px;font:700 10.5px/1 'Instrument Sans',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.lv-h i{width:7px;height:7px;border-radius:50%;background:#ff2b38;box-shadow:0 0 0 0 rgba(255,43,56,.7);animation:lbp 1.6s infinite}
+.lv-h time{margin-left:auto;font-variant-numeric:tabular-nums;letter-spacing:.04em;color:rgba(255,255,255,.6)}
+.lv-b{margin-top:9px;min-height:74px}
+.lv-b.in{animation:lvin .55s cubic-bezier(.16,1,.3,1)}
+@keyframes lvin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.lv-c{display:inline-block;padding:4px 8px;border-radius:6px;background:#d9101c;font:700 10.5px/1 'Instrument Sans',system-ui,sans-serif;letter-spacing:.1em}
+.lv-c.read{background:#2f7cf6}.lv-c.calibrate{background:#e48a00}.lv-c.forher{background:#ff4f86}
+.lv-c.role,.lv-c.\31 1chat,.lv-c.\31 1call{background:#5865f2}.lv-c.included{background:#1aa35a}
+.lv-l{margin-top:7px;font:600 14px/1.35 'Instrument Sans',system-ui,sans-serif}
+.lv-w{margin-top:4px;font-size:12.5px;line-height:1.4;color:rgba(255,255,255,.66)}
+.lv-w b{color:#fff;font-weight:600}
+.lv-p{height:3px;margin-top:9px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}
+.lv-p i{display:block;height:100%;width:0;background:#d9101c}
+.lv.run .lv-p i{animation:lvp 3.2s linear forwards}
+@keyframes lvp{to{width:100%}}
+.lv-f{display:block;margin-top:7px;font-size:10.5px;letter-spacing:.04em;color:rgba(255,255,255,.45)}
+@media(max-width:480px){.lv{right:8px;bottom:8px;padding:10px 11px 8px}.lv-b{min-height:62px}.lv-l{font-size:13px}.lv-w{display:none}}
+@media (prefers-reduced-motion:reduce){.lv-h i,.lv-b.in,.lv.run .lv-p i{animation:none!important}}

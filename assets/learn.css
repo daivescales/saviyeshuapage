@@ -402,3 +402,13 @@ a.cc:hover{box-shadow:0 0 0 1.5px rgba(217,16,28,.5),0 40px 70px -40px rgba(217,
 .bt button{grid-template-columns:auto 1fr;row-gap:6px}
 .bt button>span:last-child{grid-column:1/-1}
 .bt button .chip{justify-self:start}
+.cont.dsc-c .pl{background:#5865f2}
+.cont.dsc-c .pl svg{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin:0}
+/* relationship lessons for him and her, under each clip */
+.bth{margin-top:16px;padding:20px 22px 22px;border-radius:22px;background:var(--ink);color:#fff}
+.bth .tg{display:block;margin-bottom:14px;color:rgba(255,255,255,.7)}
+.bth-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.bth-c{padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.07);box-shadow:inset 3px 0 0 var(--c)}
+.bth-c.him{--c:#2f7cf6}.bth-c.her{--c:#ff4f86}
+.bth-c b{display:block;margin-bottom:6px;font:700 13px/1 var(--s);letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.bth-c p{font-size:15px;line-height:1.55;color:rgba(255,255,255,.88);margin:0}

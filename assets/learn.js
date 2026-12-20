@@ -213,7 +213,8 @@
         ${pt.modules.map(m => `<div class="mod">${m.title ? `<h3>${esc(m.title)}</h3>` : ''}${m.lessons.map(row).join('')}</div>`).join('')}</section>`;
     }).join('');
     const st = c.stats;
-    const perks = c.perks ? `<div class="perks">${c.perks.map(k => `<div class="perk rv"><i>${I[k.icon] || I.playc}</i><div><b>${esc(k.title)}</b><span>${esc(k.text)}</span></div></div>`).join('')}</div>` : '';
+    const perks = c.perks ? `<div class="perks">${c.perks.map(k => `<div class="perk rv"><i>${I[k.icon] || I.playc}</i><div><b>${esc(k.title)}</b><span>${esc(k.text)}</span></div></div>`).join('')}</div>
+      <a class="cont dsc-c rv" data-discord href="#"><span class="pl">${I.discord}</span><span><small>Your Discord perks</small><b>Join Savi’s Discord for your role and 1:1 access</b></span><span class="go">Open Discord →</span></a>` : '';
     const incl = id === 'personal-growth' ? `<a class="cont" href="/learn/social-confidence"><span class="pl">${I.play}</span><span><small>Included with your membership</small><b>Social Confidence · live video breakdowns</b></span><span class="go">Open it →</span></a>` : '';
     if (id === 'personal-growth') return bookHome(c, id, p, nx, started, perks, incl);
     app.innerHTML = `<div class="wrap">
@@ -375,7 +376,8 @@
     <section class="cx">
       <div class="bx rp"><span class="tg">What to notice</span><p>${esc(l.summary)}</p><p class="mut" style="font-size:14.5px;margin:0">Watch it through once, then rewatch and tap each moment in the breakdown to see exactly why it works.</p></div>
       ${l.mistakes?.length ? `<div class="bx"><span class="tg">Don’t do this</span><ul>${l.mistakes.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>` : ''}
-    </section>${l.html ? `<article class="rd" style="margin-top:28px">${l.html}</article>` : ''}`;
+    </section>
+    ${l.both ? `<section class="bth"><span class="tg">Relationship lessons from this clip</span><div class="bth-g"><div class="bth-c him"><b>For him</b><p>${esc(l.both.him)}</p></div><div class="bth-c her"><b>For her</b><p>${esc(l.both.her)}</p></div></div></section>` : ''}${l.html ? `<article class="rd" style="margin-top:28px">${l.html}</article>` : ''}`;
   }
 
   function clipPlayer(l, cid, lid, onDone) {

@@ -18,7 +18,8 @@
         { "at": 11.5, "tag": "TALK", "live": "Face to face. Relaxed, same easy energy as the wave.", "why": "No sudden switch into 'pitch mode'. The vibe that opened it is the vibe that carries it." },
         { "at": 13.2, "tag": "TALK", "live": "She's turned toward him and talking back.", "why": "Her whole body faces him now, not just her head. That's when it's a real conversation." }
       ],
-      "mistakes": ["Shouting a line across a moving gap. Nobody hears it and it looks desperate.", "Treating a smile on the pass as a yes and coming on strong at the bottom."]
+      "mistakes": ["Shouting a line across a moving gap. Nobody hears it and it looks desperate.", "Treating a smile on the pass as a yes and coming on strong at the bottom."],
+      "both": {"him": "Let your body ask before your mouth does. A relaxed, open gesture invites a look without putting anyone on the spot.", "her": "If you’re curious about someone, a turn of the head or a smile back is enough. You don’t have to do more than that to show interest."}
     },
     {
       "id": "sc-rail",
@@ -38,7 +39,8 @@
         { "at": 12, "tag": "CLOSE", "live": "She's typing on her phone while they talk. Swapping socials.", "why": "He didn't have to push for it. The laugh and the commitment did the work." },
         { "at": 14.3, "tag": "CLOSE", "live": "A friendly hug to finish. She's still smiling.", "why": "Mutual and easy. She leans in too. End it on the high point." }
       ],
-      "mistakes": ["Copying the stunt instead of the timing. Never do anything unsafe. The lesson is committing, not climbing.", "Going big with the move, then staying big. After the bold move, slow down."]
+      "mistakes": ["Copying the stunt instead of the timing. Never do anything unsafe. The lesson is committing, not climbing.", "Going big with the move, then staying big. After the bold move, slow down."],
+      "both": {"him": "Humor at the right second beats a perfect line. Commit to the moment, then slow right down so it doesn’t turn into a show.", "her": "Laughing and keeping eye contact is a clear green light. If you’re not interested, a polite smile and looking away ends it cleanly."}
     },
     {
       "id": "sc-pass",
@@ -58,7 +60,8 @@
         { "at": 18, "tag": "READ", "live": "Her friends come down behind her. She stays in the conversation.", "why": "When friends arrive and she doesn't leave with them, that tells you she's interested." },
         { "at": 21, "tag": "CLOSE", "live": "She's smiling as it wraps up.", "why": "He leaves her with a good feeling. Short and positive beats long and awkward." }
       ],
-      "mistakes": ["Calling the first smile a yes.", "Chasing someone while they're still moving and their hands are full."]
+      "mistakes": ["Calling the first smile a yes.", "Chasing someone while they're still moving and their hands are full."],
+      "both": {"him": "One smile is politeness. Wait for a second signal before you treat it as interest.", "her": "A look back says more than a smile. If you want someone to come over, looking back is the clearest signal you can send."}
     },
     {
       "id": "sc-plaza",
@@ -80,7 +83,8 @@
         { "at": 50, "tag": "TALK", "live": "Number saved. She's still smiling, still chatting.", "why": "The conversation doesn't die the second he gets the number. That's what makes it feel real, not transactional." },
         { "at": 56, "tag": "CLOSE", "live": "He wraps it up while the energy is still high.", "why": "Leave on a high. The last ten seconds are what she'll remember." }
       ],
-      "mistakes": ["Getting louder and faster because there's a crowd watching.", "Over-reading one gesture (hair touch, smile) instead of the whole picture."]
+      "mistakes": ["Getting louder and faster because there's a crowd watching.", "Over-reading one gesture (hair touch, smile) instead of the whole picture."],
+      "both": {"him": "When people are watching, get calmer, not louder, and keep the attention on her, not the crowd.", "her": "Notice who stays calm and focused on you when others are watching. Showing off for a crowd is about them. Attention on you is about you."}
     },
     {
       "id": "sc-aisle",
@@ -102,7 +106,8 @@
         { "at": 27, "tag": "CLOSE", "live": "She takes it and types her number in.", "why": "She's doing it herself, smiling. That's a clear, comfortable yes." },
         { "at": 34.5, "tag": "CLOSE", "live": "Phone handed back. Both smiling.", "why": "Clean finish. He doesn't hang around and make it awkward after." }
       ],
-      "mistakes": ["Using a memorized line that has nothing to do with where you are.", "Waiting so long to ask that the energy drops first."]
+      "mistakes": ["Using a memorized line that has nothing to do with where you are.", "Waiting so long to ask that the energy drops first."],
+      "both": {"him": "Give the other person something easy to react to. Looking at something together takes the pressure off both of you.", "her": "A light, low-pressure approach is a sign of someone socially aware. Your first honest reaction is your answer, and you can trust it."}
     },
     {
       "id": "sc-produce",
@@ -123,7 +128,8 @@
         { "at": 54, "tag": "TALK", "live": "She's pointing at her partner, laughing.", "why": "They're having fun together because of him. That's a win." },
         { "at": 63, "tag": "CLOSE", "live": "The couple walk off together with the rose, both smiling.", "why": "He leaves them better than he found them. That's the Savi Effect." }
       ],
-      "mistakes": ["Ignoring the partner or friend and talking only to her.", "Treating 'she's taken' as a failure instead of a chance to just make someone's day."]
+      "mistakes": ["Ignoring the partner or friend and talking only to her.", "Treating 'she's taken' as a failure instead of a chance to just make someone's day."],
+      "both": {"him": "If someone is with a partner, include the partner and keep it a pure compliment. Respect keeps everyone comfortable.", "her": "In a relationship, watch how your partner handles moments like this. Security and good humor are worth more than jealousy."}
     },
     {
       "id": "sc-levis",
@@ -148,7 +154,8 @@
         { "at": 70, "tag": "TALK", "live": "She points, laughing, telling him where she's from.", "why": "She's sharing personal details. That's trust." },
         { "at": 76, "tag": "CLOSE", "live": "Warm finish. She's smiling as he steps back.", "why": "Ends with her smiling. That's the memory she keeps." }
       ],
-      "mistakes": ["Firing question after question like an interview.", "Getting the number and immediately walking away."]
+      "mistakes": ["Firing question after question like an interview.", "Getting the number and immediately walking away."],
+      "both": {"him": "A real conversation is back and forth, not an interview. Share something about yourself too.", "her": "A good conversation feels balanced. If you’re enjoying it, ask a question back. That keeps it going better than any hint."}
     },
     {
       "id": "sc-cold",
@@ -172,7 +179,8 @@
         { "at": 48, "tag": "CLOSE", "live": "Phones out. They swap contacts.", "why": "Only after she fully relaxed. Asking at second four would have killed it." },
         { "at": 58, "tag": "CLOSE", "live": "Big smile as it wraps up.", "why": "Patience turned a 'not friendly' into a smile. But if she had stayed guarded, the right move is to say 'have a good day' and leave." }
       ],
-      "mistakes": ["Pushing harder when someone is guarded. That always makes it worse.", "Assuming a slow start means you should keep going no matter what. If the guard stays up, leave kindly."]
+      "mistakes": ["Pushing harder when someone is guarded. That always makes it worse.", "Assuming a slow start means you should keep going no matter what. If the guard stays up, leave kindly."],
+      "both": {"him": "When someone is guarded, give space. If the guard stays up, leave kindly and don’t take it personally.", "her": "Your boundaries are information, and a respectful person adjusts to them. Anyone who pushes past a clear no is showing you who they are."}
     },
     {
       "id": "sc-snacks",
@@ -194,7 +202,8 @@
         { "at": 50, "tag": "READ", "live": "She laughs and covers her face.", "why": "Shy laugh. Happy, a little flustered. That's a good sign." },
         { "at": 54, "tag": "CLOSE", "live": "She walks off smiling.", "why": "She leaves feeling good. That's always the goal, number or not." }
       ],
-      "mistakes": ["Getting louder or pushier when someone is quiet.", "Reading shyness as rejection and leaving too early."]
+      "mistakes": ["Getting louder or pushier when someone is quiet.", "Reading shyness as rejection and leaving too early."],
+      "both": {"him": "Match the other person’s energy. Quiet people open up when you get calmer, not louder.", "her": "If you’re shy, a smile while looking away still says you’re open. You’re allowed to warm up at your own pace."}
     },
     {
       "id": "sc-drinks",
@@ -216,7 +225,8 @@
         { "at": 33, "tag": "CALIBRATE", "live": "Someone walks through the aisle. He waits.", "why": "Small thing, big signal: aware of his surroundings, not tunnel-visioned." },
         { "at": 34.5, "tag": "CLOSE", "live": "A friendly side hug to finish.", "why": "Warm, mutual, short. Leave while it's good." }
       ],
-      "mistakes": ["Overthinking the 'perfect' opener when the situation is handing you one.", "Blocking someone's path or cart while you talk."]
+      "mistakes": ["Overthinking the 'perfect' opener when the situation is handing you one.", "Blocking someone's path or cart while you talk."],
+      "both": {"him": "Be useful first, interesting second. Helping out is the most natural opener there is.", "her": "You can start conversations too. Asking for a hand or a recommendation is an easy, natural opener for anyone."}
     }
   ]
 }

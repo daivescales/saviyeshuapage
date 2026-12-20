@@ -44,6 +44,8 @@
 .pr>span strong{display:block;color:var(--ink);font-weight:600}
 
 .inc{margin-bottom:26px}
+.sh{font:800 clamp(26px,2.6vw,34px)/1 var(--d);letter-spacing:-.04em;margin:6px 0 16px}
+.sh em{font-style:normal;color:var(--red)}
 .inc li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--ln)}
 .inc li:last-child{border-bottom:1px solid var(--ln)}
 .inc i{flex:none;display:grid;place-items:center;width:24px;height:24px;margin-top:1px;border-radius:50%;background:var(--ink);transform:scale(0);transition:transform .6s var(--e)}
@@ -178,6 +180,32 @@
 .lnc small span{display:inline;margin:0;color:var(--ink);font-weight:600}
 .code.rd{flex:none;border:0;background:var(--red);color:#fff;padding:10px 13px}.code.rd:hover{background:var(--ink);color:#fff}
 .lpn{display:block;font-style:normal;font-weight:600;color:var(--red)}
+.pr b s{display:block;margin-bottom:6px;font:600 20px/1 var(--s);letter-spacing:0;color:var(--mut);text-decoration-thickness:2px;text-decoration-color:var(--red)}
+.pr b s[hidden]{display:none}
+/* promo code box */
+.pcb{margin-bottom:16px;padding:14px 14px 12px;border-radius:18px;background:#fff3f4;box-shadow:inset 0 0 0 1.5px rgba(217,16,28,.25)}
+.pch{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 2px 10px}
+.pch label{white-space:nowrap;font:700 12.5px/1 var(--s);letter-spacing:.09em;text-transform:uppercase;color:var(--red)}
+.pch small{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.pch small span{color:var(--ink);font-weight:600}
+.pcr{display:flex;align-items:center;gap:6px;padding:5px 5px 5px 12px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--ln);transition:box-shadow .25s}
+.pcr:focus-within{box-shadow:inset 0 0 0 2px var(--ink)}
+.pcr.on{box-shadow:inset 0 0 0 2px #1aa35a}
+.pcr>svg{flex:none;width:17px;height:17px;fill:none;stroke:var(--mut);stroke-width:2;stroke-linejoin:round}
+.pcr.on>svg{stroke:#1aa35a}
+.pcr input{flex:1;min-width:0;height:40px;border:0;outline:0;background:none;font:700 16px/1 var(--s);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.pcr input::placeholder{font-weight:500;letter-spacing:0;text-transform:none;color:var(--mut)}
+.pcr button[type=submit]{flex:none;height:40px;padding:0 16px;border:0;border-radius:10px;background:var(--ink);color:#fff;font:600 14px/1 var(--s);cursor:pointer;transition:background .2s}
+.pcr button[type=submit]:hover{background:var(--red)}
+.pcx{flex:none;display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:10px;background:none;cursor:pointer;color:var(--mut)}
+.pcx:hover{background:var(--bg);color:var(--ink)}
+.pcx svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.pcx[hidden]{display:none}
+.pcs{margin:9px 2px 0;font-size:13.5px;line-height:1.45;color:var(--mut)}
+.pcs.good b{color:#14864a}
+.pcs strong{color:var(--ink)}
+.pcs s{margin-left:4px}
+.pcu{border:0;padding:1px 7px;border-radius:6px;background:var(--red);color:#fff;font:700 12.5px/1.5 var(--s);letter-spacing:.05em;cursor:pointer}
 html.lb-on .wrap{padding-top:calc(clamp(108px,13vh,132px) + 36px)}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
@@ -242,10 +270,13 @@ app.innerHTML = `
   <span class="lb rv">Checkout</span>
   <h1 class="h1"><span class="ln"><span>${C.title.split(' ')[0]}</span></span><span class="ln"><span><em>${C.title.split(' ').slice(1).join(' ')}.</em></span></span></h1>
   <p class="line rv">${C.line}</p>
-  <div class="th rv" id="th">${C.badge ? `<span class="bd">${C.badge}</span>` : ''}${pic(C)}</div>
-  <div class="pr rv"><b><sup>$</sup><span id="pv">0</span></b><span><strong>One-time payment</strong>${LA.active ? `<em class="lpn">$${LA.price(C.price)} with code ${LA.code}</em>` : 'Lifetime access. No subscription.'}</span></div>
+  <div class="th rv" id="th">${C.badge ? `<span class="bd">${C.badge}</span>` : ''}${pic(C)}<div data-live="${slug}"></div></div>
+  <div class="pr rv" id="prw"><b><s id="pold" hidden>$${C.price}</s><sup>$</sup><span id="pv">0</span></b><span><strong>One-time payment</strong><em class="lpn" id="pnote">${LA.active ? `$${LA.price(C.price)} with code ${LA.code}` : 'Lifetime access. No subscription.'}</em></span></div>
 </section>
 <section class="cb">
+  <h2 class="sh rv">What’s <em>inside.</em></h2>
+  <div class="rv" data-feats="${slug}" style="margin-bottom:30px"></div>
+  <h2 class="sh rv">Everything <em>included.</em></h2>
   <ul class="inc" id="inc">${C.inc.map(t => `<li><i>${ck}</i><span>${t}</span></li>`).join('')}</ul>
   <div class="sts rv">${C.stats.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
   <div class="qt rv"><img src="/assets/savi-sm.jpg" alt=""><p>“Read the room. Read the algorithm. Same skill. I’ll show you both.”<small>Savi Yeshua</small></p></div>
@@ -258,7 +289,16 @@ app.innerHTML = `
     <ol class="stp" id="stp"><li class="on"><i>1</i>Agree</li><li><i>2</i>Pay</li><li><i>3</i>Unlock</li></ol>
   </div>
   <div class="bd2">
-    ${LA.active ? `<div class="lnc"><div><b>Launch offer · ${LA.pct}% off</b><span>Pay <strong>$${LA.price(C.price)}</strong> instead of $${C.price}. Copy the code and enter it in the promo code field of the checkout below.</span><small>Ends in <span data-cd></span></small></div><button class="code rd" type="button" data-code></button></div>` : ''}
+    <form class="pcb" id="pcb" novalidate>
+      <div class="pch"><label for="pc">Promo code</label>${LA.active ? `<small>Launch ends in <span data-cd></span></small>` : ''}</div>
+      <div class="pcr" id="pcr">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1.6"/></svg>
+        <input id="pc" name="promo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="Enter a code" value="${LA.active ? LA.code : ''}">
+        <button type="submit" id="pca">Apply</button>
+        <button type="button" id="pcx" class="pcx" aria-label="Remove code" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <p class="pcs" id="pcs" role="status" aria-live="polite"></p>
+    </form>
     <label class="cs" id="cs">
       <input type="checkbox" id="agree">
       <span class="box">${ck}</span>
@@ -284,12 +324,15 @@ app.innerHTML = `
 </aside>`;
 
 saviReveal(app);
+window.saviFeats && window.saviFeats(app);
 
 // price count-up
 const pv = document.getElementById('pv');
-const count = () => { if (RM) { pv.textContent = C.price; return; } const t0 = performance.now(), D = 1400;
-  const f = t => { const p = Math.min((t - t0) / D, 1); pv.textContent = Math.round(C.price * (1 - Math.pow(1 - p, 4))); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
-count();
+// counts up to what they'll pay (the launch price while LAUNCH is in the code box)
+const paidNow = () => (LA.active && promo === LA.code) ? LA.price(C.price) : C.price;
+const count = () => { const end = () => { pvDone = true; pv.textContent = fmt$(paidNow()); };
+  if (RM) { end(); return; } const t0 = performance.now(), D = 1400;
+  const f = t => { const p = Math.min((t - t0) / D, 1); pv.textContent = Math.round(paidNow() * (1 - Math.pow(1 - p, 4))); if (p < 1) requestAnimationFrame(f); else end(); }; requestAnimationFrame(f); };
 
 // staggered includes
 const incEl = document.getElementById('inc');
@@ -314,19 +357,45 @@ const getCfg = () => fetch('/api/checkout', { method: 'POST', headers: { 'Conten
   .then(c => (c && c.id) ? c : Promise.reject(new Error('no checkout id')));
 // Warm up while they read, so the form is ready the moment they tick the box.
 let prep = Promise.all([getCfg(), loadElements()]); prep.catch(() => {});
-let mounted = false, mounting = false;
+let mounted = false, mounting = false, handle = null, whop = null, cfgUsed = false, want = false;
 const fail = e => { console.warn('[checkout] embedded checkout failed to load', e); mounting = false; sk.classList.add('off'); ckf.classList.add('failed'); };
+
+// ---- promo code: our own field, passed straight into Whop's checkout (Whop checks the code and shows the new total)
+const pcb = document.getElementById('pcb'), pc = document.getElementById('pc'), pcs = document.getElementById('pcs'), pcx = document.getElementById('pcx'), pcr = document.getElementById('pcr');
+const pold = document.getElementById('pold'), pnote = document.getElementById('pnote');
+const fmt$ = n => Number.isInteger(n) ? String(n) : n.toFixed(2);
+const norm = v => String(v || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+let promo = LA.active ? LA.code : '';
+const showPromo = () => {
+  const known = LA.active && promo === LA.code;
+  const paid = known ? LA.price(C.price) : C.price;
+  pcx.hidden = !promo; pcr.classList.toggle('on', !!promo);
+  pcs.className = 'pcs' + (promo ? ' good' : '');
+  if (!promo) pcs.innerHTML = LA.active ? `Launch offer: code <button type="button" class="pcu">${LA.code}</button> takes ${LA.pct}% off.` : 'Have a code? Enter it above.';
+  else if (known) pcs.innerHTML = `<b>${LA.code} applied · ${LA.pct}% off.</b> You pay <strong>$${fmt$(paid)}</strong> <s>$${C.price}</s>`;
+  else pcs.innerHTML = `<b>${promo} added.</b> If it’s valid, Whop shows the new total at the top of the payment form.`;
+  pold.hidden = !known; pnote.textContent = known ? `${LA.code} applied · ${LA.pct}% off` : (LA.active ? `$${fmt$(LA.price(C.price))} with code ${LA.code}` : 'Lifetime access. No subscription.');
+  if (pvDone) pv.textContent = fmt$(paid);
+};
+let pvDone = false;
+pcb.addEventListener('submit', e => { e.preventDefault(); const v = norm(pc.value); pc.value = v; if (v === promo) { showPromo(); return; } promo = v; showPromo(); remount(); if (v) window.saviBurst && window.saviBurst(document.getElementById('pca')); });
+pcx.addEventListener('click', () => { pc.value = ''; promo = ''; showPromo(); remount(); pc.focus(); });
+pcs.addEventListener('click', e => { if (e.target.closest('.pcu')) { pc.value = LA.code; pcb.requestSubmit ? pcb.requestSubmit() : pcb.dispatchEvent(new Event('submit')); } });
+
 const mount = async () => {
-  if (mounted || mounting) return; mounting = true;
+  if (mounted || mounting) return; mounting = true; want = true;
   ckf.classList.remove('failed'); sk.classList.remove('off');
   try {
-    const [cfg] = await prep;
+    // the warmed-up configuration is used once; any reload (new code, retry) gets a fresh one
+    const cfg = cfgUsed ? await getCfg() : (await prep)[0];
+    await loadElements(); cfgUsed = true;
     if (!window.WhopElements) throw new Error('elements missing');
-    const whop = window.WhopElements({ appearance: { theme: { appearance: 'light', accentColor: 'red', grayColor: 'sand' } } });
-    const handle = whop.checkout.create({
+    whop = whop || window.WhopElements({ appearance: { theme: { appearance: 'light', accentColor: 'red', grayColor: 'sand' } } });
+    handle = whop.checkout.create({
       checkoutConfiguration: cfg.id,
+      ...(promo ? { promoCode: promo } : {}),
       returnUrl: `${location.origin}/checkout/${slug}?paid=1`,
-      metadata: { course: slug, consent: S.CONSENT_V },
+      metadata: { course: slug, consent: S.CONSENT_V, ...(promo ? { promo } : {}) },
       onLoadingChange: loading => { if (!loading) sk.classList.add('off'); },
       onComplete: p => { if (p && p.result === 'payment') window.saviCheckoutComplete(C.plan, p.paymentId); }
     });
@@ -335,7 +404,18 @@ const mount = async () => {
     setTimeout(() => sk.classList.add('off'), 6000);
   } catch (e) { fail(e); }
 };
-document.getElementById('retry').addEventListener('click', () => { prep = Promise.all([getCfg(), loadElements()]); mount(); });
+// new code → tear the form down and mount it again with the code applied
+const remount = () => {
+  if (!want) return; // checkout not opened yet: the code is used when it opens
+  if (mounting) { setTimeout(remount, 300); return; }
+  try { handle && handle.destroy && handle.destroy(); } catch (e) { /* already gone */ }
+  handle = null; mounted = false;
+  document.getElementById('whopbox').innerHTML = '';
+  mount();
+};
+showPromo();
+count();
+document.getElementById('retry').addEventListener('click', () => { cfgUsed = true; want = true; remount(); });
 agree.addEventListener('change', () => {
   const on = agree.checked;
   cs.classList.toggle('agreed', on);
