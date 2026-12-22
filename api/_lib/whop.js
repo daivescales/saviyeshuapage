@@ -1,17 +1,6 @@
 import { Whop } from '@whop/sdk';
-import { seal, cookie, SESSION_COOKIE, SESSION_DAYS } from './session.js';
-
-// Which Whop products / plans unlock which course.
-// Live product and plan ids, plus the old (deleted) plans so earlier buyers keep access.
-// Env vars with the old app's names are still read if set.
-function resources() {
-  const e = process.env;
-  return {
-    'personal-growth': [e.NEXT_PUBLIC_WHOP_PRODUCT_ID_PERSONAL_GROWTH, e.NEXT_PUBLIC_WHOP_PLAN_ID_PERSONAL_GROWTH, 'prod_jUKtf1SymcKqH', 'plan_K19MY3wApGY0C', 'plan_rf4iarjLNth3v'],
-    'social-confidence': [e.NEXT_PUBLIC_WHOP_PRODUCT_ID, e.NEXT_PUBLIC_WHOP_PLAN_ID, 'prod_Ydr2aqmuzEyRV', 'plan_wwWrpag0EX5Uj', 'plan_fBp9pSs1S4xdX']
-  };
-}
-const uniq = a => [...new Set(a.filter(Boolean).map(s => String(s).trim()).filter(Boolean))];
+import { seal, cookie, COURSES, SESSION_COOKIE, SESSION_DAYS } from './session.js';
+import { resources } from './catalog.js';
 
 export function appId() { return process.env.NEXT_PUBLIC_WHOP_APP_ID || process.env.WHOP_CLIENT_ID || ''; }
 
@@ -35,7 +24,7 @@ const LIVE = new Set(['active', 'trialing', 'completed', 'past_due']);
  */
 export async function lookupAccess(userId, email) {
   const comp = [...emails('COMP_EMAILS'), ...emails('ADMIN_EMAILS')];
-  if (email && comp.includes(String(email).toLowerCase())) return { acc: ['personal-growth', 'social-confidence'], sure: true, comp: true };
+  if (email && comp.includes(String(email).toLowerCase())) return { acc: [...COURSES], sure: true, comp: true };
 
   const w = whop();
   if (!w || !userId) return { acc: [], sure: false };
@@ -46,7 +35,7 @@ export async function lookupAccess(userId, email) {
   // 1) Ask Whop directly per product/plan.
   const checks = [];
   for (const [course, ids] of Object.entries(R)) {
-    for (const id of uniq(ids)) {
+    for (const id of ids) {
       checks.push(w.users.checkAccess(id, { id: userId })
         .then(r => { reached = true; if (r && r.has_access) owned.add(course); })
         .catch(() => {}));
@@ -61,13 +50,13 @@ export async function lookupAccess(userId, email) {
       for (const m of rows) {
         if (!LIVE.has(String(m.status))) continue;
         const ids = [m.plan?.id, m.product?.id, m.plan_id, m.product_id].filter(Boolean);
-        for (const [course, list] of Object.entries(R)) if (ids.some(i => uniq(list).includes(i))) owned.add(course);
+        for (const [course, list] of Object.entries(R)) if (ids.some(i => list.includes(i))) owned.add(course);
       }
     } catch { /* ignore */ }
   })());
 
   await Promise.all(checks);
-  if (owned.has('personal-growth')) owned.add('social-confidence');
+  if (owned.has('personal-growth')) COURSES.forEach(c => owned.add(c)); // the bundle includes everything
   return { acc: [...owned], sure: reached };
 }
 

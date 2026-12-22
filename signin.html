@@ -59,7 +59,7 @@
 .new{margin-top:34px;padding:18px;border-radius:14px;background:var(--card);box-shadow:0 0 0 1px var(--ln)}
 .new b{display:block;font:700 17px/1.2 var(--d);letter-spacing:-.02em}
 .new p{margin:4px 0 14px;font-size:14.5px;color:var(--mut)}
-.new .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.new .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .new .row a{display:flex;flex-direction:column;gap:2px;padding:11px 12px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--ln);font-size:14.5px;font-weight:600;transition:box-shadow .2s}
 .new .row a span{font-weight:500;font-size:13px;color:var(--mut)}
 .new .row a:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
@@ -179,10 +179,11 @@
 
     <div class="new">
       <b>New here?</b>
-      <p>Buy a course and you’re in a minute later.</p>
+      <p>Pick one and you’re in a minute later.</p>
       <div class="row">
-        <a href="/checkout/social-confidence">Social Confidence<span id="p1">$250</span></a>
-        <a href="/checkout/personal-growth">Personal Growth<span id="p2">$450</span></a>
+        <a href="/checkout/basic">Basic<span>$49</span></a>
+        <a href="/checkout/social-confidence">Masterclass<span id="p1">$250</span></a>
+        <a href="/checkout/personal-growth">Personal Brand<span id="p2">$599</span></a>
       </div>
     </div>
     <p class="note"><img class="whp" src="/assets/whop.svg" alt="" width="16" height="16">Sign in is handled by Whop. This site never sees your password.</p>
@@ -210,7 +211,7 @@
   if (next && next.startsWith('/learn/')) document.getElementById('ttl').textContent = 'Sign in to continue';
   // launch prices on the "new here" links
   const LA = window.SAVI_LAUNCH;
-  if (LA && LA.active) { document.getElementById('p1').textContent = '$' + LA.price(250) + ' this week'; document.getElementById('p2').textContent = '$' + LA.price(450) + ' this week'; }
+  if (LA && LA.active) { document.getElementById('p1').textContent = '$' + LA.price(250) + ' this week'; document.getElementById('p2').textContent = '$' + LA.price(599).toFixed(2) + ' this week'; }
   // the reel plays quietly behind (not with reduced motion, not on phones where it's hidden)
   const v = document.getElementById('pv');
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches && matchMedia('(min-width:901px)').matches) { v.src = v.dataset.src; v.play().catch(() => {}); }

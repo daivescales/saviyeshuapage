@@ -5,24 +5,52 @@ window.SAVI_ANKH = window.SAVI_ANKH ||
 window.SAVI = {
   // Free community server (no course content, just people to talk to).
   DISCORD: 'https://discord.gg/YQAEKdpQCx',
-  // Live Whop plans (production).
+  // Everything on sale, in the order it's shown. Whop plan ids and the server's copy of the prices live in
+  // api/_lib/catalog.js: change a price in both places and in Whop, or checkout stays closed for that offer.
+  // time: true = time with Savi on Discord (no lessons). launch: true = the launch code works on it.
+  // up = the step-up shown on its checkout page.
   COURSES: {
+    'basic': {
+      title: 'Social Confidence Basic', short: 'Basic', price: 49,
+      tag: 'Video + 3 scripts',
+      line: 'One video from me and three short scripts: what to say first, what to say next, and how to finish well.',
+      img: '/assets/course-basic', alt: 'Social Confidence Basic course cover',
+      up: { to: 'social-confidence', title: 'Want to see it done, not just read it?', text: 'Basic gives you the words. The Masterclass shows ten real approaches, second by second, so you learn when to use them.' }
+    },
     'social-confidence': {
-      plan: 'plan_wwWrpag0EX5Uj', title: 'Social Confidence', price: 250,
-      tag: 'Video course',
-      line: 'Ten of my real approaches, broken down second by second, with lessons for him and for her on every clip.',
-      img: '/assets/course-social', alt: 'Social Confidence course cover'
+      title: 'Social Confidence Masterclass', short: 'Masterclass', price: 250, launch: true,
+      tag: 'Video masterclass',
+      line: 'The psychology behind what I do, written on screen as it happens. Ten real approaches, broken down second by second.',
+      img: '/assets/course-social', alt: 'Social Confidence Masterclass cover',
+      up: { to: 'personal-growth', title: 'Thinking about a call or a page of your own?', text: 'Personal Brand includes this Masterclass, private calls with me, the live breakdowns and the full course on growing your social media.' }
     },
     'personal-growth': {
-      plan: 'plan_K19MY3wApGY0C', title: 'Personal Growth', price: 450, badge: 'Includes Social Confidence',
-      tag: 'Book + 1:1 coaching',
-      line: 'How I grew my pages, written as a 35-chapter book, plus 1:1 coaching calls with me. Social Confidence comes with it.',
-      img: '/assets/course-brand', alt: 'Personal Growth course cover'
+      title: 'Personal Brand', short: 'Personal Brand', price: 599, launch: true, badge: 'Includes all four others',
+      tag: 'Everything included',
+      line: 'How I grew my social media, written as a 35-chapter book. The Masterclass, Basic, private calls and live breakdowns all come with it.',
+      img: '/assets/course-brand', alt: 'Personal Brand course cover'
+    },
+    'private-call': {
+      title: 'Private Call with Savi', short: 'Private call', price: 80, time: true,
+      tag: '1:1 · 30 minutes',
+      line: 'Thirty minutes, just you and me. On Discord, or by phone if you prefer. Bring the situation you’re stuck on.',
+      img: '/assets/course-call', alt: 'Private call with Savi',
+      up: { to: 'personal-growth', title: 'Planning on more than one call?', text: 'Personal Brand comes with private calls, the live breakdowns, both Social Confidence courses and the course on growing your page.' }
+    },
+    'live-breakdowns': {
+      title: 'Live Breakdown Calls', short: 'Live breakdowns', price: 150, time: true,
+      tag: 'Live group calls',
+      line: 'I go live, play my own videos and break down what I did and why, with relationship advice for men and women.',
+      img: '/assets/course-live', alt: 'Live breakdown calls with Savi',
+      up: { to: 'personal-growth', title: 'Want the calls and the courses?', text: 'Personal Brand includes these live calls, private calls with me, both Social Confidence courses and the course on growing your page.' }
     }
   },
   // Consent wording logged by /api/consent when someone ticks the box and pays.
   CONSENT: 'I have read the terms and understand this is a digital product with instant access, so all sales are final and there are no refunds.',
   CONSENT_V: 'v3-2026-12-14',
+  // The same for calls, which are arranged on Discord instead of opening instantly.
+  CONSENT_TIME: 'I have read the terms and understand this is time with Savi arranged through Discord, so all sales are final and there are no refunds.',
+  CONSENT_TIME_V: 'v1-time-2026-12-21',
   signInUrl(next = '/learn') { return `/api/auth/login?next=${encodeURIComponent(next)}`; },
   signOutUrl() { return `/api/auth/logout?return=${encodeURIComponent('/signout?done=1')}`; }
 };

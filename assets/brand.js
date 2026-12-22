@@ -1,6 +1,7 @@
 /* Savi Yeshua: shared brand touches. Loaded on every page.
    SAVI_LAUNCH is the launch offer. Change it here; after `ends` the bar, codes and launch prices disappear on their own.
-   The code itself must exist in Whop (Dashboard → Promo codes): LAUNCH, 10% off, both course plans.
+   The code itself must exist in Whop (Dashboard → Promo codes): LAUNCH, 10% off, on the Masterclass and Personal Brand plans
+   (the offers marked `launch: true` in assets/site.js).
 
    Promo codes live in sessionStorage ('savi:promo'): tapping a code chip or applying a code at checkout keeps it
    for this tab only. Close the tab and it's gone, so the buyer has to apply it again. */
@@ -42,7 +43,7 @@
       bar.className = 'lbar';
       bar.setAttribute('role', 'region');
       bar.setAttribute('aria-label', 'Launch offer');
-      bar.innerHTML = '<span class="lb-t">Launch week: ' + L.pct + '% off either course with</span><span class="lb-m">' + L.pct + '% off with</span>' +
+      bar.innerHTML = '<span class="lb-t">Launch week: ' + L.pct + '% off the Masterclass or Personal Brand with</span><span class="lb-m">' + L.pct + '% off Masterclass:</span>' +
         '<button class="code" type="button" data-code>' + L.code + '</button>' +
         '<span class="lb-cd">until Jan 1 · <span data-cd></span></span>';
       body.insertBefore(bar, body.firstChild);
@@ -175,21 +176,43 @@
   /* ---- what's inside each course: one list, used at checkout ----
      <ul data-feats="social-confidence"></ul> */
   var FEATS = window.SAVI_FEATURES = {
+    'basic': [
+      ['A video from me on social confidence', 'The basics, straight from me to you, before you read a word.'],
+      ['Script 1: What to say first', 'A simple opening for when your mind goes blank, and why it works.'],
+      ['Script 2: What to say next', 'A three-step loop that keeps it going without turning it into an interview.'],
+      ['Script 3: How to finish well', 'Read if they’re interested, ask for the number, and take a no with your head up.'],
+      ['Something to go do after each one', 'One small assignment per script, so you use it the same day.']
+    ],
     'social-confidence': [
       ['Ten real approaches, broken down second by second', 'Notes appear on the video at the exact moment each thing happens: what I did, how she reacted, why it worked.'],
+      ['The psychology, in text, on every move', 'Not just what I said. What I noticed, and why it changed what I did next.'],
       ['Jump to any moment', 'Every move is marked on the timeline. Tap one and the video skips straight to it.'],
       ['What not to do on every clip', 'The mistakes that would have killed each approach, so you don’t make them.'],
       ['Lessons for him and for her', 'Every clip ends with a takeaway for men and one for women: how to show interest, read it, and respect a no.'],
-      ['The Savi Effect, 8 episodes', 'Me talking through the mindset behind all of it, from presence and the approach to becoming unforgettable. Each episode ends with an assignment to go do.'],
-      ['My Discord: member role, plus 1:1 chats and calls with me', 'Message me directly and get on a call.']
+      ['The Savi Effect, 8 episodes', 'My own words on the mindset behind all of it, from presence and the approach to becoming unforgettable. Most end with an assignment to go do.'],
+      ['Member role in my Discord', 'Your own role in the server, through your Whop purchase.']
     ],
     'personal-growth': [
-      ['1:1 coaching calls with me', 'Private calls on Discord. We look at your page and what to change.'],
-      ['Direct messages with me', 'It’s me answering, not a team.'],
       ['The Viral Code and The Brand Blueprint', '35 chapters, laid out like a book. How I trained my pages, edited, and turned views into a brand.'],
       ['A 90-day plan', 'Week by week: what to post, what to test, what to fix.'],
-      ['Social Confidence is included', 'The full $250 course: all ten breakdowns and the Savi Effect episodes.'],
-      ['Personal Growth role in my Discord', 'Your own role in the server.']
+      ['Private calls with me ($80 each on their own)', '1:1 coaching calls on Discord. We look at your page and what to change.'],
+      ['Live breakdown calls ($150 on their own)', 'I go live and break down my own videos, with relationship advice for men and women.'],
+      ['Social Confidence Masterclass ($250 on its own)', 'All ten breakdowns and the Savi Effect episodes.'],
+      ['Social Confidence Basic ($49 on its own)', 'The video and all three scripts.'],
+      ['Direct messages with me, and your own Discord role', 'It’s me answering, not a team.']
+    ],
+    'private-call': [
+      ['30 minutes, one on one', 'Just us. No group, no team member standing in.'],
+      ['On Discord, or by phone', 'Discord is easiest. If you’d rather do a phone call, tell me when we set it up.'],
+      ['About your situation', 'A conversation that went wrong, someone you like, a relationship, your confidence. You pick.'],
+      ['A time that suits us both', 'After you pay, message me on Discord and we agree on a time.']
+    ],
+    'live-breakdowns': [
+      ['Live calls where I break down my own videos', 'What I saw, what I said and why, explained out loud by me.'],
+      ['Relationship advice for men and women', 'How to show interest, read it, and treat each other well once you’re together.'],
+      ['Live, with other people', 'These are group calls on Discord, separate from the videos inside the Masterclass.'],
+      ['Dates posted in Discord', 'Join with the account you use on Whop and you’ll see when the next one is.'],
+      ['One payment', 'No subscription and nothing to cancel.']
     ]
   };
   function feats(box) {

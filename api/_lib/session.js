@@ -5,8 +5,9 @@ export const SESSION_COOKIE = 'savi_s';
 export const OAUTH_COOKIE = 'savi_o';
 export const SESSION_DAYS = 30;
 
-// Course keys. Personal Growth ($450) includes Social Confidence.
-export const COURSES = ['personal-growth', 'social-confidence'];
+// Everything a buyer can own. Personal Brand (id: personal-growth) includes all the others.
+// private-call and live-breakdowns are time with Savi on Discord, so they have no /vault folder.
+export const COURSES = ['personal-growth', 'social-confidence', 'basic', 'private-call', 'live-breakdowns'];
 
 const enc = new TextEncoder();
 const dec = new TextDecoder();
@@ -79,7 +80,7 @@ export async function getSession(request) {
   return open(readCookie(request, SESSION_COOKIE));
 }
 
-// What a course path needs. Personal Growth unlocks both.
+// What a course path needs. Personal Brand unlocks everything.
 export function canOpen(session, course) {
   if (!session || !Array.isArray(session.acc)) return false;
   if (session.acc.includes('personal-growth')) return COURSES.includes(course);

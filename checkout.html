@@ -31,7 +31,7 @@ html.lb-on .wrap{padding-top:calc(var(--nh) + 36px + clamp(28px,5vh,56px))}
 .th .bd{position:absolute;top:12px;left:12px;padding:7px 11px;border-radius:8px;background:#fff;font:600 13px/1 var(--s)}
 .sh{font:700 20px/1.2 var(--d);letter-spacing:-.02em;margin-bottom:6px}
 .qt{display:flex;gap:14px;align-items:flex-start;margin-top:30px;padding-top:24px;border-top:1px solid var(--ln)}
-.qt img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.qt img{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover}
 .qt p{font-size:15.5px;line-height:1.55;color:var(--ink2)}
 .qt p small{display:block;margin-top:6px;font-size:13.5px;color:var(--mut)}
 @media(max-width:920px){.ca .feats{display:none}.ca .qt{display:none}.th{margin-bottom:0}}
@@ -44,8 +44,8 @@ html.lb-on .pn{top:calc(var(--nh) + 56px)}
 @media(max-width:920px){.pn{position:relative;top:0!important}}
 .pn>section{padding:20px 22px}
 .pn>section+section{border-top:1px solid var(--ln)}
-.sw{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:var(--bg)}
-.sw a{padding:9px 8px;border-radius:9px;text-align:center;font-size:14px;font-weight:600;color:var(--mut);transition:background .2s,color .2s}
+.sw{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:12px;background:var(--bg)}
+.sw a{flex:1 1 30%;padding:9px 10px;white-space:nowrap;border-radius:9px;text-align:center;font-size:14px;font-weight:600;color:var(--mut);transition:background .2s,color .2s}
 .sw a.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(12,11,10,.12)}
 .sw a:not(.on):hover{color:var(--ink)}
 .sum{margin-top:18px}
@@ -56,6 +56,19 @@ html.lb-on .pn{top:calc(var(--nh) + 56px)}
 .sum .tot{margin-top:8px;padding-top:12px;border-top:1px dashed var(--ln);font:700 17px/1.3 var(--s);color:var(--ink)}
 .sum .tot span:last-child{font:800 26px/1 var(--d);letter-spacing:-.03em}
 .sum .nt{display:block;margin-top:2px;font-size:13px;color:var(--mut)}
+/* step up to the next offer */
+.upc{display:block;margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--ink);color:#fff;transition:background .2s}
+.upc:hover{background:#2a2622}
+.upc b{display:block;font:700 16.5px/1.25 var(--d);letter-spacing:-.02em}
+.upc span{display:block;margin-top:5px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.7)}
+.upc i{display:block;margin-top:9px;font-style:normal;font-weight:600;font-size:14px;color:#ff8fb1}
+/* not on sale yet (no Whop plan, or its price doesn't match) */
+.soon{display:none}
+.pn.closed .soon{display:block}
+.pn.closed .buyx{display:none}
+.soon h2{font:700 20px/1.2 var(--d);letter-spacing:-.02em}
+.soon p{margin:8px 0 16px;font-size:15px;color:var(--mut)}
+.soon .btn{width:100%}
 /* promo */
 .pcl{font-size:14.5px;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--ln);text-underline-offset:3px}
 .pcl:hover{text-decoration-color:var(--ink)}
@@ -120,7 +133,7 @@ html.lb-on .pn{top:calc(var(--nh) + 56px)}
 /* picker when no course chosen */
 .pick{grid-column:1/-1;text-align:center}
 .pick h1{font:800 clamp(38px,5vw,60px)/1 var(--d);letter-spacing:-.045em;margin-bottom:12px}
-.pick .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:36px;text-align:left}
+.pick .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:36px;text-align:left}
 .pick .g a{display:block;padding:10px;border-radius:18px;background:var(--card);box-shadow:0 0 0 1px var(--ln);transition:box-shadow .2s}
 .pick .g a:hover{box-shadow:0 0 0 1.5px var(--ink)}
 .pick .g img{border-radius:12px;aspect-ratio:16/9;object-fit:cover;width:100%;height:auto}
@@ -157,9 +170,9 @@ html.lb-on .pn{top:calc(var(--nh) + 56px)}
 <div class="okin">
 <svg class="an" viewBox="0 0 100 180" aria-hidden="true"><path fill-rule="evenodd" d="M44.5 77C31 64 22 49 22 34 22 16 34.5 4 50 4s28 12 28 30c0 15-9 30-22.5 43C67 76 79 73 90 67.5 87.5 78 87.5 87 90 100.5 79 95 67 92 56 91.5 56.5 122 59.5 152 68 176H32C40.5 152 43.5 122 44 91.5 33 92 21 95 10 100.5 12.5 87 12.5 78 10 67.5 21 73 33 76 44.5 77ZM50 15.5C41.5 15.5 35 22.5 35 34.5 35 46.5 41.5 58 50 68.5 58.5 58 65 46.5 65 34.5 65 22.5 58.5 15.5 50 15.5Z"/></svg>
 <h2>You’re in.</h2>
-<p id="okm">Payment confirmed. Opening your course…</p>
+<p id="okm">Payment confirmed. Opening your members area…</p>
 <div class="bar"><i></i></div>
-<p class="fb" id="okf">Not moving? <a id="okl" href="#">Open the course</a></p>
+<p class="fb" id="okf">Not moving? <a id="okl" href="#">Open it here</a></p>
 </div>
 </div>
 
@@ -176,6 +189,9 @@ const $ = id => document.getElementById(id);
 const parts = location.pathname.replace(/\/+$/, '').split('/');
 const slug = new URLSearchParams(location.search).get('c') || (parts[1] === 'checkout' ? parts[2] : '') || '';
 const C = S.COURSES[slug];
+const UP = C && C.up && S.COURSES[C.up.to];
+// calls and courses are agreed to in different words
+const CONSENT = C && C.time ? S.CONSENT_TIME : S.CONSENT, CONSENT_V = C && C.time ? S.CONSENT_TIME_V : S.CONSENT_V;
 const LA = window.SAVI_LAUNCH || { active: false };
 const PROMO = window.SAVI_PROMO;
 const app = $('app');
@@ -184,10 +200,10 @@ const money = n => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
 const pic = c => `<picture><source type="image/webp" srcset="${c.img}-800.webp 800w, ${c.img}-1600.webp 1600w" sizes="(min-width:920px) 560px, 100vw"><img src="${c.img}-800.jpg" srcset="${c.img}-800.jpg 800w, ${c.img}-1600.jpg 1600w" sizes="(min-width:920px) 560px, 100vw" alt="${c.alt}" width="1600" height="900" decoding="async"></picture>`;
 
 if (!C) {
-  document.title = 'Choose a course · Savi Yeshua';
+  document.title = 'Choose where to start · Savi Yeshua';
   app.innerHTML = `<section class="pick">
-    <h1>Choose a course</h1>
-    <p style="color:var(--mut)">Personal Growth includes everything in Social Confidence.</p>
+    <h1>Choose where to start</h1>
+    <p style="color:var(--mut)">Personal Brand includes the other four.</p>
     <div class="g">${Object.entries(S.COURSES).map(([k, c]) => `<a href="/checkout/${k}">${pic(c)}<div><span>${c.title}<small>${c.tag}</small></span><span>$${c.price}</span></div></a>`).join('')}</div>
   </section>`;
   return;
@@ -203,19 +219,25 @@ app.innerHTML = `
   <div class="th">${C.badge ? `<span class="bd">${C.badge}</span>` : ''}${pic(C)}</div>
   <div class="feats"><h2 class="sh">What you get</h2><ul data-feats="${slug}"></ul></div>
   <details class="more"><summary>What you get</summary><ul data-feats="${slug}"></ul></details>
-  <div class="qt"><img src="/assets/savi-sm.jpg" alt=""><p>“Everything in here is stuff I actually did on camera. If you put it into practice, you’ll feel the difference quickly.”<small>Savi Yeshua</small></p></div>
+  <div class="qt"><img src="/assets/savi-sm.jpg" alt=""><p>${C.time ? '“You get me, not a team. Bring something real and we’ll talk about it.”' : '“Everything I teach is stuff I actually did on camera. If you put it into practice, you’ll feel the difference quickly.”'}<small>Savi Yeshua</small></p></div>
 </section>
 
 <aside class="pn" id="pn" aria-label="Your order">
   <section>
-    <nav class="sw" aria-label="Choose course">${Object.entries(S.COURSES).map(([k, c]) => `<a href="/checkout/${k}" class="${k === slug ? 'on' : ''}">${c.title}</a>`).join('')}</nav>
+    <nav class="sw" aria-label="Choose what to buy">${Object.entries(S.COURSES).map(([k, c]) => `<a href="/checkout/${k}" class="${k === slug ? 'on' : ''}"${k === slug ? ' aria-current="page"' : ''}>${c.short}</a>`).join('')}</nav>
     <div class="sum">
       <div><span>${C.title}</span><span>$${C.price}.00</span></div>
       <div class="dc" id="dcl" hidden><span id="dcn"></span><span id="dcv"></span></div>
-      <div class="tot"><span>Total<small class="nt">One payment · yours to keep</small></span><span id="tot">$${C.price}</span></div>
+      <div class="tot"><span>Total<small class="nt">${C.time ? 'One payment · no subscription' : 'One payment · yours to keep'}</small></span><span id="tot">$${C.price}</span></div>
     </div>
+    ${UP ? `<a class="upc" href="/checkout/${C.up.to}"><b>${C.up.title}</b><span>${C.up.text}</span><i>${UP.title}, $${UP.price - C.price} more →</i></a>` : ''}
   </section>
-  <section>
+  <section class="soon">
+    <h2>This one isn’t open yet</h2>
+    <p>It’s almost ready. Join my free Discord and you’ll hear when it opens. Nothing has been charged.</p>
+    <a class="btn" data-discord href="#">Join the free Discord</a>
+  </section>
+  <section class="buyx">
     <button type="button" class="pcl" id="pco">Have a promo code?</button>
     <form class="pcf" id="pcf" novalidate hidden>
       <label class="sr" for="pc">Promo code</label>
@@ -225,11 +247,11 @@ app.innerHTML = `
     <div class="pca" id="pcd" hidden><span>${ck}<b id="pcn"></b> applied</span><button type="button" id="pcx">Remove</button></div>
     <p class="pcm" id="pcm" role="status" aria-live="polite"></p>
   </section>
-  <section>
+  <section class="buyx">
     <label class="cs" id="cs">
       <input type="checkbox" id="agree">
       <span class="box">${ck}</span>
-      <span class="ct">I understand this is a digital course with instant access, so all sales are final. I’ve read the <a href="/terms" target="_blank" rel="noopener">terms</a>.</span>
+      <span class="ct">${C.time ? 'I understand this is time with Savi arranged through Discord, and all sales are final.' : 'I understand this is a digital course with instant access, so all sales are final.'} I’ve read the <a href="/terms" target="_blank" rel="noopener">terms</a>.</span>
     </label>
     <button type="button" class="btn payb" id="go">Continue to payment</button>
     <div class="ck" id="ckw">
@@ -240,7 +262,7 @@ app.innerHTML = `
       </div>
     </div>
     <p class="err" id="err" role="alert"></p>
-    <div class="trust"><span><img class="whp" src="/assets/whop.svg" alt="" width="16" height="16">Secure checkout by <b>Whop</b></span><span><svg viewBox="0 0 24 24"><path d="M13 3 4 14h7l-1 7 9-11h-7z"/></svg>Instant access</span></div>
+    <div class="trust"><span><img class="whp" src="/assets/whop.svg" alt="" width="16" height="16">Secure checkout by <b>Whop</b></span><span><svg viewBox="0 0 24 24"><path d="M13 3 4 14h7l-1 7 9-11h-7z"/></svg>${C.time ? 'Arranged on Discord' : 'Instant access'}</span></div>
   </section>
   <p class="alt">Already bought it? <a href="/signin">Sign in</a></p>
 </aside>`;
@@ -253,7 +275,7 @@ window.saviFeats && window.saviFeats(app);
 const pco = $('pco'), pcf = $('pcf'), pc = $('pc'), pcd = $('pcd'), pcn = $('pcn'), pcm = $('pcm');
 const norm = v => String(v || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
 let promo = norm(PROMO.get());
-const known = () => LA.active && promo === LA.code;
+const known = () => LA.active && C.launch && promo === LA.code;
 const total = () => known() ? LA.price(C.price) : C.price;
 
 const paint = () => {
@@ -266,7 +288,7 @@ const paint = () => {
   $('tot').textContent = money(total());
   $('go').textContent = `Continue to payment · ${money(total())}`;
   if (has && !known()) pcm.textContent = 'Whop checks this code and shows your new total at the top of the payment form.';
-  else if (!has && LA.active) pcm.innerHTML = `Launch week: <button type="button" id="pcu">use ${LA.code}</button> for ${LA.pct}% off.`;
+  else if (!has && LA.active && C.launch) pcm.innerHTML = `Launch week: <button type="button" id="pcu">use ${LA.code}</button> for ${LA.pct}% off.`;
   else pcm.textContent = '';
   pcm.className = 'pcm';
 };
@@ -294,7 +316,7 @@ const loadElements = () => window.WhopElements ? Promise.resolve() : new Promise
   s.onload = res; s.onerror = rej; document.head.appendChild(s);
 });
 const getCfg = () => fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ course: slug }) })
-  .then(r => r.ok ? r.json() : Promise.reject(new Error('api ' + r.status)))
+  .then(r => { if (r.status === 409) $('pn').classList.add('closed'); return r.ok ? r.json() : Promise.reject(new Error('api ' + r.status)); })
   .then(c => (c && c.id) ? c : Promise.reject(new Error('no checkout id')));
 // warm up while they read so the form appears fast; a warmed configuration is used once
 let warm = Promise.all([getCfg(), loadElements()]).then(r => r[0]); warm.catch(() => {});
@@ -317,9 +339,9 @@ async function mount() {
       checkoutConfiguration: cfg.id,
       ...(code ? { promoCode: code } : {}),
       returnUrl: `${location.origin}/checkout/${slug}?paid=1`,
-      metadata: { course: slug, consent: S.CONSENT_V, ...(code ? { promo: code } : {}) },
+      metadata: { course: slug, consent: CONSENT_V, ...(code ? { promo: code } : {}) },
       onLoadingChange: loading => { if (loading) saw = true; else if (saw && my === gen) sk.classList.add('off'); },
-      onComplete: p => { if (p && p.result === 'payment') window.saviCheckoutComplete(C.plan, p.paymentId); }
+      onComplete: p => { if (p && p.result === 'payment') window.saviCheckoutComplete(slug, p.paymentId); }
     });
     handle.create('checkout', {}).mount('#whopbox');
     setTimeout(() => { if (my === gen) sk.classList.add('off'); }, 4500);
@@ -337,7 +359,7 @@ go.addEventListener('click', () => {
   err.classList.remove('on');
   open = true; go.hidden = true; ckw.classList.add('open');
   mount();
-  try { fetch('/api/consent', { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ receiptId: null, wordingVersion: S.CONSENT_V, wordingText: S.CONSENT }) }).catch(() => {}); } catch (e) {}
+  try { fetch('/api/consent', { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ receiptId: null, wordingVersion: CONSENT_V, wordingText: CONSENT }) }).catch(() => {}); } catch (e) {}
   setTimeout(() => ckw.scrollIntoView({ block: 'start', behavior: RM ? 'auto' : 'smooth' }), 60);
 });
 agree.addEventListener('change', () => { cs.classList.remove('nudge'); if (agree.checked) err.classList.remove('on'); });
@@ -347,10 +369,10 @@ paint();
 
 /* ---------- paid → record consent → sign in with Whop → the course opens ---------- */
 const ok = $('ok');
-window.saviCheckoutComplete = (planId, receiptId) => {
+window.saviCheckoutComplete = (what, receiptId) => {
   try {
     fetch('/api/consent', { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify({ receiptId: receiptId || null, wordingVersion: S.CONSENT_V, wordingText: S.CONSENT }) }).catch(() => {});
+      body: JSON.stringify({ receiptId: receiptId || null, wordingVersion: CONSENT_V, wordingText: CONSENT }) }).catch(() => {});
   } catch (e) {}
   PROMO.set(''); // used
   const course = `/learn/${slug}?welcome=1`;
@@ -367,7 +389,7 @@ window.saviCheckoutComplete = (planId, receiptId) => {
   const q = new URLSearchParams(location.search), st = q.get('status');
   if (q.has('paid')) {
     history.replaceState(null, '', location.pathname);
-    if (!st || st === 'succeeded' || st === 'success') window.saviCheckoutComplete(C.plan, q.get('payment') || q.get('payment_id') || q.get('receipt_id'));
+    if (!st || st === 'succeeded' || st === 'success') window.saviCheckoutComplete(slug, q.get('payment') || q.get('payment_id') || q.get('receipt_id'));
     else { err.textContent = st === 'canceled' ? 'Payment was canceled. You can try again.' : 'Payment didn’t go through. Try again or use another card.'; err.classList.add('on'); }
   }
 }

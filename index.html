@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Savi Yeshua</title>
-<meta name="description" content="Savi Yeshua's two courses: Social Confidence breaks down ten real approaches moment by moment. Personal Growth is how he grew his pages, with 1:1 coaching.">
+<meta name="description" content="Learn social confidence from Savi Yeshua: a starter course from $49, the Masterclass with ten real approaches broken down, private calls, live breakdowns and the Personal Brand course.">
 <meta name="theme-color" content="#0c0b0a">
 <link rel="canonical" href="https://saviyeshuapage.vercel.app/">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
@@ -255,6 +255,28 @@ html.js .cd.in li{opacity:1;transform:none}
 .tr span{display:inline-flex;align-items:center;gap:8px}
 .tr svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:780px){.pc{grid-template-columns:1fr}}
+/* three tiers, the value line, and time with Savi */
+.pc.p3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.p3 .cb{padding:clamp(20px,2.1vw,28px)}
+.p3 h3{font-size:clamp(26px,2.3vw,31px)}
+.p3 .pr b{font-size:clamp(44px,4vw,52px)}
+.p3 .btn.big{padding:0 16px;font-size:16px}
+.cd li.no{color:var(--mut)}.cd li.no svg{stroke:#a79f93}
+.cd.in li:nth-child(6){transition-delay:.6s}
+@media(min-width:961px){.p3 h3{min-height:2em;display:flex;align-items:flex-end}.p3 .ds{min-height:4.8em}}
+@media(max-width:960px){.pc.p3{grid-template-columns:1fr;max-width:560px;margin-inline:auto}}
+.sumv{display:flex;align-items:center;justify-content:space-between;gap:18px 34px;margin-top:18px;padding:22px 24px;border-radius:20px;background:var(--card);box-shadow:0 0 0 1px var(--ln)}
+.sumv p{max-width:760px;font-size:16.5px;color:var(--mut)}
+.sumv b{color:var(--ink);font-weight:600}
+.sumv .btn{flex:none}
+.tmh{margin:clamp(54px,6vw,76px) 0 22px}
+.tmh h3{font:800 clamp(27px,3vw,38px)/1.05 var(--d);letter-spacing:-.035em}
+.tmh p{margin-top:8px;color:var(--mut)}
+.tm .cd h3{font-size:clamp(25px,2.2vw,30px)}
+.tm .cd .pr b{font-size:44px}
+.tm .cd .ds{flex:1}
+@media(max-width:760px){.sumv{flex-direction:column;align-items:stretch}}
+@media(max-width:960px) and (min-width:781px){.sumv{max-width:none}}
 
 /* inside social confidence */
 .hw2{background:var(--bg2);overflow:hidden}
@@ -538,6 +560,7 @@ requestAnimationFrame(tick);
 <symbol id="ankh" viewBox="0 0 100 180"><path fill-rule="evenodd" d="M44.5 77C31 64 22 49 22 34 22 16 34.5 4 50 4s28 12 28 30c0 15-9 30-22.5 43C67 76 79 73 90 67.5 87.5 78 87.5 87 90 100.5 79 95 67 92 56 91.5 56.5 122 59.5 152 68 176H32C40.5 152 43.5 122 44 91.5 33 92 21 95 10 100.5 12.5 87 12.5 78 10 67.5 21 73 33 76 44.5 77ZM50 15.5C41.5 15.5 35 22.5 35 34.5 35 46.5 41.5 58 50 68.5 58.5 58 65 46.5 65 34.5 65 22.5 58.5 15.5 50 15.5Z"/></symbol>
 <symbol id="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
 <symbol id="hrt" viewBox="0 0 24 24"><path d="M12 21.2s-7.6-4.6-10.1-9.4C.3 8.6 2.1 4.4 6.1 4.4c2.4 0 3.9 1.4 5.9 3.7 2-2.3 3.5-3.7 5.9-3.7 4 0 5.8 4.2 4.2 7.4-2.5 4.8-10.1 9.4-10.1 9.4z"/></symbol>
+<symbol id="xx" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
 <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 </svg>
 
@@ -546,20 +569,20 @@ requestAnimationFrame(tick);
 <header class="nav pill" id="nav">
 <a class="wm" href="#top"><img src="/assets/savi-sm.jpg" alt="">Savi Yeshua<svg class="ak" viewBox="0 0 100 180" aria-hidden="true"><use href="#ankh"/></svg></a>
 <nav aria-label="Main"><a href="#proof">Videos</a><a href="#courses">Courses</a><a href="#inside">Inside</a><a href="#about">Who is Savi</a><a href="#faq">FAQ</a></nav>
-<div class="r"><a class="lg" href="/signin">Sign in</a><a class="btn" href="#courses">Get a course</a><button class="mb" id="mb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mm"><i></i><i></i></button></div>
+<div class="r"><a class="lg" href="/signin">Sign in</a><a class="btn" href="#courses">Get started</a><button class="mb" id="mb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mm"><i></i><i></i></button></div>
 </header>
 
 <div class="mm" id="mm">
 <nav aria-label="Mobile"><a href="#proof">Videos <small>01</small></a><a href="#courses">Courses <small>02</small></a><a href="#about">Who is Savi <small>03</small></a><a href="#faq">FAQ <small>04</small></a><a href="/signin">Sign in <small>05</small></a></nav>
-<div class="mx"><a class="btn" href="#courses">Get a course</a><a class="btn o" data-discord href="#"><span class="dsc"><svg viewBox="0 0 24 24"><use href="#dsc"/></svg></span>Join the free Discord</a></div>
+<div class="mx"><a class="btn" href="#courses">Get started</a><a class="btn o" data-discord href="#"><span class="dsc"><svg viewBox="0 0 24 24"><use href="#dsc"/></svg></span>Join the free Discord</a></div>
 </div>
 
 <main id="top">
 <section class="hero" id="hero" data-hearts="8"><span class="blob a"></span><span class="blob b"></span><div class="w hg">
 <div>
 <h1 class="h1 rv" data-split>I walk up to strangers with the camera rolling. <span class="hw">Here’s how.<svg class="uw" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 13C48 5 120 3 197 10"/></svg></span></h1>
-<p class="q rv"><b>Social Confidence</b> breaks down ten of my real approaches, moment by moment. <b>Personal Growth</b> is how I grew the pages, with 1:1 coaching from me, and it includes Social Confidence.</p>
-<div class="ctas rv"><a class="btn big sh" href="#courses">Choose your course<span class="ar"><svg><use href="#arr"/></svg></span></a><a class="btn big o" href="#proof">Watch the videos</a></div>
+<p class="q rv">Start with the <b>Basic</b> scripts for $49, or go straight to the <b>Masterclass</b> and see the psychology behind ten of my real approaches, moment by moment.</p>
+<div class="ctas rv"><a class="btn big sh" href="#courses">Choose where to start<span class="ar"><svg><use href="#arr"/></svg></span></a><a class="btn big o" href="#proof">Watch the videos</a></div>
 <p class="trust rv" id="hfine"><span><svg viewBox="0 0 24 24"><path d="M13 3 4 14h7l-1 7 9-11h-7z"/></svg>Instant access</span><span><img class="whp" src="/assets/whop.svg" alt="" width="18" height="18">Secure checkout by <b class="wn">Whop</b></span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>One payment, yours to keep</span></p>
 </div>
 <div class="hv rv zm" id="hvw">
@@ -574,53 +597,79 @@ requestAnimationFrame(tick);
 <div class="mqw" aria-hidden="true"><div class="mq b"><div class="mqt" id="mqb"></div></div><div class="mq a"><div class="mqt" id="mqa"></div></div></div>
 
 <section class="reels" id="proof">
-<div class="w top"><div class="rv"><span class="lb">Straight from my page</span><h2 class="h2" data-split>Filmed in public. Strangers, one take.</h2><p>These are <b>not</b> in the course. They’re a few of my posts so you can see how I move. The course has ten more, broken down second by second.</p></div>
+<div class="w top"><div class="rv"><span class="lb">Straight from my page</span><h2 class="h2" data-split>Filmed in public. Strangers, one take.</h2><p>These are <b>not</b> in the course. They’re a few of my posts so you can see how I move. The Masterclass has ten more, broken down second by second.</p></div>
 <span class="hint rv"><i></i>Drag, or tap one to watch with sound</span></div>
 <div class="strip rv" id="strip"><div class="track" id="track"></div></div>
-<div class="w"><div class="rcta rv"><p>Want to know why each one works?<span>Social Confidence shows you the exact moment, what I did and why.</span></p><a class="btn sh" href="#courses">See the courses<span class="ar"><svg><use href="#arr"/></svg></span></a></div></div>
+<div class="w"><div class="rcta rv"><p>Want to know why each one works?<span>The Masterclass shows you the exact moment, what I did and why.</span></p><a class="btn sh" href="#courses">See the options<span class="ar"><svg><use href="#arr"/></svg></span></a></div></div>
 </section>
 
 <section class="co pad" id="courses" data-hearts="5"><div class="w">
-<div class="hd"><div class="rv"><span class="lb">The courses</span><h2 class="h2" data-split>Two courses. <em>Pick one.</em></h2></div><p class="rv">Personal Growth includes everything in Social Confidence, so you never need both.</p></div>
-<p class="lnch rv" data-launch-only><span>Launch week: <b>10% off</b> either course with <button class="code" type="button" data-code></button> Tap it and it’s added at checkout.</span><span>Ends in <span data-cd></span></span></p>
-<div class="pc">
-<article class="cd rv"><div class="ci"><picture><source type="image/webp" srcset="/assets/course-social-800.webp 800w, /assets/course-social-1600.webp 1600w" sizes="(min-width:1160px) 540px, (min-width:780px) 46vw, 100vw"><img src="/assets/course-social-800.jpg" srcset="/assets/course-social-800.jpg 800w, /assets/course-social-1600.jpg 1600w" sizes="(min-width:1160px) 540px, (min-width:780px) 46vw, 100vw" alt="Social Confidence course cover" width="1600" height="900" loading="lazy" decoding="async"></picture></div>
-<div class="cb"><span class="tg">Video course</span><h3>Social Confidence</h3><p class="ds">How to walk up to someone, read the moment and keep it going, shown on real footage.</p>
-<div class="pr" data-p="250"><b>$250</b><small>one payment</small></div>
+<div class="hd"><div class="rv"><span class="lb">Where to start</span><h2 class="h2" data-split>Learn the words. <em>Then learn why they work.</em></h2></div><p class="rv">Basic gives you a script. The Masterclass teaches you to do it without one. Personal Brand gives you everything I sell.</p></div>
+<p class="lnch rv" data-launch-only><span>Launch week: <b>10% off</b> the Masterclass or Personal Brand with <button class="code" type="button" data-code></button> Tap it and it’s added at checkout.</span><span>Ends in <span data-cd></span></span></p>
+<div class="pc p3">
+<article class="cd rv"><div class="ci"><picture><source type="image/webp" srcset="/assets/course-basic-800.webp 800w, /assets/course-basic-1600.webp 1600w" sizes="(min-width:1160px) 350px, (min-width:960px) 31vw, 100vw"><img src="/assets/course-basic-800.jpg" srcset="/assets/course-basic-800.jpg 800w, /assets/course-basic-1600.jpg 1600w" sizes="(min-width:1160px) 350px, (min-width:960px) 31vw, 100vw" alt="Social Confidence Basic course cover" width="1600" height="900" loading="lazy" decoding="async"></picture></div>
+<div class="cb"><span class="tg">Video + 3 scripts</span><h3>Basic</h3><p class="ds">Something simple to say when your mind goes blank. A good first step.</p>
+<div class="pr" data-p="49"><b>$49</b><small>one payment</small></div>
 <ul>
-<li><svg><use href="#ck"/></svg><span><b>10 real approaches</b> with notes that appear on the video the moment each thing happens</span></li>
+<li><svg><use href="#ck"/></svg><span><b>A video from me</b> on the basics of social confidence</span></li>
+<li><svg><use href="#ck"/></svg><span><b>3 scripts:</b> what to say first, what to say next, how to finish well</span></li>
+<li><svg><use href="#ck"/></svg><span>One thing to go do after each script</span></li>
+<li class="no"><svg><use href="#xx"/></svg><span>Real approaches, broken down</span></li>
+<li class="no"><svg><use href="#xx"/></svg><span>The psychology of reading someone</span></li>
+<li class="no"><svg><use href="#xx"/></svg><span>The Savi Effect episodes</span></li>
+</ul>
+<a class="btn o big" href="/checkout/basic">Start with Basic<span class="ar"><svg><use href="#arr"/></svg></span></a></div></article>
+<article class="cd rv" style="--dl:.09s"><div class="ci"><picture><source type="image/webp" srcset="/assets/course-social-800.webp 800w, /assets/course-social-1600.webp 1600w" sizes="(min-width:1160px) 350px, (min-width:960px) 31vw, 100vw"><img src="/assets/course-social-800.jpg" srcset="/assets/course-social-800.jpg 800w, /assets/course-social-1600.jpg 1600w" sizes="(min-width:1160px) 350px, (min-width:960px) 31vw, 100vw" alt="Social Confidence Masterclass cover" width="1600" height="900" loading="lazy" decoding="async"></picture></div>
+<div class="cb"><span class="tg">The psychology behind what I do</span><h3>Social Confidence Masterclass</h3><p class="ds">Stop needing a script. See what I notice, what I do and why it works, on real footage.</p>
+<div class="pr" data-p="250" data-launch><b>$250</b><small>one payment</small></div>
+<ul>
+<li><svg><use href="#ck"/></svg><span><b>10 real approaches</b> with the psychology written on screen the moment it happens</span></li>
 <li><svg><use href="#ck"/></svg><span>What not to do on every clip</span></li>
 <li><svg><use href="#ck"/></svg><span>Lessons for him and for her after each one</span></li>
 <li><svg><use href="#ck"/></svg><span>The Savi Effect: 8 episodes on the mindset</span></li>
-<li><svg><use href="#ck"/></svg><span>Member role in my Discord, plus 1:1 chats and calls with me</span></li>
+<li><svg><use href="#ck"/></svg><span>Member role in my Discord</span></li>
 </ul>
-<a class="btn dk big" href="/checkout/social-confidence">Get Social Confidence<span class="ar"><svg><use href="#arr"/></svg></span></a></div></article>
-<article class="cd hot rv" style="--dl:.12s"><span class="bd"><svg viewBox="0 0 24 24"><use href="#hrt"/></svg>Best value · includes Social Confidence</span><div class="ci"><picture><source type="image/webp" srcset="/assets/course-brand-800.webp 800w, /assets/course-brand-1600.webp 1600w" sizes="(min-width:1160px) 540px, (min-width:780px) 46vw, 100vw"><img src="/assets/course-brand-800.jpg" srcset="/assets/course-brand-800.jpg 800w, /assets/course-brand-1600.jpg 1600w" sizes="(min-width:1160px) 540px, (min-width:780px) 46vw, 100vw" alt="Personal Growth course cover" width="1600" height="900" loading="lazy" decoding="async"></picture></div>
-<div class="cb"><span class="tg">Book + 1:1 coaching</span><h3>Personal Growth</h3><p class="ds">How I grew my pages and turned them into a brand, plus time with me to work on yours.</p>
-<div class="pr" data-p="450"><b>$450</b><small>one payment</small></div>
+<a class="btn dk big" href="/checkout/social-confidence">Get the Masterclass<span class="ar"><svg><use href="#arr"/></svg></span></a></div></article>
+<article class="cd hot rv" style="--dl:.18s"><span class="bd"><svg viewBox="0 0 24 24"><use href="#hrt"/></svg>Best value · everything included</span><div class="ci"><picture><source type="image/webp" srcset="/assets/course-brand-800.webp 800w, /assets/course-brand-1600.webp 1600w" sizes="(min-width:1160px) 350px, (min-width:960px) 31vw, 100vw"><img src="/assets/course-brand-800.jpg" srcset="/assets/course-brand-800.jpg 800w, /assets/course-brand-1600.jpg 1600w" sizes="(min-width:1160px) 350px, (min-width:960px) 31vw, 100vw" alt="Personal Brand course cover" width="1600" height="900" loading="lazy" decoding="async"></picture></div>
+<div class="cb"><span class="tg">Grow your social media</span><h3>Personal Brand</h3><p class="ds">How I grew my pages and turned them into a brand, plus all four of the other options.</p>
+<div class="pr" data-p="599" data-launch><b>$599</b><small>one payment</small></div>
 <ul>
-<li><svg><use href="#ck"/></svg><span><b>1:1 coaching calls</b> and direct messages with me on Discord</span></li>
-<li><svg><use href="#ck"/></svg><span>The Viral Code and The Brand Blueprint: 35 chapters, read like a book</span></li>
-<li><svg><use href="#ck"/></svg><span>A 90-day plan, week by week</span></li>
-<li><svg><use href="#ck"/></svg><span><b>All of Social Confidence</b> ($250 on its own)</span></li>
-<li><svg><use href="#ck"/></svg><span>Personal Growth role in my Discord</span></li>
+<li><svg><use href="#ck"/></svg><span><b>The full social media course:</b> 35 chapters and a 90-day plan</span></li>
+<li><svg><use href="#ck"/></svg><span><b>Social Confidence Masterclass</b> ($250)</span></li>
+<li><svg><use href="#ck"/></svg><span><b>Live breakdown calls</b> ($150)</span></li>
+<li><svg><use href="#ck"/></svg><span><b>Private calls with me</b> ($80 each)</span></li>
+<li><svg><use href="#ck"/></svg><span><b>Social Confidence Basic</b> ($49)</span></li>
+<li><svg><use href="#ck"/></svg><span>Direct messages with me on Discord</span></li>
 </ul>
-<a class="btn big sh" href="/checkout/personal-growth">Get Personal Growth<span class="ar"><svg><use href="#arr"/></svg></span></a></div></article>
+<a class="btn big sh" href="/checkout/personal-growth">Get everything<span class="ar"><svg><use href="#arr"/></svg></span></a></div></article>
 </div>
-<p class="tr rv"><span><img class="whp" src="/assets/whop.svg" alt="" width="18" height="18">Secure checkout by <b class="wn">Whop</b></span><span><svg viewBox="0 0 24 24"><path d="M13 3 4 14h7l-1 7 9-11h-7z"/></svg>Instant access</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Yours to keep, no subscription</span></p>
+<div class="sumv rv"><p><b>Do the math.</b> Basic, the Masterclass, one private call and the live breakdowns cost <b>$529</b> bought one by one. Personal Brand has all four for <b>$599</b>, so the whole social media course comes to <b>$70</b> more.</p><a class="btn sh" href="/checkout/personal-growth">Get Personal Brand<span class="ar"><svg><use href="#arr"/></svg></span></a></div>
+
+<div class="tmh rv" id="calls"><h3>Or get time with me</h3><p>Two kinds of calls, both on Discord. They’re separate from the videos in the courses.</p></div>
+<div class="pc tm">
+<article class="cd rv"><div class="ci"><picture><source type="image/webp" srcset="/assets/course-call-800.webp 800w, /assets/course-call-1600.webp 1600w" sizes="(min-width:1160px) 230px, (min-width:960px) 20vw, 100vw"><img src="/assets/course-call-800.jpg" srcset="/assets/course-call-800.jpg 800w, /assets/course-call-1600.jpg 1600w" sizes="(min-width:1160px) 230px, (min-width:960px) 20vw, 100vw" alt="Private call with Savi" width="1600" height="900" loading="lazy" decoding="async"></picture></div>
+<div class="cb"><span class="tg">1:1 · 30 minutes</span><h3>Private call</h3><p class="ds">Just you and me, on Discord or by phone. Bring the situation you’re stuck on and we’ll work through it.</p>
+<div class="pr" data-p="80"><b>$80</b><small>one call</small></div>
+<a class="btn o" href="/checkout/private-call">Book a private call<span class="ar"><svg><use href="#arr"/></svg></span></a></div></article>
+<article class="cd rv" style="--dl:.09s"><div class="ci"><picture><source type="image/webp" srcset="/assets/course-live-800.webp 800w, /assets/course-live-1600.webp 1600w" sizes="(min-width:1160px) 230px, (min-width:960px) 20vw, 100vw"><img src="/assets/course-live-800.jpg" srcset="/assets/course-live-800.jpg 800w, /assets/course-live-1600.jpg 1600w" sizes="(min-width:1160px) 230px, (min-width:960px) 20vw, 100vw" alt="Live breakdown calls with Savi" width="1600" height="900" loading="lazy" decoding="async"></picture></div>
+<div class="cb"><span class="tg">Live group calls</span><h3>Live breakdowns</h3><p class="ds">I go live, play my own videos and explain what I did and why, with relationship advice for men and women.</p>
+<div class="pr" data-p="150"><b>$150</b><small>one payment</small></div>
+<a class="btn o" href="/checkout/live-breakdowns">Join the live calls<span class="ar"><svg><use href="#arr"/></svg></span></a></div></article>
+</div>
+<p class="tr rv"><span><img class="whp" src="/assets/whop.svg" alt="" width="18" height="18">Secure checkout by <b class="wn">Whop</b></span><span><svg viewBox="0 0 24 24"><path d="M13 3 4 14h7l-1 7 9-11h-7z"/></svg>Courses open instantly</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>One payment, no subscription</span></p>
 </div></section>
 
 <section class="hw2 pad" id="inside"><div class="w hwg">
 <div class="shot rv zm" aria-hidden="true"><div class="sv"></div><span class="rec" id="drec">0:00</span><div class="cap" id="dcap"><small>0:00 · OPEN</small><span>He reaches across the divider with an open hand. No words yet.</span></div><div class="bar" id="dbar"><i></i></div><div class="side" id="dside"><b>Why it works</b><span>An open palm reads as friendly before anything is said.</span></div></div>
-<div class="hwt"><div class="rv"><span class="lb">Inside Social Confidence</span><h2 class="h2" data-split>You watch it happen, then you see why.</h2>
+<div class="hwt"><div class="rv"><span class="lb">Inside the Masterclass</span><h2 class="h2" data-split>You watch it happen, then you see why.</h2>
 <p>Most advice about talking to people is somebody describing what they’d do. Here you watch me do it, with notes on the screen at the exact second each thing happens.</p></div>
 <ul class="hwl rv">
 <li><i>01</i><b>Notes on the video</b><span>What I noticed, what I did and how they reacted, as it happens.</span></li>
 <li><i>02</i><b>Tap to jump</b><span>Every moment is marked on the timeline. Rewatch the part you care about.</span></li>
 <li><i>03</i><b>For him and for her</b><span>Each clip ends with what men and women can take from it.</span></li>
-<li><i>04</i><b>The Savi Effect</b><span>Eight episodes in my own words on the mindset behind it, each with an assignment to go do.</span></li>
+<li><i>04</i><b>The Savi Effect</b><span>Eight episodes in my own words on the mindset behind it, with assignments to go do.</span></li>
 </ul>
-<a class="btn dk rv" href="/checkout/social-confidence">Start Social Confidence<span class="ar"><svg><use href="#arr"/></svg></span></a></div>
+<a class="btn dk rv" href="/checkout/social-confidence">Get the Masterclass<span class="ar"><svg><use href="#arr"/></svg></span></a></div>
 </div></section>
 
 <section class="ab pad" id="about" data-hearts="6"><div class="w abg">
@@ -632,9 +681,9 @@ requestAnimationFrame(tick);
 <p class="rv">That’s how I built my audience. One of those videos passed <b>27.8 million views</b>, and I run four pages across Instagram, YouTube and TikTok. I didn’t learn this from a book. I learned it in front of people, on camera, again and again.</p>
 <div class="stats rv"><div><b data-count="27.8" data-suf="M">27.8M</b><span>views on a single video</span></div><div><b data-count="4">4</b><span>pages I run myself</span></div><div><b data-count="3">3</b><span>platforms: IG, YouTube, TikTok</span></div><div><b><em>1</em></b><span>take per approach, filmed live</span></div></div>
 <ul class="why rv">
-<li><svg viewBox="0 0 24 24"><use href="#ck"/></svg><span><b>I do it where you can see it.</b> <span>Every approach in the course is real footage of me, not a story about what worked once.</span></span></li>
-<li><svg viewBox="0 0 24 24"><use href="#ck"/></svg><span><b>I grew the pages myself.</b> <span>The hooks, the editing, the posting. Personal Growth is that playbook, written down.</span></span></li>
-<li><svg viewBox="0 0 24 24"><use href="#ck"/></svg><span><b>You get me, not a team.</b> <span>Both courses come with 1:1 chats with me in Discord.</span></span></li>
+<li><svg viewBox="0 0 24 24"><use href="#ck"/></svg><span><b>I do it where you can see it.</b> <span>Every approach in the Masterclass is real footage of me, not a story about what worked once.</span></span></li>
+<li><svg viewBox="0 0 24 24"><use href="#ck"/></svg><span><b>I grew the pages myself.</b> <span>The hooks, the editing, the posting. Personal Brand is that playbook, written down.</span></span></li>
+<li><svg viewBox="0 0 24 24"><use href="#ck"/></svg><span><b>You get me, not a team.</b> <span>When you book a call, I’m the one on it.</span></span></li>
 </ul>
 <div class="soc rv" id="soc"></div>
 <p class="sig rv">— Savi</p>
@@ -648,9 +697,10 @@ requestAnimationFrame(tick);
 
 <section class="end" data-hearts="10"><div class="w">
 <svg class="ak rv" viewBox="0 0 100 180" aria-hidden="true"><use href="#ankh"/></svg>
-<h2 class="h2 rv" data-split>You already know which one you need. <span class="hw">Start tonight.</span></h2>
-<p class="rv">Checkout takes about a minute. Your course opens as soon as you pay.</p>
-<div class="row rv"><a class="btn big sh" href="/checkout/social-confidence" data-buy="250">Social Confidence · $250</a><a class="btn big lt" href="/checkout/personal-growth" data-buy="450">Personal Growth · $450</a></div>
+<h2 class="h2 rv" data-split>The next conversation is coming anyway. <span class="hw">Start tonight.</span></h2>
+<p class="rv">Checkout takes about a minute. Courses open as soon as you pay.</p>
+<div class="row rv"><a class="btn big sh" href="/checkout/personal-growth" data-buy="599">Everything · $599</a><a class="btn big lt" href="/checkout/social-confidence" data-buy="250">Masterclass · $250</a></div>
+<p class="rv"><a class="tl" href="/checkout/basic">Or start with Basic for $49</a></p>
 <p class="cdn rv" data-launch-only>Launch price ends in <b data-cd></b></p>
 </div></section>
 </main>
@@ -660,13 +710,13 @@ requestAnimationFrame(tick);
 <nav aria-label="Footer"><a href="/signin">Sign in</a><a data-discord href="#">Free Discord</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Refunds</a></nav>
 </div></footer>
 
-<div class="sb" id="sb" aria-hidden="true"><span><b>Savi’s courses</b><span id="sbp">From $250 · instant access</span></span><a class="btn sh" href="#courses" tabindex="-1">Choose a course</a></div>
+<div class="sb" id="sb" aria-hidden="true"><span><b>Learn from Savi</b><span id="sbp">From $49 · one payment</span></span><a class="btn sh" href="#courses" tabindex="-1">See the options</a></div>
 
 <div class="vx" id="vx" role="dialog" aria-modal="true" aria-label="Video"><video id="vxv" controls playsinline preload="auto"></video>
 <button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 <button class="pv" type="button" aria-label="Previous video"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button class="nx" type="button" aria-label="Next video"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-<div class="buy"><span>Want to learn how?</span><a class="btn" href="#courses" id="vxbuy">See the courses</a></div></div>
+<div class="buy"><span>Want to learn how?</span><a class="btn" href="#courses" id="vxbuy">See the options</a></div></div>
 
 <script src="/assets/brand.js"></script>
 <script>
@@ -693,30 +743,31 @@ addEventListener('resize',()=>{if(innerWidth>900&&mOpen)menu(false)});
 
 /* launch prices */
 if(LA.active){
-  $$('.pr[data-p]').forEach(p=>{const b=+p.dataset.p;p.dataset.to=LA.price(b);p.innerHTML=`<b>${money(LA.price(b))}</b><s>$${b}</s><small>one payment, with code ${LA.code}</small>`});
+  $$('.pr[data-launch]').forEach(p=>{const b=+p.dataset.p;p.dataset.to=LA.price(b);p.innerHTML=`<b>${money(LA.price(b))}</b><s>$${b}</s><small>one payment, with code ${LA.code}</small>`});
   $$('[data-buy]').forEach(a=>{const b=+a.dataset.buy;a.textContent=a.textContent.replace('$'+b,money(LA.price(b)))});
-  $('#hfine').insertAdjacentHTML('afterbegin',`<span><svg viewBox="0 0 24 24"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 20V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><b>10% off</b> this week with ${LA.code}</span>`);
-  $('#sbp').textContent=`From ${money(LA.price(250))} this week · instant access`;
-}else $$('.pr[data-p]').forEach(p=>p.dataset.to=p.dataset.p);
+  $('#hfine').insertAdjacentHTML('afterbegin',`<span><svg viewBox="0 0 24 24"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 20V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><b>10% off</b> the Masterclass with ${LA.code}</span>`);
+}
+$$('.pr[data-p]').forEach(p=>{if(!p.dataset.to)p.dataset.to=p.dataset.p});
 
 /* marquee words */
 const HT='<svg viewBox="0 0 24 24"><use href="#hrt"/></svg>';
 const mqw=(id,words)=>{const one=`<div>${words.map(w=>`<span>${w}</span>${HT}`).join('')}</div>`;$(id).innerHTML=one+one+one+one};
 mqw('#mqa',['No script','One take','Real people','27.8M views on one video','Read the moment','Respect the no','Stop chasing. Start attracting.']);
-mqw('#mqb',['Social Confidence','Personal Growth','1:1 with Savi','Instant access','Social Confidence','Personal Growth']);
+mqw('#mqb',['Basic','The Masterclass','Private calls','Live breakdowns','Personal Brand','The psychology behind it']);
 
 /* FAQ */
 const qs=[
-["What happens after I pay?","Your course opens straight away. You sign in with the same Whop account you paid with, and everything is in the members area. Progress saves as you go, so you can pick up on any device."],
-["Which course should I get?","If you mainly want to get comfortable talking to people, get Social Confidence. If you also want to grow a page and want 1:1 coaching from me, get Personal Growth. It includes all of Social Confidence, so you’d never buy both."],
-["Are the videos on this page in the course?","No. Those are posts from my pages. The course has its own ten approaches, each one broken down second by second with notes on the screen."],
-["How long does it take?","The breakdowns are a few minutes each and the chapters are short reads. Most people do one or two a day and then go try it. You keep access, so there’s no rush."],
-["Is it only for guys?","No. Every clip has a lesson for men and one for women: how to show interest, how to read it, and how to respect a no. The Personal Growth book is for anyone growing a page."],
-["I’m introverted. Will this work for me?","Yes. Most of this is paying attention, and quiet people are often better at that already. Confidence doesn’t mean being the loudest person in the room. Sometimes the calmest person is the most noticeable."],
-["How do the 1:1 calls and Discord role work?","Join my Discord with the same account you use on Whop and your role comes through with your purchase. Then message me there to set up a chat or a call. If anything’s missing, post in the Discord and it gets sorted."],
-["Do I need followers already?","No. Personal Growth starts from zero: how to set up and train a new page, what to post first and how to read your numbers."],
-["Can I get a refund?",`No. It’s a digital course and you get all of it the moment you pay, so every sale is final. Please read the <a href="/refunds">refund policy</a> before you buy.`],
-["Is there anything free?",`Yes, my Discord is free to join. It’s a community to hang out in. The lessons, roles and 1:1 time come with the courses. <a href="${DISCORD}" target="_blank" rel="noopener">Join the free Discord</a>.`]];
+["What happens after I pay?","You sign in with the same Whop account you paid with, and everything you bought is in the members area. Courses open straight away and save your progress on any device. For calls, you’ll see how to set yours up on Discord."],
+["Which one should I get?","If you freeze and don’t know what to say, start with Basic. If you want to understand why it works and handle whatever comes back, get the Masterclass. If you want to grow a page too, or you’d like calls with me as well, get Personal Brand. It includes everything else."],
+["What’s the difference between Basic and the Masterclass?","Basic is one video and three scripts: the words to use. The Masterclass is ten real approaches broken down second by second, plus eight episodes on the mindset. You learn to read the person in front of you, so you’re not stuck when they go off script."],
+["What’s the difference between the two calls?","A private call is 30 minutes, just you and me, about your situation. The live breakdowns are group calls where I play my own videos and explain what I did and why, with relationship advice for men and women."],
+["How do I book my call?","After you pay, join my Discord with the account you use on Whop and send me a message with a few times that suit you. We can talk on Discord or by phone."],
+["Are the videos on this page in the Masterclass?","No. Those are posts from my pages. The Masterclass has its own ten approaches, each one broken down second by second with notes on the screen."],
+["Is it only for guys?","No. Every clip in the Masterclass has a lesson for men and one for women: how to show interest, how to read it, and how to respect a no. The live calls cover both sides too, and the Personal Brand course is for anyone growing a page."],
+["I’m introverted. Will this work for me?","It’s made with you in mind too. Most of this is paying attention, and quiet people are often good at that already. Confidence doesn’t mean being the loudest person in the room. Sometimes the calmest person is the most noticeable."],
+["Do I need followers already for Personal Brand?","No. It starts from zero: how to set up and train a new page, what to post first and how to read your numbers."],
+["Can I get a refund?",`No. Courses open in full the moment you pay, and calls are time I set aside for you, so every sale is final. Please read the <a href="/refunds">refund policy</a> before you buy.`],
+["Is there anything free?",`Yes, my Discord is free to join. It’s a community to hang out in. The lessons, calls and member roles are the paid part. <a href="${DISCORD}" target="_blank" rel="noopener">Join the free Discord</a>.`]];
 $('#qs').innerHTML=qs.map(([q,a])=>`<details><summary>${q}<i></i></summary><p>${a}</p></details>`).join('');
 
 /* socials */

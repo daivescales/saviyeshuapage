@@ -1,14 +1,14 @@
 {
   "id": "personal-growth",
-  "title": "Personal Growth",
+  "title": "Personal Brand",
   "tagline": "The Viral Code, The Brand Blueprint and a 90-day plan. Build a brand people recognize, then turn it into income.",
   "kicker": "Personal brand course",
   "source": "the-viral-code.source.md",
   "perks": [
-    { "icon": "video", "title": "1:1 coaching calls with Savi", "text": "Private coaching calls with Savi inside Discord. Bring your page, your brand line and your numbers." },
-    { "icon": "mentor", "title": "1:1 chats with Savi himself", "text": "Message Savi directly in Discord. Not a team, not a bot." },
-    { "icon": "discord", "title": "Exclusive server roles", "text": "Your Personal Growth role in Savi's Discord, through your Whop membership." },
-    { "icon": "playc", "title": "FULL ACCESS to Social Confidence", "text": "The full $250 course is unlocked too: every real-time video breakdown and all 8 episodes." }
+    { "icon": "video", "title": "Private calls with Savi", "text": "1:1 coaching calls with Savi inside Discord. Bring your page, your brand line and your numbers." },
+    { "icon": "mentor", "title": "Live breakdown calls", "text": "Join the group calls where Savi breaks down his own videos and teaches relationship advice for men and women." },
+    { "icon": "discord", "title": "Direct messages and your own role", "text": "Message Savi himself in Discord, and get your member role through your Whop membership." },
+    { "icon": "playc", "title": "Both Social Confidence courses", "text": "The Masterclass and Basic are unlocked too: every video breakdown, all 8 episodes and the three scripts." }
   ],
   "parts": [
     {

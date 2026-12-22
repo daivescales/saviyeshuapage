@@ -9,11 +9,15 @@ Writes  vault/<course>/course.json        (served only to owners, through middle
 Lesson markdown supports these blocks:
   :::principle ... :::        pull quote
   :::example ... :::          example box
+  :::script ... :::           "The script" box (words to say)
   :::try ... :::              "In practice" box
   :::assignment ... :::       "Your assignment" box (Savi's assignment from an episode)
   :::steps                    one item per line:   - item text   (a numbered roadmap, read only)
 There are no worksheets or checklists to fill in: the courses are for reading and watching.
-Frontmatter: title, minutes, summary, verbatim (a heading in the source book to print word for word).
+Frontmatter: title, minutes, summary, verbatim (a heading in the source book to print word for word),
+             upsell (the line shown in the "next step" card under the lesson, when outline.json has an `upsell`).
+Video lessons without a breakdown: `type: film` plus `video:` and `poster:` (file names in vault/<course>/media/).
+Until the video file is there, the lesson says it's on its way.
 """
 import json, os, re, sys, html
 import markdown
@@ -97,6 +101,8 @@ def render_blocks(lid, body, words):
             out.append(f'<blockquote class="pr"><p>{md(text)[3:-4] if md(text).startswith("<p>") else md(text)}</p></blockquote>')
         elif kind == 'example':
             out.append(f'<div class="ex"><span class="tg">Example</span>{md(text)}</div>')
+        elif kind == 'script':
+            out.append(f'<div class="ex sc"><span class="tg">The script</span>{md(text)}</div>')
         elif kind == 'try':
             out.append(f'<div class="try"><span class="tg">In practice</span>{md(text)}</div>')
         elif kind == 'assignment':
@@ -147,6 +153,15 @@ def build(course):
             body_html = render_blocks(lid, body, words)
             L = {'id': lid, 'type': 'read', 'title': meta['title'], 'summary': meta.get('summary', ''),
                  'minutes': int(meta.get('minutes', 8)), 'html': vb + body_html}
+            if meta.get('upsell'):
+                L['upsell'] = meta['upsell']
+            if meta.get('type') == 'film':
+                L['type'] = 'film'
+                for k in ('video', 'poster'):
+                    f = meta.get(k, '')
+                    L[k] = f'/vault/{course}/media/{f}' if f and os.path.exists(os.path.join(base, 'media', f)) else ''
+                if not L['video']:
+                    print(f"  ! {course}/{lid}: no video yet. Add vault/{course}/media/{meta.get('video')} and run this again.")
         L['words'] = sum(words)
         total_min += L['minutes']; total_words += L['words']
         lessons[lid] = L
@@ -165,7 +180,8 @@ def build(course):
     out = {k: v for k, v in outline.items() if k not in ('parts', 'source')}
     out.update({'parts': parts, 'order': order, 'lessons': lessons,
                 'stats': {'lessons': len(order), 'minutes': total_min, 'words': total_words,
-                          'clips': sum(1 for l in lessons.values() if l['type'] == 'clip')}})
+                          'clips': sum(1 for l in lessons.values() if l['type'] == 'clip'),
+                          'films': sum(1 for l in lessons.values() if l['type'] == 'film')}})
     with open(os.path.join(base, 'course.json'), 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
     print(f"{course}: {len(order)} lessons, {total_min} min, {total_words} words, {out['stats']['clips']} clips")

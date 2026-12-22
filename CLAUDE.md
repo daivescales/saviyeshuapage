@@ -6,7 +6,7 @@ Read `README.md` first: it maps every page, the Whop checkout/sign-in flow, the 
 
 ## Quick facts
 - Static HTML/CSS/JS, no build step for the pages. Serverless functions in `api/` (Whop auth, checkout, progress). `middleware.js` protects `/vault/`.
-- Landing page: `index.html` + `assets/site.css` + `assets/site.js` (`window.SAVI` holds Whop plan ids, Discord link, refund text).
+- Landing page: `index.html` + `assets/site.css` + `assets/site.js` (`window.SAVI` holds the five offers, Discord link, refund text). Whop plan ids and prices: `api/_lib/catalog.js`.
 - Courses: edit `vault/<course>/src/`, then run `python3 scripts/build-courses.py` and commit the rebuilt `course.json`.
 - Secrets live only in Vercel env vars; never put them in files.
 

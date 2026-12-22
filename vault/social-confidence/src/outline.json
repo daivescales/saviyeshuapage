@@ -1,14 +1,14 @@
 {
   "id": "social-confidence",
-  "title": "Social Confidence",
+  "title": "Social Confidence Masterclass",
   "tagline": "Real approaches with real-time video breakdowns, move by move. Watch what he notices, why it works and the mistakes to avoid, with relationship lessons for men and for women on every clip.",
-  "kicker": "Video breakdown course",
+  "kicker": "The psychology behind what I do",
   "source": "the-savi-effect.source.md",
   "perks": [
     { "icon": "vid", "title": "Real-time video breakdowns", "text": "Text pops up on the video the second each move happens. Tap any moment on the timeline to replay it with the explanation." },
     { "icon": "mentor", "title": "Lessons for him and for her", "text": "Every clip ends with relationship takeaways for men and for women: show interest, read it, respect it." },
     { "icon": "discord", "title": "Exclusive Discord roles", "text": "Your Social Confidence role in Savi's Discord, through your Whop membership." },
-    { "icon": "video", "title": "1:1 chats and calls with Savi", "text": "Message Savi directly in Discord and get on a call with him." }
+    { "icon": "video", "title": "Bought before calls were sold separately?", "text": "If your purchase came with 1:1 chats and calls, that still stands. Message Savi in Discord to set one up." }
   ],
   "parts": [
     { "id": "tape", "title": "The Tape", "label": "Part I",
@@ -20,7 +20,7 @@
         { "title": "Respect And Resistance", "lessons": ["sc-produce", "sc-cold"] }
       ] },
     { "id": "effect", "title": "The Savi Effect", "label": "Part II",
-      "summary": "Eight episodes in Savi's own words, on the mindset behind every approach. Each one has the key takeaways pulled out and his assignment to go do.",
+      "summary": "Eight episodes in Savi's own words, on the mindset behind every approach. Each one has the key takeaways pulled out, and most have an assignment to go do.",
       "lessons": ["ep-1", "ep-2", "ep-3", "ep-4", "ep-5", "ep-6", "ep-7", "ep-8"] }
   ]
 }

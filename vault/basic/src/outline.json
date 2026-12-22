@@ -1,0 +1,19 @@
+{
+  "id": "basic",
+  "title": "Social Confidence Basic",
+  "tagline": "One video from Savi and three scripts: what to say first, how to keep it going, and how to finish well.",
+  "kicker": "Starter course",
+  "upsell": {
+    "to": "social-confidence",
+    "title": "You have the words. Now watch them work.",
+    "text": "A script tells you what to say. The Masterclass shows you what to notice: ten real approaches, broken down second by second."
+  },
+  "parts": [
+    { "id": "video", "title": "Start With Savi", "label": "The Video",
+      "summary": "Savi talks you through the basics himself. Watch this before you open the scripts.",
+      "lessons": ["ba-film"] },
+    { "id": "scripts", "title": "The Three Scripts", "label": "The Scripts",
+      "summary": "Three short chapters. Each gives you the words, the reason they work and one thing to go do today.",
+      "lessons": ["ba-1", "ba-2", "ba-3"] }
+  ]
+}
