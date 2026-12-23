@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Savi Yeshua</title>
-<meta name="description" content="Learn social confidence from Savi Yeshua: a starter course from $49, the Masterclass with ten real approaches broken down, private calls, live breakdowns and the Personal Brand course.">
+<meta name="description" content="Real approaches, real strangers, no script. Savi Yeshua shows what he noticed and why it worked, second by second.">
 <meta name="theme-color" content="#0c0b0a">
 <link rel="canonical" href="https://saviyeshuapage.vercel.app/">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
@@ -32,7 +32,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/reel-1.jpg">
 <style>
-:root{--bg:#f5f0e7;--bg2:#ece5d8;--card:#fffdf9;--ink:#0c0b0a;--mut:#6b645a;--ln:rgba(12,11,10,.12);--lnd:rgba(245,240,231,.14);--red:#d9101c;--red2:#b30c16;--rd:#ff4b55;--pk:#ff8fb1;--d:'Bricolage Grotesque',system-ui,sans-serif;--s:'Instrument Sans',system-ui,sans-serif;--hw:'Caveat',cursive;--e:cubic-bezier(.16,1,.3,1);--nh:78px}
+:root{--blk:#0c0b0a;--crm:#f5f0e7;--bg:#0c0b0a;--bg2:#110f0e;--card:#161312;--ink:#f5f0e7;--mut:#a89f93;--ln:rgba(245,240,231,.14);--lnd:rgba(245,240,231,.14);--red:#d9101c;--red2:#b30c16;--rd:#ff4b55;--pk:#ff8fb1;--d:'Bricolage Grotesque',system-ui,sans-serif;--s:'Instrument Sans',system-ui,sans-serif;--hw:'Caveat',cursive;--e:cubic-bezier(.16,1,.3,1);--nh:78px}
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--nh) + 12px);scroll-behavior:smooth}
@@ -47,18 +47,20 @@ button{font:inherit;color:inherit}
 .w{max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
 .hw{font-family:var(--hw);font-weight:700;letter-spacing:0}
 .lb{display:inline-flex;align-items:center;gap:8px;font:600 13.5px/1 var(--s);color:var(--red);margin-bottom:16px;letter-spacing:.02em}
+.lb{color:var(--rd)}
 .lb::before{content:'';width:18px;height:2px;border-radius:2px;background:currentColor}
 .h2{font:800 clamp(34px,4.8vw,62px)/1.02 var(--d);letter-spacing:-.04em;text-wrap:balance}
-.h2 em{font-style:normal;color:var(--red)}
+.h2 em{font-style:normal;color:var(--rd)}
 .pad{padding:clamp(84px,10vw,132px) 0}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border:0;border-radius:14px;font:600 16px var(--s);background:var(--red);color:#fff;cursor:pointer;transition:background-color .2s,color .2s,box-shadow .3s,transform .3s var(--e)}
 .btn:hover{background:var(--red2);transform:translateY(-2px);box-shadow:0 16px 30px -14px rgba(217,16,28,.7)}
-.btn.dk{background:var(--ink)}.btn.dk:hover{background:#2a2622;box-shadow:0 16px 30px -14px rgba(12,11,10,.6)}
+.btn.dk{background:var(--blk);color:#fff}.btn.dk:hover{background:#2a2622;box-shadow:0 16px 30px -14px rgba(12,11,10,.6)}
 .btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ln)}.btn.o:hover{box-shadow:inset 0 0 0 1.5px var(--ink);transform:translateY(-2px)}
-.btn.lt{background:#fff;color:var(--ink)}.btn.lt:hover{background:var(--bg);box-shadow:0 16px 30px -14px rgba(255,255,255,.4)}
+.btn.lt{background:var(--crm);color:var(--blk)}.btn.lt:hover{background:#fff;box-shadow:0 16px 30px -14px rgba(255,255,255,.4)}
 .btn.big{min-height:60px;padding:0 28px;font-size:17px;border-radius:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .dsc{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:#5865f2}
 .dsc svg{width:62%;height:62%;fill:#fff}
 .tl{text-decoration:underline;text-decoration-color:var(--ln);text-underline-offset:3px;transition:text-decoration-color .2s}
@@ -82,7 +84,7 @@ html.js .rv[data-split]{opacity:1;transform:none}
 .mb i:first-child{top:16px}.mb i+i{top:24px}
 .mo .mb i:first-child{top:20px;transform:rotate(45deg)}.mo .mb i+i{top:20px;transform:rotate(-45deg)}
 @media(max-width:900px){.mb{display:block}}
-.mm{position:fixed;inset:0;z-index:140;display:flex;flex-direction:column;padding:calc(var(--nh) + 40px) clamp(22px,6vw,44px) calc(28px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;clip-path:circle(0 at calc(100% - 40px) 40px);visibility:hidden;transition:clip-path .7s var(--e),visibility 0s .7s}
+.mm{position:fixed;inset:0;z-index:140;display:flex;flex-direction:column;padding:calc(var(--nh) + 40px) clamp(22px,6vw,44px) calc(28px + env(safe-area-inset-bottom));background:var(--blk);color:#fff;clip-path:circle(0 at calc(100% - 40px) 40px);visibility:hidden;transition:clip-path .7s var(--e),visibility 0s .7s}
 html.lb-on .mm{padding-top:calc(var(--nh) + 76px)}
 .mo .mm{clip-path:circle(150% at calc(100% - 40px) 40px);visibility:visible;transition:clip-path .7s var(--e)}
 .mm nav{display:flex;flex-direction:column;margin-bottom:auto}
@@ -98,15 +100,11 @@ html.lb-on .mm{padding-top:calc(var(--nh) + 76px)}
 /* hero */
 .hero{position:relative;padding:calc(var(--nh) + clamp(40px,7vh,84px)) 0 clamp(70px,10vh,120px);overflow:hidden;isolation:isolate}
 html.lb-on .hero{padding-top:calc(var(--nh) + 36px + clamp(40px,7vh,84px))}
-.blob{position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);pointer-events:none}
-.blob.a{width:560px;height:560px;right:-140px;top:20px;background:radial-gradient(circle,rgba(255,75,85,.55),transparent 66%);animation:dr1 16s ease-in-out infinite alternate}
-.blob.b{width:460px;height:460px;left:-180px;bottom:-160px;background:radial-gradient(circle,rgba(255,143,177,.5),transparent 66%);animation:dr2 20s ease-in-out infinite alternate}
-@keyframes dr1{to{transform:translate(-110px,90px) scale(1.18)}}
-@keyframes dr2{to{transform:translate(120px,-60px) scale(1.1)}}
+.aura{position:absolute;z-index:-1;left:0;top:0;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(217,16,28,.5),rgba(217,16,28,.14) 52%,transparent);opacity:.45;transform:translate(72vw,46vh);will-change:transform,opacity}
 .hg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(40px,6vw,88px);align-items:center}
 @keyframes ring{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.5);opacity:0}}
 .h1{font:800 clamp(46px,6.8vw,94px)/.96 var(--d);letter-spacing:-.05em;max-width:13ch;text-wrap:balance}
-.h1 .hw{position:relative;display:inline-block;font-size:1.08em;color:var(--red);transform:rotate(-2deg);margin-top:.06em}
+.h1 .hw{position:relative;display:inline-block;font-size:.94em;white-space:nowrap;color:var(--rd);transform:rotate(-2deg);margin-top:.06em}
 .uw{position:absolute;left:0;right:0;bottom:-.08em;width:100%;height:.28em;overflow:visible}
 .uw path{fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s var(--e) 1.1s}
 .in .uw path{stroke-dashoffset:0}
@@ -120,11 +118,12 @@ html.lb-on .hero{padding-top:calc(var(--nh) + 36px + clamp(40px,7vh,84px))}
 .whp{flex:none;width:18px;height:18px;border-radius:5px;box-shadow:0 2px 6px -2px rgba(250,70,22,.55)}
 .wn{color:var(--ink);font-weight:600}
 .hv{position:relative;justify-self:center;width:min(100%,320px);perspective:1000px}
+@media(max-width:520px){.h1{font-size:clamp(40px,12.6vw,56px)}.h1 .hw{font-size:.92em}}
 /* laptops with short screens: keep the headline and the buttons above the fold */
 @media(min-width:901px){.h1{font-size:clamp(46px,min(6.8vw,10.4vh),94px);max-width:14ch}.hero{padding-top:calc(var(--nh) + clamp(28px,5vh,84px))}html.lb-on .hero{padding-top:calc(var(--nh) + 36px + clamp(28px,5vh,84px))}.q{margin:clamp(18px,3vh,28px) 0 clamp(22px,3.6vh,34px)}.hv{width:min(100%,320px,46vh)}}
 .hv .fl{animation:flt 6s ease-in-out infinite}
 @keyframes flt{50%{transform:translateY(-12px)}}
-.hv .fr{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;border:0;border-radius:22px;overflow:hidden;background:#1c1a18 center/cover;cursor:pointer;box-shadow:0 50px 90px -40px rgba(12,11,10,.7),0 0 0 6px #fff,0 0 0 7px var(--ln);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(2deg);transition:transform .6s var(--e)}
+.hv .fr{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;border:0;border-radius:22px;overflow:hidden;background:#1c1a18 center/cover;cursor:pointer;box-shadow:0 50px 90px -40px rgba(12,11,10,.7),0 0 0 1px rgba(245,240,231,.16),0 0 120px -20px rgba(217,16,28,.45);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(2deg);transition:transform .6s var(--e)}
 .hv .fr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hv .fr::after{content:'';position:absolute;inset:auto 0 0;height:35%;background:linear-gradient(transparent,rgba(0,0,0,.7));pointer-events:none}
 .hv .fm{position:absolute;z-index:1;left:14px;right:14px;bottom:14px;display:flex;justify-content:center;color:#fff;font:600 14px/1.2 var(--s)}
@@ -139,31 +138,16 @@ html.lb-on .hero{padding-top:calc(var(--nh) + 36px + clamp(40px,7vh,84px))}
 @keyframes pls{70%{box-shadow:0 0 0 9px rgba(217,16,28,0)}100%{box-shadow:0 0 0 0 rgba(217,16,28,0)}}
 .chip .hrt{width:18px;height:18px;fill:var(--red);animation:beat 1.3s ease-in-out infinite}
 @keyframes beat{15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.15)}60%{transform:scale(1)}}
-.hnote{position:absolute;z-index:2;left:-150px;bottom:-34px;display:flex;align-items:flex-end;gap:2px;font:700 25px/1 var(--hw);color:var(--ink);transform:rotate(-6deg);white-space:nowrap}
-.hnote svg{width:44px;height:34px;fill:none;stroke:var(--red);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
+
 @media(max-width:900px){
   .hg{grid-template-columns:1fr;gap:56px}
   .hv{width:min(66vw,270px)}
   .chip.c1{left:-40px}.chip.c2{right:-36px}
-  .hnote{display:none}
 }
 @media(max-width:520px){.ctas .btn{flex:1 1 100%}.chip{font-size:13px;padding:8px 11px}.chip.c1{left:-26px}.chip.c2{right:-22px}}
 
-/* marquee band */
-.mqw{position:relative;z-index:3;height:clamp(96px,10vw,130px);background:linear-gradient(var(--bg) 50%,var(--ink) 50%);overflow:hidden}
-.mq{position:absolute;left:-6%;right:-6%;top:50%;overflow:hidden}
-.mq.a{z-index:2;background:var(--red);color:#fff;transform:translateY(-50%) rotate(-2.2deg)}
-.mq.b{z-index:1;background:var(--card);color:var(--ink);transform:translateY(-50%) rotate(2deg)}
-.mqt{display:flex;width:max-content;padding:clamp(12px,1.3vw,16px) 0;animation:mq 40s linear infinite}
-.mq.b .mqt{animation-direction:reverse;animation-duration:55s}
-.mqt>div{display:flex;align-items:center;flex:none}
-.mqt span{padding:0 clamp(16px,2vw,26px);font:800 clamp(18px,2.1vw,28px)/1 var(--d);letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap}
-.mqt svg{flex:none;width:17px;height:17px;fill:currentColor}
-.mq.a .mqt svg{fill:#ffd3df}
-@keyframes mq{to{transform:translateX(-50%)}}
-
 /* videos */
-.reels{position:relative;background:var(--ink);color:var(--bg);padding:clamp(64px,7vw,96px) 0 clamp(80px,9vw,116px);overflow:hidden;isolation:isolate}
+.reels{position:relative;color:var(--ink);padding:clamp(64px,7vw,96px) 0 clamp(80px,9vw,116px);overflow:hidden;isolation:isolate}
 .reels::before{content:'';position:absolute;z-index:-1;left:50%;top:48%;width:900px;height:500px;margin:-250px 0 0 -450px;background:radial-gradient(closest-side,rgba(217,16,28,.28),transparent);filter:blur(30px);animation:glow 7s ease-in-out infinite alternate}
 @keyframes glow{to{transform:scale(1.25);opacity:.6}}
 .reels .top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
@@ -204,85 +188,72 @@ html.lb-on .hero{padding-top:calc(var(--nh) + 36px + clamp(40px,7vh,84px))}
 .vx button:hover{background:rgba(255,255,255,.2)}
 .vx button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .vx .x{top:18px;right:18px}.vx .pv{left:18px;top:50%;margin-top:-23px}.vx .nx{right:18px;top:50%;margin-top:-23px}
-.vx .buy{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:14px;background:#fff;color:var(--ink);font-size:14.5px;white-space:nowrap;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.vx .buy{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:14px;background:#fff;color:var(--blk);font-size:14.5px;white-space:nowrap;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
 .vx .buy .btn{min-height:40px;padding:0 14px;font-size:14px;border-radius:10px}
 @media(max-width:700px){.vx{padding:56px 10px 86px}.vx .pv,.vx .nx{display:none}.vx video{height:min(72svh,calc((100vw - 20px)*16/9))}.vx .x{top:10px;right:10px}.vx .buy{bottom:16px}}
 
-/* courses */
+/* plans: three ways in. Only the Masterclass card is lit; everything around it stays dark */
 .co{position:relative;overflow:hidden}
-.co .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(30px,4vw,44px)}
-.co .hd p{max-width:420px;color:var(--mut)}
-.lnch{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px;padding:14px 18px;border-radius:16px;background:linear-gradient(100deg,var(--ink),#2a1012 60%,var(--ink));background-size:200% 100%;color:rgba(255,255,255,.85);font-size:15px;animation:fxs 6s ease-in-out infinite alternate}
-@keyframes fxs{from{background-position:100% 0}to{background-position:0 0}}
-.lnch b{color:#fff;font-weight:600}
-.lnch>span:last-child{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums}
-.lnch>span:last-child::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--rd);animation:pls 1.8s infinite}
-.pc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
-.cd{--mx:50%;--my:0%;position:relative;display:flex;flex-direction:column;border-radius:22px;background:var(--card);box-shadow:0 0 0 1px var(--ln);overflow:hidden;transition:transform .5s var(--e),box-shadow .5s var(--e)}
-.cd::before{content:'';position:absolute;inset:0;z-index:1;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(217,16,28,.1),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none}
-.cd:hover{transform:translateY(-8px);box-shadow:0 0 0 1px var(--ln),0 40px 70px -40px rgba(12,11,10,.45)}
-.cd:hover::before{opacity:1}
-.cd .ci{position:relative;aspect-ratio:16/9;background:#0d0b0b;overflow:hidden}
-.cd .ci img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--e)}
-.cd:hover .ci img{transform:scale(1.06)}
-.cd .cb{position:relative;z-index:2;display:flex;flex-direction:column;flex:1;padding:clamp(22px,3vw,34px)}
-.cd .tg{font-size:14px;font-weight:600;color:var(--mut);margin-bottom:8px}
-.cd h3{font:800 clamp(28px,2.8vw,38px)/1 var(--d);letter-spacing:-.035em}
-.cd .ds{margin:12px 0 20px;color:var(--mut);font-size:16px}
-.cd .pr{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:20px}
-.cd .pr b{font:800 clamp(46px,4.6vw,60px)/1 var(--d);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.co.pad{padding-top:clamp(56px,6vw,80px)}
+.co .hd{max-width:720px;margin:0 auto clamp(36px,4.6vw,56px);text-align:center}
+.co .hd .lb::before{display:none}
+.co .hd .h2{font-size:clamp(42px,6.4vw,84px)}
+.co .hd p{margin-top:16px;color:var(--mut);font-size:18px}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr) minmax(0,1fr);gap:16px;align-items:center}
+.cd{position:relative;display:flex;flex-direction:column;padding:clamp(24px,2.4vw,32px);border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1px var(--ln);transition:box-shadow .4s}
+.cd:hover{box-shadow:inset 0 0 0 1px rgba(245,240,231,.34)}
+.cd .sit{font:700 clamp(29px,2.6vw,34px)/1 var(--hw);color:var(--rd)}
+.cd h3{margin-top:12px;font:800 clamp(27px,2.3vw,32px)/1.02 var(--d);letter-spacing:-.035em}
+.cd .ds{margin-top:10px;color:var(--mut);font-size:16px;line-height:1.5}
+.cd .pr{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin:22px 0 20px}
+.cd .pr b{font:800 clamp(42px,3.8vw,50px)/1 var(--d);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
 .cd .pr s{font:600 20px/1 var(--d);color:var(--mut);text-decoration-thickness:2px;text-decoration-color:var(--red)}
-.cd .pr small{font-size:14px;color:var(--mut)}
-.cd ul{flex:1;margin-bottom:26px}
-.cd li{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--ln);font-size:15.5px;line-height:1.45}
-html.js .cd li{opacity:0;transform:translateX(-12px);transition:opacity .6s var(--e),transform .6s var(--e)}
-html.js .cd.in li{opacity:1;transform:none}
-.cd.in li:nth-child(1){transition-delay:.25s}.cd.in li:nth-child(2){transition-delay:.32s}.cd.in li:nth-child(3){transition-delay:.39s}.cd.in li:nth-child(4){transition-delay:.46s}.cd.in li:nth-child(5){transition-delay:.53s}
-.cd li svg{flex:none;width:18px;height:18px;margin-top:3px;fill:none;stroke:var(--red);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.cd li b{font-weight:600}
+.cd .pr small{flex-basis:100%;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
+.cd ul{flex:1;margin-bottom:24px}
+.cd li{display:flex;gap:11px;padding:10px 0;border-top:1px solid var(--ln);font-size:15.5px;line-height:1.45}
+.cd li svg{flex:none;width:17px;height:17px;margin-top:3px;fill:none;stroke:var(--rd);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .cd .btn{width:100%}
-.cd.hot{background:linear-gradient(var(--ink),var(--ink)) padding-box,conic-gradient(from var(--ang),var(--red),var(--pk),#3a0a0e 35%,#0c0b0a 50%,#3a0a0e 65%,var(--red)) border-box;border:2px solid transparent;color:#fff;box-shadow:0 40px 80px -40px rgba(217,16,28,.55);animation:spin 5s linear infinite}
-@keyframes spin{to{--ang:360deg}}
-.cd.hot:hover{box-shadow:0 50px 90px -36px rgba(217,16,28,.75)}
-.cd.hot::before{background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,75,85,.16),transparent 45%)}
-.cd.hot .tg,.cd.hot .ds,.cd.hot .pr small{color:rgba(255,255,255,.6)}
-.cd.hot .pr s{color:rgba(255,255,255,.5)}
-.cd.hot li{border-color:rgba(255,255,255,.14)}
-.cd.hot li svg{stroke:var(--rd)}
-.bd{position:absolute;z-index:3;top:14px;left:14px;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:99px;background:#fff;color:var(--ink);font:600 13px/1 var(--s);box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
-.bd svg{width:13px;height:13px;fill:var(--red);animation:beat 1.6s ease-in-out infinite}
-.tr{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;margin-top:26px;color:var(--mut);font-size:14.5px}
+.cd.lit{padding-block:clamp(32px,3.6vw,48px);background:var(--crm);color:var(--blk);--mut:#645d53;--ln:rgba(12,11,10,.13);box-shadow:0 0 130px -20px rgba(255,75,85,.5)}
+.cd.lit:hover{box-shadow:0 0 150px -16px rgba(255,75,85,.65)}
+.cd.lit .sit,.cd.lit li svg{color:var(--red);stroke:var(--red)}
+.cd.lit h3{font-size:clamp(31px,2.9vw,40px)}
+.cd.lit .pr b{font-size:clamp(52px,5vw,66px)}
+.cd.lit .code{border-color:rgba(12,11,10,.4);color:var(--blk)}
+.cd.lit .code:hover{background:var(--red);border-color:var(--red);color:#fff}
+@media(max-width:960px){.pc{grid-template-columns:1fr;max-width:540px;margin-inline:auto}.cd.lit{order:-1}}
+/* compare: closed until asked for */
+.cmp{margin-top:22px;border:0!important;text-align:center}
+.cmp summary{display:inline-flex;gap:12px;padding:12px 4px;font-size:16px;color:var(--mut)}
+.cmp summary:hover{padding-left:4px;color:var(--ink)}
+.cmp .tb{margin-top:14px;overflow-x:auto;border-radius:18px;box-shadow:inset 0 0 0 1px var(--ln)}
+.cmp table{width:100%;border-collapse:collapse;text-align:center;font-size:15.5px}
+.cmp th,.cmp td{padding:14px 12px;border-top:1px solid var(--ln)}
+.cmp thead th{border-top:0;font:700 17px/1.2 var(--d);letter-spacing:-.02em}
+.cmp tbody th{text-align:left;font-weight:500;padding-left:22px;color:var(--mut)}
+.cmp td{width:19%;color:var(--mut)}
+.cmp .m{background:rgba(245,240,231,.05);color:var(--ink)}
+.cmp td svg{display:inline-block;width:18px;height:18px;vertical-align:middle;fill:none;stroke:var(--rd);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:560px){.cmp th,.cmp td{padding:12px 5px;font-size:13.5px}.cmp thead th{font-size:13px}.cmp tbody th{padding-left:14px}.cmp td{width:20%}}
+/* time with Savi: two quiet rows */
+.tm{max-width:900px;margin:clamp(56px,6vw,84px) auto 0}
+.tm>h3{font:800 clamp(27px,3vw,38px)/1.05 var(--d);letter-spacing:-.035em;margin-bottom:20px}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) auto 190px;gap:10px 28px;align-items:center;padding:22px 0;border-top:1px solid var(--ln)}
+.cr:last-child{border-bottom:1px solid var(--ln)}
+.cr h4{font:700 21px/1.2 var(--d);letter-spacing:-.02em}
+.cr h4 small{margin-left:8px;font:500 14px var(--s);letter-spacing:0;color:var(--mut)}
+.cr p{margin-top:4px;color:var(--mut);font-size:15.5px;line-height:1.5}
+.cr>b{font:800 30px/1 var(--d);letter-spacing:-.03em}
+.cr .btn{min-height:48px;padding:0 16px;font-size:15px}
+@media(max-width:700px){.cr{grid-template-columns:minmax(0,1fr) auto}.cr .btn{grid-column:1/-1}}
+.tr{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;margin-top:34px;color:var(--mut);font-size:14.5px}
 .tr span{display:inline-flex;align-items:center;gap:8px}
 .tr svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:780px){.pc{grid-template-columns:1fr}}
-/* three tiers, the value line, and time with Savi */
-.pc.p3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.p3 .cb{padding:clamp(20px,2.1vw,28px)}
-.p3 h3{font-size:clamp(26px,2.3vw,31px)}
-.p3 .pr b{font-size:clamp(44px,4vw,52px)}
-.p3 .btn.big{padding:0 16px;font-size:16px}
-.cd li.no{color:var(--mut)}.cd li.no svg{stroke:#a79f93}
-.cd.in li:nth-child(6){transition-delay:.6s}
-@media(min-width:961px){.p3 h3{min-height:2em;display:flex;align-items:flex-end}.p3 .ds{min-height:4.8em}}
-@media(max-width:960px){.pc.p3{grid-template-columns:1fr;max-width:560px;margin-inline:auto}}
-.sumv{display:flex;align-items:center;justify-content:space-between;gap:18px 34px;margin-top:18px;padding:22px 24px;border-radius:20px;background:var(--card);box-shadow:0 0 0 1px var(--ln)}
-.sumv p{max-width:760px;font-size:16.5px;color:var(--mut)}
-.sumv b{color:var(--ink);font-weight:600}
-.sumv .btn{flex:none}
-.tmh{margin:clamp(54px,6vw,76px) 0 22px}
-.tmh h3{font:800 clamp(27px,3vw,38px)/1.05 var(--d);letter-spacing:-.035em}
-.tmh p{margin-top:8px;color:var(--mut)}
-.tm .cd h3{font-size:clamp(25px,2.2vw,30px)}
-.tm .cd .pr b{font-size:44px}
-.tm .cd .ds{flex:1}
-@media(max-width:760px){.sumv{flex-direction:column;align-items:stretch}}
-@media(max-width:960px) and (min-width:781px){.sumv{max-width:none}}
 
 /* inside social confidence */
-.hw2{background:var(--bg2);overflow:hidden}
+.hw2{overflow:hidden}
 .hwg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(36px,6vw,90px);align-items:center}
 .shot{position:relative;width:min(100%,330px);justify-self:center}
-.shot .sv{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000 url(/assets/demo-hands.jpg) center/cover;box-shadow:0 50px 80px -40px rgba(12,11,10,.6),0 0 0 6px #fff;animation:kb 14s ease-in-out infinite alternate}
+.shot .sv{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000 url(/assets/demo-hands.jpg) center/cover;box-shadow:0 50px 80px -40px rgba(0,0,0,.8),0 0 0 1px rgba(245,240,231,.16);animation:kb 14s ease-in-out infinite alternate}
 @keyframes kb{to{background-size:112%;background-position:40% 45%}}
 .shot .sv::after{content:'';position:absolute;inset:auto 0 0;height:50%;background:linear-gradient(transparent,rgba(0,0,0,.8))}
 .shot .rec{position:absolute;z-index:1;top:14px;left:14px;display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:8px;background:rgba(0,0,0,.5);color:#fff;font:600 12px/1 var(--s);font-variant-numeric:tabular-nums}
@@ -296,17 +267,21 @@ html.js .cd.in li{opacity:1;transform:none}
 .shot .bar b.on{background:#fff;transform:scale(1.4)}
 .shot .side{position:absolute;right:-44px;top:10%;width:200px;padding:13px 15px;border-radius:14px;background:var(--card);box-shadow:0 0 0 1px var(--ln),0 24px 40px -24px rgba(12,11,10,.45);font-size:13.5px;line-height:1.45;transition:opacity .35s,transform .35s var(--e);animation:flt 6s ease-in-out infinite}
 .shot .side.sw-out{opacity:0}
-.shot .side b{display:block;margin-bottom:4px;font-size:12px;font-weight:600;color:var(--red)}
+.shot .side b{display:block;margin-bottom:4px;font-size:12px;font-weight:600;color:var(--rd)}
 @media(max-width:520px){.shot .side{right:-8px;width:172px}}
 .hwt p{margin-top:18px;color:var(--mut);max-width:560px}
-.hwl{margin-top:28px;border-top:1px solid var(--ln)}
-.hwl li{display:grid;grid-template-columns:44px 150px minmax(0,1fr);gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--ln);font-size:16px}
-.hwl li i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--ink);color:#fff;font:700 14px/1 var(--d);font-style:normal;transition:background-color .3s,transform .4s var(--e)}
-.hwl li:hover i{background:var(--red);transform:rotate(-8deg) scale(1.08)}
-.hwl li b{font-weight:600;padding-top:6px}
-.hwl li span{color:var(--mut);padding-top:6px}
+/* the ten approaches: one open, nine closed */
+.ten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:28px}
+.ten li{display:flex;align-items:center;gap:12px;min-height:50px;border-top:1px solid var(--ln);font-size:16px;line-height:1.3;color:var(--mut)}
+.ten li:nth-last-child(-n+2){border-bottom:1px solid var(--ln)}
+.ten li>span{flex:1}
+.ten li svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.65}
+.ten .on{color:var(--ink);font-weight:600}
+.ten .on i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--rd);animation:pls 1.8s infinite}
+@media(max-width:560px){.ten{grid-template-columns:1fr}.ten li:nth-last-child(2){border-bottom:0}}
+
 .hwt .btn{margin-top:30px}
-@media(max-width:860px){.hwg{grid-template-columns:1fr}.hwl li{grid-template-columns:44px minmax(0,1fr);gap:4px 14px}.hwl li span{grid-column:2;padding-top:0}}
+@media(max-width:860px){.hwg{grid-template-columns:1fr}}
 
 /* about */
 .ab{position:relative;overflow:hidden}
@@ -322,14 +297,14 @@ html.js .cd.in li{opacity:1;transform:none}
 .pol .ph::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 0 60px rgba(0,0,0,.28);background:linear-gradient(180deg,rgba(255,236,214,.08),rgba(0,0,0,0) 40%)}
 .pol .ph::after{content:'';position:absolute;top:0;bottom:0;left:-60%;z-index:2;width:45%;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.34) 50%,rgba(255,255,255,0));transform:skewX(-16deg);animation:glint 7s var(--e) 2s infinite}
 @keyframes glint{0%,70%{left:-60%}100%{left:130%}}
-.pol .cp{position:absolute;left:14px;right:14px;bottom:20px;display:flex;align-items:center;justify-content:center;gap:8px;font:700 31px/1 var(--hw);color:var(--ink);transform:rotate(-1.5deg)}
+.pol .cp{position:absolute;left:14px;right:14px;bottom:20px;display:flex;align-items:center;justify-content:center;gap:8px;font:700 31px/1 var(--hw);color:var(--blk);transform:rotate(-1.5deg)}
 .pol .cp svg{flex:none;width:20px;height:20px;fill:var(--red);animation:beat 1.6s ease-in-out infinite}
 @keyframes beat{0%,60%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(.96)}45%{transform:scale(1.12)}}
 .pol .tape{position:absolute;z-index:4;top:-17px;width:128px;height:38px;pointer-events:none;-webkit-clip-path:polygon(3% 0,97% 4%,100% 22%,96% 40%,100% 60%,97% 80%,99% 100%,2% 96%,0 78%,4% 58%,0 38%,3% 18%);clip-path:polygon(3% 0,97% 4%,100% 22%,96% 40%,100% 60%,97% 80%,99% 100%,2% 96%,0 78%,4% 58%,0 38%,3% 18%)}
 .pol .tape.t1{left:-38px;transform:rotate(-38deg);background:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 6px,rgba(255,255,255,0) 6px 12px),linear-gradient(180deg,rgba(232,30,42,.86),rgba(196,12,22,.86))}
 .pol .tape.t2{right:-38px;transform:rotate(36deg);background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 6px,rgba(255,255,255,0) 6px 12px),linear-gradient(180deg,rgba(244,233,214,.88),rgba(226,212,188,.88))}
 .pol .tape::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 45%,rgba(0,0,0,.06))}
-.pol .st{position:absolute;z-index:2;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:#fff;box-shadow:0 18px 30px -14px rgba(0,0,0,.6);animation:flt 5s ease-in-out infinite}
+.pol .st{position:absolute;z-index:2;display:grid;place-items:center;border-radius:50%;background:var(--blk);color:#fff;box-shadow:0 18px 30px -14px rgba(0,0,0,.6);animation:flt 5s ease-in-out infinite}
 .pol .st.s1{right:-26px;top:12%;width:104px;height:104px;text-align:center;font:800 24px/1 var(--d);letter-spacing:-.03em;background:var(--red);animation-delay:-2s}
 .pol .st.s1 small{display:block;margin-top:4px;font:600 11px/1.2 var(--s);letter-spacing:0}
 .pol .st.s2{left:-22px;bottom:18%;width:70px;height:70px}
@@ -338,23 +313,12 @@ html.js .cd.in li{opacity:1;transform:none}
 .abt>p{color:var(--mut);font-size:17.5px;max-width:580px}
 .abt>p+p{margin-top:14px}
 .abt>p b{color:var(--ink);font-weight:600}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:30px 0}
-.stats div{padding:18px 16px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px var(--ln);transition:transform .4s var(--e),box-shadow .4s}
-.stats div:hover{transform:translateY(-4px);box-shadow:0 0 0 1.5px var(--red)}
-.stats b{display:block;font:800 clamp(28px,3vw,40px)/1 var(--d);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.stats b em{font-style:normal;color:var(--red)}
-.stats span{display:block;margin-top:6px;font-size:13.5px;color:var(--mut);line-height:1.35}
-@media(max-width:620px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.why{display:grid;gap:12px}
-.why li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;font-size:16.5px;line-height:1.5}
-.why li svg{width:28px;height:28px;padding:6px;border-radius:50%;background:rgba(217,16,28,.1);fill:none;stroke:var(--red);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.why b{font-weight:600}
-.why span{color:var(--mut)}
+
 .soc{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .soc a{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--ln);font-size:14px;font-weight:500;transition:box-shadow .2s,transform .3s var(--e),background-color .2s,color .2s}
-.soc a:hover{background:var(--ink);color:#fff;transform:translateY(-3px)}
+.soc a:hover{background:var(--crm);color:var(--blk);transform:translateY(-3px)}
 .soc svg{width:15px;height:15px;fill:currentColor}
-.sig{margin-top:26px;font:700 36px/1 var(--hw);color:var(--red);transform:rotate(-3deg);transform-origin:left}
+.sig{margin-top:26px;font:700 36px/1 var(--hw);color:var(--rd);transform:rotate(-3deg);transform-origin:left}
 @media(max-width:860px){.abg{grid-template-columns:1fr}.pol{width:min(80%,340px)}}
 
 /* faq */
@@ -364,7 +328,7 @@ html.js .cd.in li{opacity:1;transform:none}
 details{border-top:1px solid var(--ln)}
 details:last-child{border-bottom:1px solid var(--ln)}
 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:21px 0;font:600 clamp(17px,1.5vw,19px)/1.35 var(--s);transition:color .2s,padding .3s var(--e)}
-summary:hover{color:var(--red);padding-left:6px}
+summary:hover{color:var(--rd);padding-left:6px}
 summary::-webkit-details-marker{display:none}
 summary i{flex:none;position:relative;width:30px;height:30px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 1px var(--ln);transition:background-color .3s,transform .4s var(--e)}
 summary i::before,summary i::after{content:'';position:absolute;left:9px;top:14px;width:12px;height:2px;border-radius:2px;background:var(--ink);transition:transform .35s var(--e),background-color .3s}
@@ -372,14 +336,14 @@ summary i::after{transform:rotate(90deg)}
 details[open] summary i{background:var(--red);transform:rotate(180deg)}
 details[open] summary i::before,details[open] summary i::after{background:#fff}
 details[open] summary i::after{transform:rotate(0)}
-details p{padding:0 50px 22px 0;color:var(--mut)}
+#faq details p{padding:0 50px 22px 0;color:var(--mut)}
 details[open] p{animation:fq .5s var(--e)}
 @keyframes fq{from{opacity:0;transform:translateY(-8px)}}
 details p a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:860px){.fqg{grid-template-columns:1fr}.fqg .st{position:static}details p{padding-right:0}}
+@media(max-width:860px){.fqg{grid-template-columns:1fr}.fqg .st{position:static}#faq details p{padding-right:0}}
 
 /* last call + footer */
-.end{position:relative;overflow:hidden;background:var(--ink);color:#fff;padding:clamp(90px,11vw,140px) 0;text-align:center;isolation:isolate}
+.end{position:relative;overflow:hidden;background:var(--blk);color:#fff;padding:clamp(90px,11vw,140px) 0;text-align:center;isolation:isolate}
 .end::before{content:'';position:absolute;z-index:-1;left:50%;top:50%;width:780px;height:780px;margin:-390px 0 0 -390px;border-radius:50%;background:radial-gradient(closest-side,rgba(217,16,28,.35),transparent);animation:glow 6s ease-in-out infinite alternate}
 .end .ak{width:30px;height:54px;margin:0 auto 22px;fill:var(--red);animation:sway 4s ease-in-out infinite alternate}
 .end .h2{max-width:16ch;margin:0 auto;font-size:clamp(38px,5.6vw,72px)}
@@ -388,14 +352,14 @@ details p a{color:var(--ink);font-weight:600;text-decoration:underline;text-unde
 .end .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:34px}
 .end .cdn{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:9px 14px;border-radius:99px;background:rgba(255,255,255,.07);font-size:14px;color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums}
 .end .cdn b{color:#fff}
-footer{background:var(--ink);color:rgba(245,240,231,.55);font-size:14px;padding:0 0 calc(36px + env(safe-area-inset-bottom))}
+footer{background:var(--blk);color:rgba(245,240,231,.55);font-size:14px;padding:0 0 calc(36px + env(safe-area-inset-bottom))}
 footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 30px;padding-top:28px;border-top:1px solid var(--lnd)}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
 footer a{transition:color .2s}
 footer a:hover{color:#fff}
 
 /* sticky buy bar (phones) */
-.sb{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:120;display:none;align-items:center;justify-content:space-between;gap:12px;padding:9px 9px 9px 16px;border-radius:16px;background:var(--ink);color:#fff;box-shadow:0 18px 40px -16px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08);transform:translateY(150%);transition:transform .5s var(--e)}
+.sb{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:120;display:none;align-items:center;justify-content:space-between;gap:12px;padding:9px 9px 9px 16px;border-radius:16px;background:var(--blk);color:#fff;box-shadow:0 18px 40px -16px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08);transform:translateY(150%);transition:transform .5s var(--e)}
 .sb.on{transform:none}
 .sb span{font-size:14px;line-height:1.3;color:rgba(255,255,255,.75)}
 .sb span b{display:block;color:#fff;font-weight:600;font-size:15px}
@@ -460,7 +424,7 @@ html:not(.ld) #ld{display:none}
 #ld.ld-fly .ld-mt,#ld.ld-fly .ld-sk,#ld.ld-fly .ld-bar{opacity:0;transition:opacity .4s}
 @media (max-width:640px){#ld .ld-mt.r{display:none}#ld .ld-nm{font-size:clamp(40px,12.5vw,64px)}#ld .ld-tg{top:calc(42% + 19vh + 2.6vh + clamp(44px,13vw,66px))}}
 @media (max-height:520px){#ld .ld-tg{display:none}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}html.js .rv,html.js .cd li{opacity:1;transform:none}.swi{transform:none}.uw path{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}html.js .rv{opacity:1;transform:none}.swi{transform:none}.uw path{stroke-dashoffset:0}}
 </style>
 <link rel="stylesheet" href="/assets/brand.css">
 </head>
@@ -568,7 +532,7 @@ requestAnimationFrame(tick);
 
 <header class="nav pill" id="nav">
 <a class="wm" href="#top"><img src="/assets/savi-sm.jpg" alt="">Savi Yeshua<svg class="ak" viewBox="0 0 100 180" aria-hidden="true"><use href="#ankh"/></svg></a>
-<nav aria-label="Main"><a href="#proof">Videos</a><a href="#courses">Courses</a><a href="#inside">Inside</a><a href="#about">Who is Savi</a><a href="#faq">FAQ</a></nav>
+<nav aria-label="Main"><a href="#proof">Videos</a><a href="#inside">Inside</a><a href="#courses">Courses</a><a href="#about">Who is Savi</a><a href="#faq">FAQ</a></nav>
 <div class="r"><a class="lg" href="/signin">Sign in</a><a class="btn" href="#courses">Get started</a><button class="mb" id="mb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mm"><i></i><i></i></button></div>
 </header>
 
@@ -578,113 +542,100 @@ requestAnimationFrame(tick);
 </div>
 
 <main id="top">
-<section class="hero" id="hero" data-hearts="8"><span class="blob a"></span><span class="blob b"></span><div class="w hg">
+<section class="hero" id="hero" data-hearts="8"><span class="aura" id="aura" aria-hidden="true"></span><div class="w hg">
 <div>
-<h1 class="h1 rv" data-split>I walk up to strangers with the camera rolling. <span class="hw">Here’s how.<svg class="uw" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 13C48 5 120 3 197 10"/></svg></span></h1>
-<p class="q rv">Start with the <b>Basic</b> scripts for $49, or go straight to the <b>Masterclass</b> and see the psychology behind ten of my real approaches, moment by moment.</p>
-<div class="ctas rv"><a class="btn big sh" href="#courses">Choose where to start<span class="ar"><svg><use href="#arr"/></svg></span></a><a class="btn big o" href="#proof">Watch the videos</a></div>
+<h1 class="h1 rv" data-split>First I match your energy. <span class="hw">Then you match mine.<svg class="uw" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 13C48 5 120 3 197 10"/></svg></span></h1>
+<p class="q rv">I walk up to strangers in public. No script, one take. The <b>Masterclass</b> shows you what I noticed and why it worked, second by second.</p>
+<div class="ctas rv"><a class="btn big sh" href="#courses">Find your way in<span class="ar"><svg><use href="#arr"/></svg></span></a><a class="btn big o" href="#proof">Watch first</a></div>
 <p class="trust rv" id="hfine"><span><svg viewBox="0 0 24 24"><path d="M13 3 4 14h7l-1 7 9-11h-7z"/></svg>Instant access</span><span><img class="whp" src="/assets/whop.svg" alt="" width="18" height="18">Secure checkout by <b class="wn">Whop</b></span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>One payment, yours to keep</span></p>
 </div>
 <div class="hv rv zm" id="hvw">
 <div class="fl"><button class="fr" type="button" data-open="0" aria-label="Watch the first video with sound" style="background-image:url(/assets/reel-1.jpg)"><video id="hv" muted loop playsinline preload="none" poster="/assets/reel-1.jpg" data-src="/assets/videos/reel-1-loop.mp4"></video>
 <span class="fm"><span><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>Watch with sound</span></span></button></div>
 <span class="chip c1"><i class="dt"></i><span>27.8M views<small>on one video</small></span></span>
-<span class="chip c2"><svg class="hrt" viewBox="0 0 24 24"><use href="#hrt"/></svg><span>No script<small>one take, real people</small></span></span>
-<div class="hnote" aria-hidden="true">filmed for real<svg viewBox="0 0 44 34"><path d="M3 26C16 30 30 24 38 8"/><path d="M31 9l7-2 1 8"/></svg></div>
 </div>
 </div></section>
-
-<div class="mqw" aria-hidden="true"><div class="mq b"><div class="mqt" id="mqb"></div></div><div class="mq a"><div class="mqt" id="mqa"></div></div></div>
 
 <section class="reels" id="proof">
-<div class="w top"><div class="rv"><span class="lb">Straight from my page</span><h2 class="h2" data-split>Filmed in public. Strangers, one take.</h2><p>These are <b>not</b> in the course. They’re a few of my posts so you can see how I move. The Masterclass has ten more, broken down second by second.</p></div>
-<span class="hint rv"><i></i>Drag, or tap one to watch with sound</span></div>
+<div class="w top"><div class="rv"><span class="lb">Straight from my page</span><h2 class="h2" data-split>Don’t listen. Watch.</h2><p>Real strangers, one take. These are from my page, <b>not</b> from the Masterclass.</p></div>
+<span class="hint rv"><i></i>Tap one to watch with sound</span></div>
 <div class="strip rv" id="strip"><div class="track" id="track"></div></div>
-<div class="w"><div class="rcta rv"><p>Want to know why each one works?<span>The Masterclass shows you the exact moment, what I did and why.</span></p><a class="btn sh" href="#courses">See the options<span class="ar"><svg><use href="#arr"/></svg></span></a></div></div>
+<div class="w"><div class="rcta rv"><p>You saw what I did. You didn’t see what I noticed.</p><a class="btn sh" href="#inside">Show me<span class="ar"><svg><use href="#arr"/></svg></span></a></div></div>
 </section>
-
-<section class="co pad" id="courses" data-hearts="5"><div class="w">
-<div class="hd"><div class="rv"><span class="lb">Where to start</span><h2 class="h2" data-split>Learn the words. <em>Then learn why they work.</em></h2></div><p class="rv">Basic gives you a script. The Masterclass teaches you to do it without one. Personal Brand gives you everything I sell.</p></div>
-<p class="lnch rv" data-launch-only><span>Launch week: <b>10% off</b> the Masterclass or Personal Brand with <button class="code" type="button" data-code></button> Tap it and it’s added at checkout.</span><span>Ends in <span data-cd></span></span></p>
-<div class="pc p3">
-<article class="cd rv"><div class="ci"><picture><source type="image/webp" srcset="/assets/course-basic-800.webp 800w, /assets/course-basic-1600.webp 1600w" sizes="(min-width:1160px) 350px, (min-width:960px) 31vw, 100vw"><img src="/assets/course-basic-800.jpg" srcset="/assets/course-basic-800.jpg 800w, /assets/course-basic-1600.jpg 1600w" sizes="(min-width:1160px) 350px, (min-width:960px) 31vw, 100vw" alt="Social Confidence Basic course cover" width="1600" height="900" loading="lazy" decoding="async"></picture></div>
-<div class="cb"><span class="tg">Video + 3 scripts</span><h3>Basic</h3><p class="ds">Something simple to say when your mind goes blank. A good first step.</p>
-<div class="pr" data-p="49"><b>$49</b><small>one payment</small></div>
-<ul>
-<li><svg><use href="#ck"/></svg><span><b>A video from me</b> on the basics of social confidence</span></li>
-<li><svg><use href="#ck"/></svg><span><b>3 scripts:</b> what to say first, what to say next, how to finish well</span></li>
-<li><svg><use href="#ck"/></svg><span>One thing to go do after each script</span></li>
-<li class="no"><svg><use href="#xx"/></svg><span>Real approaches, broken down</span></li>
-<li class="no"><svg><use href="#xx"/></svg><span>The psychology of reading someone</span></li>
-<li class="no"><svg><use href="#xx"/></svg><span>The Savi Effect episodes</span></li>
-</ul>
-<a class="btn o big" href="/checkout/basic">Start with Basic<span class="ar"><svg><use href="#arr"/></svg></span></a></div></article>
-<article class="cd rv" style="--dl:.09s"><div class="ci"><picture><source type="image/webp" srcset="/assets/course-social-800.webp 800w, /assets/course-social-1600.webp 1600w" sizes="(min-width:1160px) 350px, (min-width:960px) 31vw, 100vw"><img src="/assets/course-social-800.jpg" srcset="/assets/course-social-800.jpg 800w, /assets/course-social-1600.jpg 1600w" sizes="(min-width:1160px) 350px, (min-width:960px) 31vw, 100vw" alt="Social Confidence Masterclass cover" width="1600" height="900" loading="lazy" decoding="async"></picture></div>
-<div class="cb"><span class="tg">The psychology behind what I do</span><h3>Social Confidence Masterclass</h3><p class="ds">Stop needing a script. See what I notice, what I do and why it works, on real footage.</p>
-<div class="pr" data-p="250" data-launch><b>$250</b><small>one payment</small></div>
-<ul>
-<li><svg><use href="#ck"/></svg><span><b>10 real approaches</b> with the psychology written on screen the moment it happens</span></li>
-<li><svg><use href="#ck"/></svg><span>What not to do on every clip</span></li>
-<li><svg><use href="#ck"/></svg><span>Lessons for him and for her after each one</span></li>
-<li><svg><use href="#ck"/></svg><span>The Savi Effect: 8 episodes on the mindset</span></li>
-<li><svg><use href="#ck"/></svg><span>Member role in my Discord</span></li>
-</ul>
-<a class="btn dk big" href="/checkout/social-confidence">Get the Masterclass<span class="ar"><svg><use href="#arr"/></svg></span></a></div></article>
-<article class="cd hot rv" style="--dl:.18s"><span class="bd"><svg viewBox="0 0 24 24"><use href="#hrt"/></svg>Best value · everything included</span><div class="ci"><picture><source type="image/webp" srcset="/assets/course-brand-800.webp 800w, /assets/course-brand-1600.webp 1600w" sizes="(min-width:1160px) 350px, (min-width:960px) 31vw, 100vw"><img src="/assets/course-brand-800.jpg" srcset="/assets/course-brand-800.jpg 800w, /assets/course-brand-1600.jpg 1600w" sizes="(min-width:1160px) 350px, (min-width:960px) 31vw, 100vw" alt="Personal Brand course cover" width="1600" height="900" loading="lazy" decoding="async"></picture></div>
-<div class="cb"><span class="tg">Grow your social media</span><h3>Personal Brand</h3><p class="ds">How I grew my pages and turned them into a brand, plus all four of the other options.</p>
-<div class="pr" data-p="599" data-launch><b>$599</b><small>one payment</small></div>
-<ul>
-<li><svg><use href="#ck"/></svg><span><b>The full social media course:</b> 35 chapters and a 90-day plan</span></li>
-<li><svg><use href="#ck"/></svg><span><b>Social Confidence Masterclass</b> ($250)</span></li>
-<li><svg><use href="#ck"/></svg><span><b>Live breakdown calls</b> ($150)</span></li>
-<li><svg><use href="#ck"/></svg><span><b>Private calls with me</b> ($80 each)</span></li>
-<li><svg><use href="#ck"/></svg><span><b>Social Confidence Basic</b> ($49)</span></li>
-<li><svg><use href="#ck"/></svg><span>Direct messages with me on Discord</span></li>
-</ul>
-<a class="btn big sh" href="/checkout/personal-growth">Get everything<span class="ar"><svg><use href="#arr"/></svg></span></a></div></article>
-</div>
-<div class="sumv rv"><p><b>Do the math.</b> Basic, the Masterclass, one private call and the live breakdowns cost <b>$529</b> bought one by one. Personal Brand has all four for <b>$599</b>, so the whole social media course comes to <b>$70</b> more.</p><a class="btn sh" href="/checkout/personal-growth">Get Personal Brand<span class="ar"><svg><use href="#arr"/></svg></span></a></div>
-
-<div class="tmh rv" id="calls"><h3>Or get time with me</h3><p>Two kinds of calls, both on Discord. They’re separate from the videos in the courses.</p></div>
-<div class="pc tm">
-<article class="cd rv"><div class="ci"><picture><source type="image/webp" srcset="/assets/course-call-800.webp 800w, /assets/course-call-1600.webp 1600w" sizes="(min-width:1160px) 230px, (min-width:960px) 20vw, 100vw"><img src="/assets/course-call-800.jpg" srcset="/assets/course-call-800.jpg 800w, /assets/course-call-1600.jpg 1600w" sizes="(min-width:1160px) 230px, (min-width:960px) 20vw, 100vw" alt="Private call with Savi" width="1600" height="900" loading="lazy" decoding="async"></picture></div>
-<div class="cb"><span class="tg">1:1 · 30 minutes</span><h3>Private call</h3><p class="ds">Just you and me, on Discord or by phone. Bring the situation you’re stuck on and we’ll work through it.</p>
-<div class="pr" data-p="80"><b>$80</b><small>one call</small></div>
-<a class="btn o" href="/checkout/private-call">Book a private call<span class="ar"><svg><use href="#arr"/></svg></span></a></div></article>
-<article class="cd rv" style="--dl:.09s"><div class="ci"><picture><source type="image/webp" srcset="/assets/course-live-800.webp 800w, /assets/course-live-1600.webp 1600w" sizes="(min-width:1160px) 230px, (min-width:960px) 20vw, 100vw"><img src="/assets/course-live-800.jpg" srcset="/assets/course-live-800.jpg 800w, /assets/course-live-1600.jpg 1600w" sizes="(min-width:1160px) 230px, (min-width:960px) 20vw, 100vw" alt="Live breakdown calls with Savi" width="1600" height="900" loading="lazy" decoding="async"></picture></div>
-<div class="cb"><span class="tg">Live group calls</span><h3>Live breakdowns</h3><p class="ds">I go live, play my own videos and explain what I did and why, with relationship advice for men and women.</p>
-<div class="pr" data-p="150"><b>$150</b><small>one payment</small></div>
-<a class="btn o" href="/checkout/live-breakdowns">Join the live calls<span class="ar"><svg><use href="#arr"/></svg></span></a></div></article>
-</div>
-<p class="tr rv"><span><img class="whp" src="/assets/whop.svg" alt="" width="18" height="18">Secure checkout by <b class="wn">Whop</b></span><span><svg viewBox="0 0 24 24"><path d="M13 3 4 14h7l-1 7 9-11h-7z"/></svg>Courses open instantly</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>One payment, no subscription</span></p>
-</div></section>
 
 <section class="hw2 pad" id="inside"><div class="w hwg">
 <div class="shot rv zm" aria-hidden="true"><div class="sv"></div><span class="rec" id="drec">0:00</span><div class="cap" id="dcap"><small>0:00 · OPEN</small><span>He reaches across the divider with an open hand. No words yet.</span></div><div class="bar" id="dbar"><i></i></div><div class="side" id="dside"><b>Why it works</b><span>An open palm reads as friendly before anything is said.</span></div></div>
-<div class="hwt"><div class="rv"><span class="lb">Inside the Masterclass</span><h2 class="h2" data-split>You watch it happen, then you see why.</h2>
-<p>Most advice about talking to people is somebody describing what they’d do. Here you watch me do it, with notes on the screen at the exact second each thing happens.</p></div>
-<ul class="hwl rv">
-<li><i>01</i><b>Notes on the video</b><span>What I noticed, what I did and how they reacted, as it happens.</span></li>
-<li><i>02</i><b>Tap to jump</b><span>Every moment is marked on the timeline. Rewatch the part you care about.</span></li>
-<li><i>03</i><b>For him and for her</b><span>Each clip ends with what men and women can take from it.</span></li>
-<li><i>04</i><b>The Savi Effect</b><span>Eight episodes in my own words on the mindset behind it, with assignments to go do.</span></li>
+<div class="hwt"><div class="rv"><span class="lb">Inside the Masterclass</span><h2 class="h2" data-split>Nothing was said yet. It had already started.</h2>
+<p>Every approach comes with notes on the exact second something changes: what I noticed, what I did, why it worked. This is the first of ten.</p></div>
+<ol class="ten rv">
+<li class="on"><i></i><span>The hand asks first</span></li>
+<li><span>Read the look back</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></svg></li>
+<li><span>Busy room, calm energy</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></svg></li>
+<li><span>Commit to the moment</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></svg></li>
+<li><span>The aisle open</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></svg></li>
+<li><span>Use what’s in front of you</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></svg></li>
+<li><span>Carry the conversation</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></svg></li>
+<li><span>Match her energy</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></svg></li>
+<li><span>When she’s not alone</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></svg></li>
+<li><span>Reading a guarded start</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></svg></li>
+</ol>
+<p class="rv">Each one ends with a lesson for him and one for her. Then come eight episodes on the mindset behind all of it.</p>
+<a class="btn big sh rv" href="/checkout/social-confidence">Unlock all ten<span class="ar"><svg><use href="#arr"/></svg></span></a></div>
+</div></section>
+
+<section class="co pad" id="courses" data-hearts="5"><div class="w">
+<div class="hd rv"><h2 class="h2" data-split>Which one are you?</h2><p>Three ways in. Pick the line that sounds like you.</p></div>
+<div class="pc">
+<article class="cd rv" data-offer="basic"><p class="sit">“I freeze.”</p><h3>Basic</h3><p class="ds">Know what to say when your mind goes blank.</p>
+<div class="pr" data-p="49"><b>$49</b><small>one payment</small></div>
+<ul>
+<li><svg><use href="#ck"/></svg><span>A video from me on the basics</span></li>
+<li><svg><use href="#ck"/></svg><span>3 short scripts: first words, what’s next, how to finish</span></li>
+<li><svg><use href="#ck"/></svg><span>One thing to go do after each</span></li>
 </ul>
-<a class="btn dk rv" href="/checkout/social-confidence">Get the Masterclass<span class="ar"><svg><use href="#arr"/></svg></span></a></div>
+<a class="btn o big" href="/checkout/basic">Start with Basic</a></article>
+<article class="cd lit rv" data-offer="social-confidence" style="--dl:.09s"><p class="sit">“I talk. Then it fades.”</p><h3>Social Confidence Masterclass</h3><p class="ds">Learn to read the person in front of you, so you never need a script.</p>
+<div class="pr" data-p="250" data-launch><b>$250</b><small>one payment</small></div>
+<ul>
+<li><svg><use href="#ck"/></svg><span><b>Ten real approaches</b>, explained second by second</span></li>
+<li><svg><use href="#ck"/></svg><span>What would have ruined each one</span></li>
+<li><svg><use href="#ck"/></svg><span>The Savi Effect: 8 episodes on the mindset</span></li>
+<li><svg><use href="#ck"/></svg><span>Member role in my Discord</span></li>
+</ul>
+<a class="btn big sh" href="/checkout/social-confidence">Get the Masterclass<span class="ar"><svg><use href="#arr"/></svg></span></a></article>
+<article class="cd rv" data-offer="personal-growth" style="--dl:.18s"><p class="sit">“I want all of it.”</p><h3>Personal Brand</h3><p class="ds">How I grew my pages, plus everything else on this site.</p>
+<div class="pr" data-p="599" data-launch><b>$599</b><small>one payment</small></div>
+<ul>
+<li><svg><use href="#ck"/></svg><span><b>The social media course:</b> 35 chapters and a 90-day plan</span></li>
+<li><svg><use href="#ck"/></svg><span><b>Masterclass and Basic</b> included</span></li>
+<li><svg><use href="#ck"/></svg><span><b>Private and live calls</b> with me included</span></li>
+</ul>
+<a class="btn o big" href="/checkout/personal-growth">Get everything</a></article>
+</div>
+<details class="cmp rv"><summary>Compare them side by side<i></i></summary><div class="tb"><table>
+<thead><tr><th><span class="sr">What’s included</span></th><th scope="col">Basic</th><th scope="col" class="m">Masterclass</th><th scope="col">Personal Brand</th></tr></thead>
+<tbody>
+<tr><th scope="row">Video and 3 scripts</th><td><svg><use href="#ck"/></svg><span class="sr">Included</span></td><td class="m">–</td><td><svg><use href="#ck"/></svg><span class="sr">Included</span></td></tr>
+<tr><th scope="row">Ten approaches, broken down</th><td>–</td><td class="m"><svg><use href="#ck"/></svg><span class="sr">Included</span></td><td><svg><use href="#ck"/></svg><span class="sr">Included</span></td></tr>
+<tr><th scope="row">The Savi Effect, 8 episodes</th><td>–</td><td class="m"><svg><use href="#ck"/></svg><span class="sr">Included</span></td><td><svg><use href="#ck"/></svg><span class="sr">Included</span></td></tr>
+<tr><th scope="row">Social media course, 35 chapters</th><td>–</td><td class="m">–</td><td><svg><use href="#ck"/></svg><span class="sr">Included</span></td></tr>
+<tr><th scope="row">Live breakdown calls</th><td>–</td><td class="m">–</td><td><svg><use href="#ck"/></svg><span class="sr">Included</span></td></tr>
+<tr><th scope="row">Private calls and direct messages</th><td>–</td><td class="m">–</td><td><svg><use href="#ck"/></svg><span class="sr">Included</span></td></tr>
+</tbody></table></div></details>
+<div class="tm rv" id="calls"><h3>Or just talk to me.</h3>
+<div class="cr" data-offer="private-call"><div><h4>Private call</h4><p>30 minutes, only us. Discord or phone. Bring what you’re stuck on.</p></div><b>$80</b><a class="btn o" href="/checkout/private-call">Book a call</a></div>
+<div class="cr" data-offer="live-breakdowns"><div><h4>Live breakdowns</h4><p>Group calls on Discord. I play my videos and explain what I saw.</p></div><b>$150</b><a class="btn o" href="/checkout/live-breakdowns">Join the calls</a></div>
+</div>
+<p class="tr rv"><span><img class="whp" src="/assets/whop.svg" alt="" width="18" height="18">Secure checkout by <b class="wn">Whop</b></span><span><svg viewBox="0 0 24 24"><path d="M13 3 4 14h7l-1 7 9-11h-7z"/></svg>Courses open instantly</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>One payment, no subscription</span></p>
 </div></section>
 
 <section class="ab pad" id="about" data-hearts="6"><div class="w abg">
 <figure class="pol rv zm"><div class="hang"><div class="pf"><span class="tape t1" aria-hidden="true"></span><span class="tape t2" aria-hidden="true"></span><div class="ph"><picture><source type="image/webp" srcset="/assets/savi-square.webp"><img src="/assets/savi.jpg" alt="Savi Yeshua" width="800" height="800" loading="lazy" decoding="async"></picture></div><p class="cp">that’s me, Savi<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#hrt"/></svg></p></div></div>
 <span class="st s1" aria-hidden="true"><span>27.8M<small>views, one video</small></span></span>
 <span class="st s2" aria-hidden="true"><svg viewBox="0 0 100 180"><use href="#ankh"/></svg></span></figure>
-<div class="abt"><div class="rv"><span class="lb">Who is Savi</span><h2 class="h2" data-split style="margin-bottom:22px">Why learn this <em>from me?</em></h2></div>
-<p class="rv">I’m Savi. I walk up to strangers in public with the camera on and post what happens. No script, no second take, and you see the nos as well as the yeses.</p>
-<p class="rv">That’s how I built my audience. One of those videos passed <b>27.8 million views</b>, and I run four pages across Instagram, YouTube and TikTok. I didn’t learn this from a book. I learned it in front of people, on camera, again and again.</p>
-<div class="stats rv"><div><b data-count="27.8" data-suf="M">27.8M</b><span>views on a single video</span></div><div><b data-count="4">4</b><span>pages I run myself</span></div><div><b data-count="3">3</b><span>platforms: IG, YouTube, TikTok</span></div><div><b><em>1</em></b><span>take per approach, filmed live</span></div></div>
-<ul class="why rv">
-<li><svg viewBox="0 0 24 24"><use href="#ck"/></svg><span><b>I do it where you can see it.</b> <span>Every approach in the Masterclass is real footage of me, not a story about what worked once.</span></span></li>
-<li><svg viewBox="0 0 24 24"><use href="#ck"/></svg><span><b>I grew the pages myself.</b> <span>The hooks, the editing, the posting. Personal Brand is that playbook, written down.</span></span></li>
-<li><svg viewBox="0 0 24 24"><use href="#ck"/></svg><span><b>You get me, not a team.</b> <span>When you book a call, I’m the one on it.</span></span></li>
-</ul>
+<div class="abt"><div class="rv"><span class="lb">Who is Savi</span><h2 class="h2" data-split style="margin-bottom:22px">You’ve seen me. <em>You don’t know me.</em></h2></div>
+<p class="rv">I walk up to strangers with the camera on and post what happens, the nos as well as the yeses. One of those videos passed <b>27.8 million views</b>.</p>
+<p class="rv">I didn’t get this from a book. I got it in front of people, again and again. When you book a call, I’m the one on it. The rest, you’ll see inside.</p>
 <div class="soc rv" id="soc"></div>
 <p class="sig rv">— Savi</p>
 </div>
@@ -697,11 +648,9 @@ requestAnimationFrame(tick);
 
 <section class="end" data-hearts="10"><div class="w">
 <svg class="ak rv" viewBox="0 0 100 180" aria-hidden="true"><use href="#ankh"/></svg>
-<h2 class="h2 rv" data-split>The next conversation is coming anyway. <span class="hw">Start tonight.</span></h2>
-<p class="rv">Checkout takes about a minute. Courses open as soon as you pay.</p>
-<div class="row rv"><a class="btn big sh" href="/checkout/personal-growth" data-buy="599">Everything · $599</a><a class="btn big lt" href="/checkout/social-confidence" data-buy="250">Masterclass · $250</a></div>
-<p class="rv"><a class="tl" href="/checkout/basic">Or start with Basic for $49</a></p>
-<p class="cdn rv" data-launch-only>Launch price ends in <b data-cd></b></p>
+<h2 class="h2 rv" data-split>Someone will look at you tomorrow. <span class="hw">Will you notice?</span></h2>
+<p class="rv">The Masterclass opens as soon as you pay.</p>
+<div class="row rv"><a class="btn big sh" href="/checkout/social-confidence" data-buy="250">Masterclass · $250</a><a class="btn big o" href="#courses">See all three</a></div>
 </div></section>
 </main>
 
@@ -710,13 +659,13 @@ requestAnimationFrame(tick);
 <nav aria-label="Footer"><a href="/signin">Sign in</a><a data-discord href="#">Free Discord</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Refunds</a></nav>
 </div></footer>
 
-<div class="sb" id="sb" aria-hidden="true"><span><b>Learn from Savi</b><span id="sbp">From $49 · one payment</span></span><a class="btn sh" href="#courses" tabindex="-1">See the options</a></div>
+<div class="sb" id="sb" aria-hidden="true"><span><b>Which one are you?</b><span id="sbp">Three ways in</span></span><a class="btn sh" href="#courses" tabindex="-1">Find out</a></div>
 
 <div class="vx" id="vx" role="dialog" aria-modal="true" aria-label="Video"><video id="vxv" controls playsinline preload="auto"></video>
 <button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 <button class="pv" type="button" aria-label="Previous video"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button class="nx" type="button" aria-label="Next video"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-<div class="buy"><span>Want to learn how?</span><a class="btn" href="#courses" id="vxbuy">See the options</a></div></div>
+<div class="buy"><span>What did I notice?</span><a class="btn" href="#inside" id="vxbuy">Show me</a></div></div>
 
 <script src="/assets/brand.js"></script>
 <script>
@@ -743,29 +692,27 @@ addEventListener('resize',()=>{if(innerWidth>900&&mOpen)menu(false)});
 
 /* launch prices */
 if(LA.active){
-  $$('.pr[data-launch]').forEach(p=>{const b=+p.dataset.p;p.dataset.to=LA.price(b);p.innerHTML=`<b>${money(LA.price(b))}</b><s>$${b}</s><small>one payment, with code ${LA.code}</small>`});
+  $$('.pr[data-launch]').forEach(p=>{const b=+p.dataset.p;p.dataset.to=LA.price(b);p.innerHTML=`<b>${money(LA.price(b))}</b><s>$${b}</s><small>with code <button class="code" type="button" data-code></button></small>`});
   $$('[data-buy]').forEach(a=>{const b=+a.dataset.buy;a.textContent=a.textContent.replace('$'+b,money(LA.price(b)))});
-  $('#hfine').insertAdjacentHTML('afterbegin',`<span><svg viewBox="0 0 24 24"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 20V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><b>10% off</b> the Masterclass with ${LA.code}</span>`);
 }
 $$('.pr[data-p]').forEach(p=>{if(!p.dataset.to)p.dataset.to=p.dataset.p});
 
-/* marquee words */
-const HT='<svg viewBox="0 0 24 24"><use href="#hrt"/></svg>';
-const mqw=(id,words)=>{const one=`<div>${words.map(w=>`<span>${w}</span>${HT}`).join('')}</div>`;$(id).innerHTML=one+one+one+one};
-mqw('#mqa',['No script','One take','Real people','27.8M views on one video','Read the moment','Respect the no','Stop chasing. Start attracting.']);
-mqw('#mqb',['Basic','The Masterclass','Private calls','Live breakdowns','Personal Brand','The psychology behind it']);
+/* offers that can't be bought yet (GET /api/checkout) say so here, instead of at the end of checkout.
+   If the check can't be reached, every button stays as it is. */
+fetch('/api/checkout').then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.open)return;
+  $$('[data-offer]').forEach(c=>{if(d.open[c.dataset.offer]!==false)return;
+    const a=c.querySelector('a.btn');a.className='btn o'+(a.classList.contains('big')?' big':'');a.textContent='Tell me when it opens';a.href=DISCORD;a.target='_blank';a.rel='noopener';
+    const s=c.querySelector('.pr small');if(s)s.textContent='not open yet';else c.querySelector('h4').insertAdjacentHTML('beforeend',' <small>not open yet</small>');
+    const p=c.querySelector('.pr[data-launch]');if(p){p.dataset.to=p.dataset.p;p.querySelector('b').textContent='$'+p.dataset.p;const o=p.querySelector('s');o&&o.remove()}
+  })}).catch(()=>{});
 
 /* FAQ */
 const qs=[
-["What happens after I pay?","You sign in with the same Whop account you paid with, and everything you bought is in the members area. Courses open straight away and save your progress on any device. For calls, you’ll see how to set yours up on Discord."],
 ["Which one should I get?","If you freeze and don’t know what to say, start with Basic. If you want to understand why it works and handle whatever comes back, get the Masterclass. If you want to grow a page too, or you’d like calls with me as well, get Personal Brand. It includes everything else."],
-["What’s the difference between Basic and the Masterclass?","Basic is one video and three scripts: the words to use. The Masterclass is ten real approaches broken down second by second, plus eight episodes on the mindset. You learn to read the person in front of you, so you’re not stuck when they go off script."],
-["What’s the difference between the two calls?","A private call is 30 minutes, just you and me, about your situation. The live breakdowns are group calls where I play my own videos and explain what I did and why, with relationship advice for men and women."],
-["How do I book my call?","After you pay, join my Discord with the account you use on Whop and send me a message with a few times that suit you. We can talk on Discord or by phone."],
+["What happens after I pay?","You sign in with the same Whop account you paid with, and what you bought is in the members area. Courses open straight away. For calls, join my Discord with that account and message me a few times that suit you."],
 ["Are the videos on this page in the Masterclass?","No. Those are posts from my pages. The Masterclass has its own ten approaches, each one broken down second by second with notes on the screen."],
 ["Is it only for guys?","No. Every clip in the Masterclass has a lesson for men and one for women: how to show interest, how to read it, and how to respect a no. The live calls cover both sides too, and the Personal Brand course is for anyone growing a page."],
 ["I’m introverted. Will this work for me?","It’s made with you in mind too. Most of this is paying attention, and quiet people are often good at that already. Confidence doesn’t mean being the loudest person in the room. Sometimes the calmest person is the most noticeable."],
-["Do I need followers already for Personal Brand?","No. It starts from zero: how to set up and train a new page, what to post first and how to read your numbers."],
 ["Can I get a refund?",`No. Courses open in full the moment you pay, and calls are time I set aside for you, so every sale is final. Please read the <a href="/refunds">refund policy</a> before you buy.`],
 ["Is there anything free?",`Yes, my Discord is free to join. It’s a community to hang out in. The lessons, calls and member roles are the paid part. <a href="${DISCORD}" target="_blank" rel="noopener">Join the free Discord</a>.`]];
 $('#qs').innerHTML=qs.map(([q,a])=>`<details><summary>${q}<i></i></summary><p>${a}</p></details>`).join('');
@@ -851,12 +798,23 @@ $$('.rv').forEach(el=>{if(el.closest('.hero'))return;if(!el.style.getPropertyVal
 const heroIn=()=>$$('.hero .rv').forEach((el,k)=>setTimeout(()=>el.classList.add('in'),RM?0:120+k*110));
 const LD=window.SAVI_LD;if(LD&&!LD.introFired&&!LD.done)addEventListener('savi:intro',heroIn,{once:true});else heroIn();
 
-/* hero video tilts toward the cursor; course cards get a spotlight */
+/* the hero light matches the visitor: it drifts after the cursor (or the scroll on phones), calm when they're
+   calm, brighter when they move fast, and settles again when they stop */
+if(!RM){
+  const h=$('#hero'),au=$('#aura');let x=innerWidth*.72,y=innerHeight*.46,tx=x,ty=y,en=0,vis=false,run=false,ls=scrollY;
+  const f=()=>{if(!vis){run=false;return}x+=(tx-x)*.045;y+=(ty-y)*.045;en*=.965;au.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${(1+en*.22).toFixed(3)})`;au.style.opacity=(.45+en*.5).toFixed(3);
+    if(Math.abs(tx-x)+Math.abs(ty-y)<.5&&en<.004){run=false;return}requestAnimationFrame(f)};
+  const go=()=>{if(!run&&vis){run=true;requestAnimationFrame(f)}};
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;go()}).observe(h);
+  if(FINE)h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;en=Math.min(1,en+Math.hypot(e.movementX,e.movementY)/900);go()});
+  else addEventListener('scroll',()=>{const d=Math.abs(scrollY-ls);ls=scrollY;en=Math.min(1,en+d/700);ty=innerHeight*.46+scrollY*.5;go()},{passive:true});
+}
+
+/* hero video tilts toward the cursor */
 if(FINE&&!RM){
   const hvw=$('#hvw'),fr=hvw.querySelector('.fr');
   hvw.addEventListener('mousemove',e=>{const r=hvw.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;fr.style.setProperty('--ry',(px*14).toFixed(2)+'deg');fr.style.setProperty('--rx',(-py*10).toFixed(2)+'deg')});
   hvw.addEventListener('mouseleave',()=>{fr.style.setProperty('--ry','0deg');fr.style.setProperty('--rx','0deg')});
-  $$('.cd').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
 }
 
 /* inside Social Confidence: the mock player steps through a real breakdown */

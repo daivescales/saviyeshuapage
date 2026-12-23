@@ -6,7 +6,7 @@
 <title>Checkout · Savi Yeshua</title>
 <meta name="description" content="Secure checkout. Instant access.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f5f0e7">
+<meta name="theme-color" content="#0c0b0a">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Savi Yeshua"><meta property="og:title" content="Savi Yeshua"><meta property="og:image" content="https://saviyeshuapage.vercel.app/assets/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://saviyeshuapage.vercel.app/assets/og.jpg">
@@ -17,6 +17,10 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/brand.css">
 <style>
+/* same dark room as the landing page; the order panel stays light, so the eye goes there */
+body{--bg:#0c0b0a;--card:#161312;--ink:#f5f0e7;--ink2:#d8d1c5;--mut:#a89f93;--ln:rgba(245,240,231,.14)}
+.pn,.ok{--bg:#ece5d8;--card:#f5f0e7;--ink:#0c0b0a;--ink2:#1f1c19;--mut:#645d53;--ln:rgba(12,11,10,.13);color:var(--ink)}
+.ca .ft-i{background:var(--red)}
 .wrap{max-width:1120px;margin:0 auto;padding:calc(var(--nh) + clamp(28px,5vh,56px)) clamp(18px,4vw,40px) 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(28px,5vw,72px);align-items:start}
 html.lb-on .wrap{padding-top:calc(var(--nh) + 36px + clamp(28px,5vh,56px))}
 @media(max-width:920px){.wrap{grid-template-columns:1fr}}
@@ -26,9 +30,9 @@ html.lb-on .wrap{padding-top:calc(var(--nh) + 36px + clamp(28px,5vh,56px))}
 .back:hover{color:var(--ink)}
 .ca h1{font:800 clamp(36px,4.6vw,58px)/1 var(--d);letter-spacing:-.045em;margin-bottom:12px}
 .ca .line{color:var(--mut);font-size:17px;max-width:540px}
-.th{position:relative;margin:26px 0 30px;border-radius:16px;overflow:hidden;background:var(--ink);aspect-ratio:16/9}
+.th{position:relative;margin:26px 0 30px;border-radius:16px;overflow:hidden;background:#161312;aspect-ratio:16/9}
 .th img{width:100%;height:100%;object-fit:cover}
-.th .bd{position:absolute;top:12px;left:12px;padding:7px 11px;border-radius:8px;background:#fff;font:600 13px/1 var(--s)}
+.th .bd{position:absolute;top:12px;left:12px;padding:7px 11px;border-radius:8px;background:#fff;color:#0c0b0a;font:600 13px/1 var(--s)}
 .sh{font:700 20px/1.2 var(--d);letter-spacing:-.02em;margin-bottom:6px}
 .qt{display:flex;gap:14px;align-items:flex-start;margin-top:30px;padding-top:24px;border-top:1px solid var(--ln)}
 .qt img{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover}
@@ -44,11 +48,7 @@ html.lb-on .pn{top:calc(var(--nh) + 56px)}
 @media(max-width:920px){.pn{position:relative;top:0!important}}
 .pn>section{padding:20px 22px}
 .pn>section+section{border-top:1px solid var(--ln)}
-.sw{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:12px;background:var(--bg)}
-.sw a{flex:1 1 30%;padding:9px 10px;white-space:nowrap;border-radius:9px;text-align:center;font-size:14px;font-weight:600;color:var(--mut);transition:background .2s,color .2s}
-.sw a.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(12,11,10,.12)}
-.sw a:not(.on):hover{color:var(--ink)}
-.sum{margin-top:18px}
+.sum{margin-top:0}
 .sum div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:15px;color:var(--ink2)}
 .sum div span:last-child{font-variant-numeric:tabular-nums}
 .sum .dc{color:#14864a}
@@ -58,6 +58,7 @@ html.lb-on .pn{top:calc(var(--nh) + 56px)}
 .sum .nt{display:block;margin-top:2px;font-size:13px;color:var(--mut)}
 /* step up to the next offer */
 .upc{display:block;margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--ink);color:#fff;transition:background .2s}
+.upc[hidden]{display:none}
 .upc:hover{background:#2a2622}
 .upc b{display:block;font:700 16.5px/1.25 var(--d);letter-spacing:-.02em}
 .upc span{display:block;margin-top:5px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.7)}
@@ -68,7 +69,7 @@ html.lb-on .pn{top:calc(var(--nh) + 56px)}
 .pn.closed .buyx{display:none}
 .soon h2{font:700 20px/1.2 var(--d);letter-spacing:-.02em}
 .soon p{margin:8px 0 16px;font-size:15px;color:var(--mut)}
-.soon .btn{width:100%}
+.soon .btn{width:100%}.soon .btn[hidden]{display:none}.soon .alt1{margin-bottom:8px}.soon .alt1+.btn{background:var(--ink)}
 /* promo */
 .pcl{font-size:14.5px;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--ln);text-underline-offset:3px}
 .pcl:hover{text-decoration-color:var(--ink)}
@@ -204,8 +205,9 @@ if (!C) {
   app.innerHTML = `<section class="pick">
     <h1>Choose where to start</h1>
     <p style="color:var(--mut)">Personal Brand includes the other four.</p>
-    <div class="g">${Object.entries(S.COURSES).map(([k, c]) => `<a href="/checkout/${k}">${pic(c)}<div><span>${c.title}<small>${c.tag}</small></span><span>$${c.price}</span></div></a>`).join('')}</div>
+    <div class="g">${Object.entries(S.COURSES).map(([k, c]) => `<a href="/checkout/${k}" data-k="${k}">${pic(c)}<div><span>${c.title}<small>${c.tag}</small></span><span>$${c.price}</span></div></a>`).join('')}</div>
   </section>`;
+  fetch('/api/checkout').then(r => r.ok ? r.json() : null).then(d => d && d.open && app.querySelectorAll('[data-k]').forEach(a => { if (d.open[a.dataset.k] === false) a.querySelector('small').textContent = 'Not open yet'; })).catch(() => {});
   return;
 }
 
@@ -224,17 +226,17 @@ app.innerHTML = `
 
 <aside class="pn" id="pn" aria-label="Your order">
   <section>
-    <nav class="sw" aria-label="Choose what to buy">${Object.entries(S.COURSES).map(([k, c]) => `<a href="/checkout/${k}" class="${k === slug ? 'on' : ''}"${k === slug ? ' aria-current="page"' : ''}>${c.short}</a>`).join('')}</nav>
     <div class="sum">
       <div><span>${C.title}</span><span>$${C.price}.00</span></div>
       <div class="dc" id="dcl" hidden><span id="dcn"></span><span id="dcv"></span></div>
       <div class="tot"><span>Total<small class="nt">${C.time ? 'One payment · no subscription' : 'One payment · yours to keep'}</small></span><span id="tot">$${C.price}</span></div>
     </div>
-    ${UP ? `<a class="upc" href="/checkout/${C.up.to}"><b>${C.up.title}</b><span>${C.up.text}</span><i>${UP.title}, $${UP.price - C.price} more →</i></a>` : ''}
+    ${UP ? `<a class="upc" id="upc" hidden href="/checkout/${C.up.to}"><b>${C.up.title}</b><span>${C.up.text}</span><i>${UP.title}, $${UP.price - C.price} more →</i></a>` : ''}
   </section>
   <section class="soon">
     <h2>This one isn’t open yet</h2>
     <p>It’s almost ready. Join my free Discord and you’ll hear when it opens. Nothing has been charged.</p>
+    <a class="btn alt1" id="alt1" hidden href="/checkout/social-confidence">See the Masterclass, open now</a>
     <a class="btn" data-discord href="#">Join the free Discord</a>
   </section>
   <section class="buyx">
@@ -268,6 +270,14 @@ app.innerHTML = `
 </aside>`;
 
 window.saviFeats && window.saviFeats(app);
+
+// only point people at offers they can buy (if the check fails, show the step-up as before)
+fetch('/api/checkout').then(r => r.ok ? r.json() : null).catch(() => null).then(d => {
+  const open = d && d.open;
+  if (UP && (!open || open[C.up.to] !== false)) $('upc').hidden = false;
+  if (open && open[slug] === false) $('pn').classList.add('closed');
+  if (open && open['social-confidence'] && slug !== 'social-confidence') $('alt1').hidden = false;
+});
 
 /* ---------- promo code ----------
    The code lives in sessionStorage (this tab only). Applying it updates the total here and rebuilds Whop's

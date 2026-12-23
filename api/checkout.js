@@ -13,6 +13,33 @@ const json = (body, status = 200) =>
 
 let client = null;
 
+// Can this offer be sold right now? → { open, sure }. `sure` is false when Whop wouldn't tell us the price;
+// then we carry on, because the payment form still shows the buyer Whop's own total.
+async function status(course) {
+  const plan_id = planFor(course);
+  if (!plan_id) return { open: false, sure: true };
+  client = client || new Whop({ apiKey: process.env.WHOP_API_KEY });
+  const plan = await client.plans.retrieve(plan_id).catch(e => {
+    console.warn('[checkout] could not read plan price', course, e && (e.status || ''), e && e.message);
+    return null;
+  });
+  if (!plan) return { open: true, sure: false };
+  const want = CATALOG[course].price;
+  if (Number(plan.initial_price) === want && !(Number(plan.renewal_price) > 0)) return { open: true, sure: true };
+  console.error(`[checkout] ${course} is closed: Whop plan ${plan_id} costs ${plan.initial_price} (renewal ${plan.renewal_price}), the site says ${want} once. Fix the plan in Whop or api/_lib/catalog.js.`);
+  return { open: false, sure: true };
+}
+
+// GET /api/checkout  →  { open: { basic: false, 'social-confidence': true, … } }
+// Lets the pages mark offers that aren't on sale yet. Cached for a minute.
+export async function GET() {
+  if (!process.env.WHOP_API_KEY) return json({ error: 'checkout not configured' }, 503);
+  const ids = Object.keys(CATALOG), all = await Promise.all(ids.map(status));
+  const res = json({ open: Object.fromEntries(ids.map((id, i) => [id, all[i].open])) });
+  if (all.every(s => s.sure)) res.headers.set('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=300');
+  return res;
+}
+
 export async function POST(request) {
   let body = {};
   try { body = JSON.parse((await request.text()).slice(0, 2000)) || {}; } catch { /* ignore */ }
@@ -24,19 +51,8 @@ export async function POST(request) {
 
   const origin = new URL(request.url).origin;
   try {
-    client = client || new Whop({ apiKey: process.env.WHOP_API_KEY });
-
-    // Never charge a different amount from the one on the page. If Whop won't tell us the price, carry on
-    // as before: the payment form still shows the buyer Whop's own total.
-    const plan = await client.plans.retrieve(plan_id).catch(e => {
-      console.warn('[checkout] could not read plan price', course, e && (e.status || ''), e && e.message);
-      return null;
-    });
-    const want = CATALOG[course].price;
-    if (plan && (Number(plan.initial_price) !== want || Number(plan.renewal_price) > 0)) {
-      console.error(`[checkout] ${course} is closed: Whop plan ${plan_id} costs ${plan.initial_price} (renewal ${plan.renewal_price}), the site says ${want} once. Fix the plan in Whop or api/_lib/catalog.js.`);
-      return json({ error: 'not_open' }, 409);
-    }
+    // Never charge a different amount from the one on the page.
+    if (!(await status(course)).open) return json({ error: 'not_open' }, 409);
 
     const cfg = await client.checkoutConfigurations.create({
       plan_id,

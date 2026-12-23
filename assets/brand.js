@@ -43,7 +43,7 @@
       bar.className = 'lbar';
       bar.setAttribute('role', 'region');
       bar.setAttribute('aria-label', 'Launch offer');
-      bar.innerHTML = '<span class="lb-t">Launch week: ' + L.pct + '% off the Masterclass or Personal Brand with</span><span class="lb-m">' + L.pct + '% off Masterclass:</span>' +
+      bar.innerHTML = '<span class="lb-t">Launch week: ' + L.pct + '% off the Masterclass with</span><span class="lb-m">' + L.pct + '% off Masterclass:</span>' +
         '<button class="code" type="button" data-code>' + L.code + '</button>' +
         '<span class="lb-cd">until Jan 1 · <span data-cd></span></span>';
       body.insertBefore(bar, body.firstChild);
