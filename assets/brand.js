@@ -100,7 +100,7 @@
           for (var c = el.firstChild; c; c = c.nextSibling) {
             if (c.nodeType === 3) {
               if (/\S/.test(c.nodeValue)) { range.selectNodeContents(c); Array.prototype.forEach.call(range.getClientRects(), add); }
-            } else if (c.nodeType === 1 && c !== layer && !c.classList.contains('blob')) {
+            } else if (c.nodeType === 1 && !c.classList.contains('hearts') && !c.classList.contains('blob')) {
               var cs = getComputedStyle(c);
               if (cs.display === 'none') continue;
               // media, controls and anything drawn as a card or pill count as a whole block
@@ -162,10 +162,15 @@
       };
 
       var t, later = function () { clearTimeout(t); t = setTimeout(place, 180); };
-      place();
-      // measure again once fonts, images and the reveal animations have settled
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
-      addEventListener('load', later); setTimeout(later, 1600);
+      // measuring is heavy, so it waits until the landing intro is over; then again once everything has settled
+      var LD = window.SAVI_LD, begin = function () {
+        later();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
+        addEventListener('load', later); setTimeout(later, 1600);
+      };
+      if (LD && !LD.done) addEventListener('savi:intro-done', begin, { once: true }); else begin();
+      // sections out of view stop animating
+      if (window.IntersectionObserver) new IntersectionObserver(function (es) { layer.classList.toggle('zz', !es[es.length - 1].isIntersecting); }, { rootMargin: '100px' }).observe(box);
       var lastW = innerWidth;
       if (window.ResizeObserver) new ResizeObserver(function () { if (innerWidth !== lastW) { lastW = innerWidth; later(); } else layer.style.setProperty('--bh', (box.offsetHeight + 60) + 'px'); }).observe(box);
     });
