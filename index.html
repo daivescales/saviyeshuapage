@@ -29,7 +29,7 @@
 <script type="module" src="/assets/ankh3d.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/assets/reel-1.jpg">
+<link rel="preload" as="image" href="/assets/hero-roses.jpg" fetchpriority="high">
 <style>
 :root{--blk:#0c0b0a;--crm:#f5f0e7;--bg:#0c0b0a;--bg2:#110f0e;--card:#161312;--ink:#f5f0e7;--mut:#a89f93;--ln:rgba(245,240,231,.14);--lnd:rgba(245,240,231,.14);--red:#d9101c;--red2:#b30c16;--rd:#ff4b55;--pk:#ff8fb1;--d:'Bricolage Grotesque',system-ui,sans-serif;--s:'Instrument Sans',system-ui,sans-serif;--hw:'Caveat',cursive;--e:cubic-bezier(.16,1,.3,1);--nh:78px}
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
@@ -99,7 +99,7 @@ html.lb-on .mm{padding-top:calc(var(--nh) + 76px)}
 /* hero */
 .hero{position:relative;padding:calc(var(--nh) + clamp(40px,7vh,84px)) 0 clamp(70px,10vh,120px);overflow:hidden;isolation:isolate}
 html.lb-on .hero{padding-top:calc(var(--nh) + 36px + clamp(40px,7vh,84px))}
-.aura{position:absolute;z-index:-1;left:0;top:0;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(217,16,28,.5),rgba(217,16,28,.14) 52%,transparent);opacity:.45;transform:translate(72vw,46vh);will-change:transform,opacity}
+#aura{display:block;position:absolute;z-index:-1;left:0;top:0;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(217,16,28,.5),rgba(217,16,28,.14) 52%,transparent);opacity:.45;transform:translate(72vw,46vh);will-change:transform,opacity}
 .hg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(40px,6vw,88px);align-items:center}
 @keyframes ring{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.5);opacity:0}}
 .h1{font:800 clamp(46px,6.8vw,94px)/.96 var(--d);letter-spacing:-.05em;max-width:13ch;text-wrap:balance}
@@ -116,22 +116,50 @@ html.lb-on .hero{padding-top:calc(var(--nh) + 36px + clamp(40px,7vh,84px))}
 .trust b{color:var(--ink);font-weight:600}
 .whp{flex:none;width:18px;height:18px;border-radius:5px;box-shadow:0 2px 6px -2px rgba(250,70,22,.55)}
 .wn{color:var(--ink);font-weight:600}
-.hv{position:relative;justify-self:center;width:min(100%,320px);perspective:1000px}
+.hv{position:relative;justify-self:center;width:min(100%,384px);perspective:1100px}
 @media(max-width:520px){.h1{font-size:clamp(40px,12.6vw,56px)}.h1 .hw{font-size:.92em}}
 /* laptops with short screens: keep the headline and the buttons above the fold */
-@media(min-width:901px){.h1{font-size:clamp(46px,min(6.8vw,10.4vh),94px);max-width:14ch}.hero{padding-top:calc(var(--nh) + clamp(28px,5vh,84px))}html.lb-on .hero{padding-top:calc(var(--nh) + 36px + clamp(28px,5vh,84px))}.q{margin:clamp(18px,3vh,28px) 0 clamp(22px,3.6vh,34px)}.hv{width:min(100%,320px,46vh)}}
+@media(min-width:901px){.h1{font-size:clamp(46px,min(6.8vw,10.4vh),94px);max-width:14ch}.hero{padding-top:calc(var(--nh) + clamp(28px,5vh,84px))}html.lb-on .hero{padding-top:calc(var(--nh) + 36px + clamp(28px,5vh,84px))}.q{margin:clamp(18px,3vh,28px) 0 clamp(22px,3.6vh,34px)}.hv{width:min(100%,384px,calc((100vh - 200px)*.5625))}}
 .hv .fl{animation:flt 6s ease-in-out infinite}
 @keyframes flt{50%{transform:translateY(-12px)}}
-.hv .fr{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;border:0;border-radius:22px;overflow:hidden;background:#1c1a18 center/cover;cursor:pointer;box-shadow:0 50px 90px -40px rgba(12,11,10,.7),0 0 0 1px rgba(245,240,231,.16),0 0 120px -20px rgba(217,16,28,.45);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(2deg);transition:transform .6s var(--e)}
-.hv .fr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hv .fr::after{content:'';position:absolute;inset:auto 0 0;height:35%;background:linear-gradient(transparent,rgba(0,0,0,.7));pointer-events:none}
-.hv .fm{position:absolute;z-index:1;left:14px;right:14px;bottom:14px;display:flex;justify-content:center;color:#fff;font:600 14px/1.2 var(--s)}
-.hv .fm span{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:99px;background:rgba(12,11,10,.66);transition:background-color .2s}
-.hv .fm svg{width:11px;height:11px;fill:#fff}
+.hv .fr{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;border:0;border-radius:30px;background:none;color:#fff;text-align:left;cursor:pointer;box-shadow:0 60px 110px -40px #000,0 0 130px -14px rgba(217,16,28,.55);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(2deg);transition:transform .6s var(--e)}
+/* the same polished metal as the ankh, with a light that travels around the edge */
+.hv .fr::before{content:'';position:absolute;inset:-4px;border-radius:34px;background:conic-gradient(from var(--ang),#3a3a3e,#f4f5f8 7%,#85878e 13%,#26262a 27%,#6d6f76 40%,#fff 50%,#777980 56%,#1e1e21 72%,#a3a5ac 88%,#3a3a3e);animation:edge 9s linear infinite}
+@keyframes edge{to{--ang:360deg}}
+.hv .scr{position:absolute;inset:0;border-radius:30px;overflow:hidden;background:#1c1a18 url(/assets/hero-roses.jpg) center/cover}
+.hv .scr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hv .scr::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(8,7,6,.6),transparent 20%,transparent 58%,rgba(8,7,6,.86));pointer-events:none}
+.hv .who{position:absolute;z-index:1;left:16px;top:16px;display:flex;align-items:center;gap:9px;font:600 14.5px/1 var(--s);text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.hv .who img{width:32px;height:32px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--red)}
+.hv .rail{position:absolute;z-index:1;right:12px;bottom:92px;display:grid;gap:16px;justify-items:center;font:600 13px/1 var(--s);font-variant-numeric:tabular-nums;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.hv .rail>span{position:relative;display:grid;gap:6px;justify-items:center;min-width:44px}
+.hv .rail svg{width:30px;height:30px;fill:#fff;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.hv .rail .lk svg{fill:#ff3040}
+.hv .rail .lk>svg{animation:beat 1.6s ease-in-out infinite}
+.hv .rail .up{position:absolute;left:50%;top:0;width:18px;height:18px;margin-left:-9px;opacity:0;animation:up 3.6s ease-out infinite}
+.hv .rail .up svg{width:100%;height:100%;fill:var(--pk)}
+.hv .rail .up:nth-of-type(2){animation-delay:1.2s;--ux:-20px}.hv .rail .up:nth-of-type(3){animation-delay:2.4s;--ux:14px}
+@keyframes up{0%{transform:translate(0,0) scale(.4);opacity:0}14%{opacity:.95}100%{transform:translate(var(--ux,6px),-150px) scale(1.15) rotate(12deg);opacity:0}}
+.hv .fm{position:absolute;z-index:1;left:16px;right:16px;bottom:30px;display:flex;font:600 14px/1.2 var(--s)}
+.hv .fm span{display:inline-flex;align-items:center;gap:9px;padding:12px 16px;border-radius:99px;background:rgba(12,11,10,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);transition:background-color .2s}
+.hv .fm svg{width:12px;height:12px;fill:#fff}
 .hv .fr:hover .fm span{background:var(--red)}
+.hv .tb{position:absolute;z-index:1;left:16px;right:16px;bottom:14px;height:3px;border-radius:3px;background:rgba(255,255,255,.26)}
+.hv .tb i{position:absolute;inset:0;border-radius:3px;background:var(--red);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s linear}
+.hv .tb b{position:absolute;top:-2px;width:3px;height:7px;margin-left:-1px;border-radius:2px;background:rgba(255,255,255,.5);transition:background-color .3s}
+.hv .tb b.on{background:#fff}
+/* what is happening on screen right now, in step with the video */
+.beat{position:absolute;z-index:3;left:-92px;bottom:20%;display:grid;gap:5px;width:max-content;max-width:230px;padding:14px 18px;border-radius:16px;background:rgba(16,14,13,.93);box-shadow:0 0 0 1px var(--ln),0 26px 44px -20px #000;pointer-events:none}
+.beat small{display:flex;align-items:center;gap:8px;font:600 12.5px/1 var(--s);color:var(--mut);font-variant-numeric:tabular-nums}
+.beat small i{width:7px;height:7px;border-radius:50%;background:var(--red)}
+.beat>span{font:700 25px/1.05 var(--hw);color:#fff;transition:opacity .28s,transform .5s var(--e)}
+.beat.sw-out>span{opacity:0;transform:translateY(10px)}
+/* the room takes on the colours of the video (a tiny copy of it, blurred until only light is left) */
+#amb{position:absolute;z-index:-2;inset:-12% -6%;width:112%;height:124%;filter:blur(70px) saturate(1.5) brightness(.8);opacity:0;transition:opacity 2s;pointer-events:none;-webkit-mask-image:radial-gradient(62% 74% at 76% 50%,#000 12%,transparent 78%);mask-image:radial-gradient(62% 74% at 76% 50%,#000 12%,transparent 78%)}
+#amb.on{opacity:.5}
 .chip{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;background:var(--card);box-shadow:0 0 0 1px var(--ln),0 20px 36px -18px rgba(12,11,10,.5);font:600 14px/1.15 var(--s);white-space:nowrap;animation:flt 5s ease-in-out infinite}
 .chip small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
-.chip.c1{left:-64px;top:14%;animation-delay:-1.5s}
+.chip.c1{left:-72px;top:13%;animation-delay:-1.5s}
 .chip.c2{right:-54px;bottom:24%;animation-delay:-3s}
 .chip .dt{width:9px;height:9px;border-radius:50%;background:var(--red)}
 .chip .dt,.ten .on i{position:relative}.chip .dt::after,.ten .on i::after{content:'';position:absolute;inset:0;border-radius:50%;background:var(--red);animation:pls 1.8s ease-out infinite}
@@ -140,11 +168,29 @@ html.lb-on .hero{padding-top:calc(var(--nh) + 36px + clamp(40px,7vh,84px))}
 @keyframes beat{15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.15)}60%{transform:scale(1)}}
 
 @media(max-width:900px){
-  .hg{grid-template-columns:1fr;gap:56px}
-  .hv{width:min(66vw,270px)}
-  .chip.c1{left:-40px}.chip.c2{right:-36px}
+  /* phones and tablets: the video is the whole first screen, the words sit on top of it */
+  .hero,html.lb-on .hero{padding:0 0 clamp(44px,8vw,70px)}
+  .hg{display:block}
+  .hv{position:absolute;z-index:0;inset:0 0 auto;justify-self:stretch;width:auto;height:100vh;height:100svh;perspective:none}
+  html.js .hv.rv.zm{transform:none}
+  .hv .fl{height:100%;animation:none}
+  .hv .fr{height:100%;aspect-ratio:auto;transform:none;box-shadow:none}
+  .hv .fr::before,.hv .fm,.hv .who,.chip.c1,#amb,#aura{display:none}
+  .hv .scr{border-radius:0}
+  .hv .scr video{object-position:50% 30%}
+  .hv .scr::after{background:linear-gradient(rgba(12,11,10,.72),transparent 22%,transparent 34%,rgba(12,11,10,.62) 58%,rgba(12,11,10,.93) 82%,var(--bg))}
+  .hv .rail{right:14px;top:35%;bottom:auto;gap:14px}
+  .hv .tb{left:0;right:0;bottom:0;border-radius:0}
+  .beat{position:relative;left:auto;bottom:auto;align-self:flex-start;margin-bottom:16px;padding:10px 14px;max-width:min(66vw,260px)}
+  .beat>span{font-size:22px}
+  .htx{position:relative;z-index:1;pointer-events:none}
+  .htx .top{display:flex;flex-direction:column;justify-content:flex-end;min-height:100vh;min-height:100svh;padding:0 0 26px}
+  .htx a,.htx button{pointer-events:auto}
+  .h1{text-shadow:0 2px 30px rgba(0,0,0,.55)}
+  .q{margin:14px 0 18px;font-size:16px;line-height:1.5;color:rgba(245,240,231,.86)}
 }
-@media(max-width:520px){.ctas .btn{flex:1 1 100%}.chip{font-size:13px;padding:8px 11px}.chip.c1{left:-26px}.chip.c2{right:-22px}}
+@media(max-width:520px){.ctas{flex-wrap:nowrap}.ctas .btn.big{flex:1 1 auto;min-height:56px;padding:0 16px;font-size:16px}}
+@media(max-width:900px) and (max-height:620px){.htx .q{display:none}.htx .h1{margin-bottom:18px}}
 
 /* videos */
 .reels{position:relative;color:var(--ink);padding:clamp(64px,7vw,96px) 0 clamp(80px,9vw,116px);overflow:hidden;isolation:isolate}
@@ -470,16 +516,19 @@ if(!/slow|at=/.test(hash))setTimeout(L.skip,11000);
 </div>
 
 <main id="top">
-<section class="hero" id="hero" data-hearts="8"><span class="aura" id="aura" aria-hidden="true"></span><div class="w hg">
-<div>
+<section class="hero" id="hero" data-hearts="8"><canvas class="blob" id="amb" width="36" height="64" aria-hidden="true"></canvas><span class="aura blob" id="aura" aria-hidden="true"></span><div class="w hg">
+<div class="htx"><div class="top">
 <h1 class="h1 rv" data-split>First I match your energy. <span class="hw">Then you match mine.<svg class="uw" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 13C48 5 120 3 197 10"/></svg></span></h1>
 <p class="q rv">I walk up to strangers in public. No script, one take. The <b>Masterclass</b> shows you what I noticed and why it worked, second by second.</p>
-<div class="ctas rv"><a class="btn big sh" href="#courses">Find your way in<span class="ar"><svg><use href="#arr"/></svg></span></a><a class="btn big o" href="#proof">Watch first</a></div>
+<div class="ctas rv"><a class="btn big sh" href="#courses">Find your way in<span class="ar"><svg><use href="#arr"/></svg></span></a><button class="btn big o" type="button" data-hero-open>Watch first</button></div></div>
 <p class="trust rv" id="hfine"><span><svg viewBox="0 0 24 24"><path d="M13 3 4 14h7l-1 7 9-11h-7z"/></svg>Instant access</span><span><img class="whp" src="/assets/whop.svg" alt="" width="18" height="18">Secure checkout by <b class="wn">Whop</b></span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>One payment, yours to keep</span></p>
 </div>
 <div class="hv rv zm" id="hvw">
-<div class="fl"><button class="fr" type="button" data-open="0" aria-label="Watch the first video with sound" style="background-image:url(/assets/reel-1.jpg)"><video id="hv" muted loop playsinline preload="none" poster="/assets/reel-1.jpg" data-src="/assets/videos/reel-1-loop.mp4"></video>
-<span class="fm"><span><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>Watch with sound</span></span></button></div>
+<div class="fl"><button class="fr" type="button" data-hero-open aria-label="Watch this video with sound. 2.3 million likes on Instagram"><span class="scr"><video id="hv" muted loop playsinline preload="none" poster="/assets/hero-roses.jpg" data-src="/assets/videos/hero-roses.mp4" data-sm="/assets/videos/hero-roses-sm.mp4"></video></span>
+<span class="who"><img src="/assets/savi-sm.jpg" alt="">saviyeshua</span>
+<span class="rail"><span class="lk"><i class="up"><svg viewBox="0 0 24 24"><path d="M12 21.2s-7.6-4.6-10.1-9.4C.3 8.600 2.100 4.400 6.100 4.400c2.400 0 3.900 1.400 5.900 3.700 2-2.300 3.500-3.700 5.900-3.700 4 0 5.800 4.200 4.200 7.400-2.500 4.800-10.100 9.400-10.100 9.400z"/></svg></i><i class="up"><svg viewBox="0 0 24 24"><path d="M12 21.2s-7.6-4.6-10.1-9.4C.3 8.600 2.100 4.400 6.100 4.400c2.400 0 3.900 1.400 5.900 3.700 2-2.300 3.500-3.700 5.900-3.700 4 0 5.800 4.200 4.200 7.400-2.500 4.800-10.100 9.400-10.100 9.400z"/></svg></i><i class="up"><svg viewBox="0 0 24 24"><path d="M12 21.2s-7.6-4.6-10.1-9.4C.3 8.600 2.100 4.400 6.100 4.400c2.400 0 3.900 1.400 5.900 3.700 2-2.300 3.500-3.700 5.900-3.700 4 0 5.800 4.200 4.200 7.400-2.500 4.800-10.100 9.400-10.100 9.400z"/></svg></i><svg viewBox="0 0 24 24"><path d="M12 21.2s-7.6-4.6-10.1-9.4C.3 8.600 2.100 4.400 6.100 4.400c2.400 0 3.900 1.400 5.900 3.700 2-2.300 3.500-3.700 5.900-3.700 4 0 5.800 4.200 4.200 7.400-2.500 4.800-10.100 9.400-10.100 9.400z"/></svg><span data-count="2.3" data-suf="M">2.3M</span></span><span><svg viewBox="0 0 24 24"><path d="M12 3C6.500 3 2 6.800 2 11.500c0 2.700 1.500 5.100 3.800 6.700L5 22l4.400-2.300c.8.200 1.700.3 2.600.3 5.500 0 10-3.800 10-8.500S17.500 3 12 3z"/></svg><span data-count="127" data-suf="K">127K</span></span></span>
+<span class="fm"><span><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>Watch with sound</span></span><span class="tb" id="htb"><i></i></span></button></div>
+<div class="beat" id="beat" aria-hidden="true"><small><i></i><b>0:00</b></small><span>She wants me gone.</span></div>
 <span class="chip c1"><i class="dt"></i><span>27.8M views<small>on one video</small></span></span>
 </div>
 </div></section>
@@ -682,14 +731,40 @@ track.innerHTML=REELS.map(([n,d],i)=>card(n,d,i)).join('')+REELS.map(([n,d],i)=>
 
 const vx=$('#vx'),vxv=$('#vxv');
 const loops=[$('#hv'),...$$('.rc video')];
-const playLoop=v=>{if(RM||vx.classList.contains('on'))return;if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})};
+const playLoop=v=>{if(RM||vx.classList.contains('on'))return;if(!v.src)v.src=v.dataset.sm&&innerWidth<=900?v.dataset.sm:v.dataset.src;v.play().catch(()=>{})};
 const vio=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?playLoop(e.target):e.target.pause()),{threshold:.2});
 {const go=()=>loops.forEach(v=>vio.observe(v)),I=window.SAVI_LD;I&&!I.done?addEventListener('savi:intro-done',go,{once:true}):go()} // not while the intro plays
 let cur=0,lastFocus=null;
-const load=i=>{cur=(i+REELS.length)%REELS.length;const n=REELS[cur][0];vxv.poster=`/assets/reel-${n}.jpg`;vxv.src=`/assets/videos/reel-${n}.mp4`;vxv.play().catch(()=>{})};
-const open=i=>{lastFocus=document.activeElement;loops.forEach(v=>v.pause());vx.classList.add('on');lock(true);load(i);vx.querySelector('.x').focus({preventScroll:true})};
+const load=(i,at=0)=>{cur=(i+REELS.length)%REELS.length;const n=REELS[cur][0];vxv.poster=`/assets/reel-${n}.jpg`;vxv.src=`/assets/videos/reel-${n}.mp4`+(at?`#t=${at.toFixed(1)}`:'');vxv.play().catch(()=>{})};
+const open=(i,at)=>{lastFocus=document.activeElement;loops.forEach(v=>v.pause());vx.classList.add('on');lock(true);load(i,at);vx.querySelector('.x').focus({preventScroll:true})};
 const close=()=>{if(!vx.classList.contains('on'))return;vx.classList.remove('on');vxv.pause();vxv.removeAttribute('src');vxv.load();lock(false);loops.forEach(v=>{const r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth)playLoop(v)});lastFocus&&lastFocus.focus({preventScroll:true})};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)open(+b.dataset.open)});
+
+/* front page video: Savi's most watched post, the whole thing, always on repeat.
+   Tapping it opens the same video with sound (reel 5) at the moment you were watching. */
+{
+  const hv=$('#hv'),bt=$('#beat'),tb=$('#htb'),fill=tb.querySelector('i'),HERO=REELS.findIndex(r=>r[0]==='5');
+  $$('[data-hero-open]').forEach(b=>b.addEventListener('click',()=>open(HERO,hv.currentTime)));
+  /* phones: the caption sits right above the headline */
+  const mq=matchMedia('(max-width:900px)'),seat=()=>mq.matches?$('.htx .top').prepend(bt):$('#hvw').append(bt);seat();mq.addEventListener('change',seat);
+  let seen=false;new IntersectionObserver(es=>{seen=es[0].isIntersecting}).observe(hv);
+  /* a browser paused it (battery saver, a call, coming back to the tab): start again as soon as that's allowed */
+  const again=()=>{if(seen&&hv.src&&hv.paused&&!document.hidden)playLoop(hv)};
+  hv.addEventListener('pause',()=>setTimeout(again,400));document.addEventListener('visibilitychange',again);addEventListener('pageshow',again);
+  ['touchend','click','scroll'].forEach(n=>addEventListener(n,again,{passive:true}));
+  /* [second, what is happening on screen] */
+  const B=[[0,'She wants me gone.'],[24,'I don’t leave.'],[57,'She reaches for the roses.'],[72,'Now she’s laughing.'],[87,'Someone’s watching.'],[110,'Her phone is out.'],[123,'She comes in for a hug.'],[131,'What changed?']],DUR=140.1;
+  tb.insertAdjacentHTML('beforeend',B.slice(1).map(b=>`<b style="left:${(b[0]/DUR*100).toFixed(1)}%"></b>`).join(''));
+  const tk=[...tb.querySelectorAll('b')],clk=bt.querySelector('b'),txt=bt.querySelector('span');let k=0;
+  hv.addEventListener('timeupdate',()=>{const t=hv.currentTime;fill.style.transform=`scaleX(${Math.min(1,t/DUR).toFixed(4)})`;
+    clk.textContent=Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+    let j=0;while(j<B.length-1&&t>=B[j+1][0])j++;
+    if(j!==k){k=j;tk.forEach((d,i)=>d.classList.toggle('on',i<k));bt.classList.add('sw-out');setTimeout(()=>{txt.textContent=B[k][1];bt.classList.remove('sw-out')},280)}});
+  /* light from the video: 10 tiny frames a second, on wide screens only */
+  const am=$('#amb'),cx=am.getContext('2d');
+  if(!RM)setInterval(()=>{if(!seen||document.hidden||hv.paused||hv.readyState<2||innerWidth<=900)return;cx.globalAlpha=.35;cx.drawImage(hv,0,0,36,64);am.classList.add('on')},100);
+}
+
 vx.querySelector('.x').onclick=close;vx.querySelector('.pv').onclick=()=>load(cur-1);vx.querySelector('.nx').onclick=()=>load(cur+1);
 $('#vxbuy').addEventListener('click',close);
 vx.addEventListener('click',e=>{if(e.target===vx)close()});
@@ -727,7 +802,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
   const pb=t.querySelector('.pr[data-to] b');if(pb){const to=+t.querySelector('.pr').dataset.to;pb.dataset.to=to;pb.dataset.pre='$';countUp(pb);setTimeout(()=>pb.textContent=money(to),1500)}
 }),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 $$('.rv').forEach(el=>{if(el.closest('.hero'))return;if(!el.style.getPropertyValue('--dl')){const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));const k=sib.indexOf(el);if(k>0)el.style.setProperty('--dl',Math.min(k,6)*.09+'s')}io.observe(el)});
-const heroIn=()=>$$('.hero .rv').forEach((el,k)=>setTimeout(()=>el.classList.add('in'),RM?0:120+k*110));
+const heroIn=()=>{$$('.hero .rv').forEach((el,k)=>setTimeout(()=>el.classList.add('in'),RM?0:120+k*110));$$('.hero [data-count]').forEach(countUp)};
 const LD=window.SAVI_LD;if(LD&&!LD.introFired&&!LD.done)addEventListener('savi:intro',heroIn,{once:true});else heroIn();
 
 /* the hero light matches the visitor: it drifts after the cursor (or the scroll on phones), calm when they're
