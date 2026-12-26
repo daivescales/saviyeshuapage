@@ -15,6 +15,12 @@ function whop() {
   return client;
 }
 
+// Whop accounts that get everything for free. Whop user ids, not usernames: a username can be
+// changed and then taken by someone else, the id can't.
+const COMP_USERS = new Set([
+  'user_zHKu0SqKoAC6F' // Savi (@savireborn)
+]);
+
 const LIVE = new Set(['active', 'trialing', 'completed', 'past_due']);
 
 /**
@@ -23,6 +29,7 @@ const LIVE = new Set(['active', 'trialing', 'completed', 'past_due']);
  * so the caller should keep whatever access it already knew about instead of revoking it.
  */
 export async function lookupAccess(userId, email) {
+  if (COMP_USERS.has(userId)) return { acc: [...COURSES], sure: true, comp: true };
   const comp = [...emails('COMP_EMAILS'), ...emails('ADMIN_EMAILS')];
   if (email && comp.includes(String(email).toLowerCase())) return { acc: [...COURSES], sure: true, comp: true };
 

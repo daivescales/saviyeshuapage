@@ -49,7 +49,7 @@ First-visit guide: `TOURS` in `assets/learn.js` (dashboard, course home, video l
 
 Everything runs on this site. The old `savinoclout-rizz-blueprint` app is no longer used.
 
-- **Sign in**: Whop OAuth (`api/auth/*`). Uses the project env vars already set: `NEXT_PUBLIC_WHOP_APP_ID`, `WHOP_CLIENT_SECRET`, `WHOP_API_KEY`, `WHOP_COMPANY_ID`, product ids, `COMP_EMAILS`/`ADMIN_EMAILS` (free access). The Whop app must list `https://<your domain>/api/auth/callback/whop` as a redirect URL.
+- **Sign in**: Whop OAuth (`api/auth/*`). Uses the project env vars already set: `NEXT_PUBLIC_WHOP_APP_ID`, `WHOP_CLIENT_SECRET`, `WHOP_API_KEY`, `WHOP_COMPANY_ID`, product ids, `COMP_EMAILS`/`ADMIN_EMAILS` (free access by email). Free access by Whop account: `COMP_USERS` in `api/_lib/whop.js` (Savi's own account is there). The Whop app must list `https://<your domain>/api/auth/callback/whop` as a redirect URL.
 - **Session**: signed cookie `savi_s` (key = `SESSION_SECRET`, or derived from `WHOP_CLIENT_SECRET` if not set). `/api/me` re-checks Whop every 5 minutes, so purchases and cancellations apply without signing out.
 - **Access**: Personal Brand unlocks everything. Every other offer unlocks only itself. Calls have no lessons, only a "what to do now" page (`/learn/private-call`, `/learn/live-breakdowns`).
 - **Protection**: `middleware.js` only serves `/vault/<course>/...` (course text, videos) to people who own that course, and sends signed-out visitors from `/learn` to `/signin`.
